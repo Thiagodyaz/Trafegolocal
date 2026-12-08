@@ -48,6 +48,9 @@ src="https://www.facebook.com/tr?id=809446638170174&ev=PageView&noscript=1"
   .garantia{border:2px solid var(--verde);border-radius:12px;padding:20px;text-align:center}
   .garantia b{color:var(--verde)}
   .recusa{display:block;text-align:center;font-size:15px;color:#666;margin:8px 0 24px}
+  #kiwify-upsell-trigger-eOaGjd0{display:block;width:100%;background:var(--laranja);color:#fff;text-align:center;font-weight:800;font-size:19px;padding:16px 20px;border:none;border-radius:10px;margin:20px 0;cursor:pointer;font-family:inherit}
+  #kiwify-upsell-trigger-eOaGjd0:hover{background:#e55e00}
+  #kiwify-upsell-cancel-trigger-eOaGjd0{display:block;text-align:center;font-size:15px;color:#666;margin:8px 0 24px;cursor:pointer}
   .comparacao{background:#fff8e1;border:1px dashed #c90;padding:16px;border-radius:10px;font-size:15px}
   footer{background:var(--preto);color:#aaa;padding:24px 0;text-align:center;font-size:13px}
   @media(max-width:480px){.hero h1{font-size:27px}.preco .por{font-size:36px}}
@@ -62,7 +65,10 @@ src="https://www.facebook.com/tr?id=809446638170174&ev=PageView&noscript=1"
   <h1>Tudo bem — leve só o essencial: <span>os scripts para não ficar sem resposta.</span></h1>
   <p>Você não precisa do pacote completo agora. Leve os 15 scripts essenciais e o fluxo básico de atendimento por R$ 27, e responda o cliente com segurança desde a primeira mensagem.</p>
   <!-- BOTAO-ONECLICK-DOWNSELL -->
-  <a class="cta" href="https://pay.kiwify.com.br/eOaGjd0">QUERO OS SCRIPTS ESSENCIAIS POR R$ 27<small>Pagamento único · Checkout seguro da Kiwify · Pix, cartão ou boleto</small></a>
+  <div id="kiwify-upsell-eOaGjd0" data-upsell-url="" data-downsell-url="" style="--kiwify-upsell-accept-bg:#1CA085;--kiwify-upsell-accept-color:#FFFFFF">
+          <button id="kiwify-upsell-trigger-eOaGjd0">Sim, eu aceito essa oferta especial!</button>
+          <div id="kiwify-upsell-cancel-trigger-eOaGjd0">Não, eu gostaria de recusar essa oferta</div>
+        </div><script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
   <p style="font-size:14px">Esta é a última oferta deste funil. Se você sair desta página, ela não aparece de novo neste mesmo valor e nestas condições.</p>
 </div></div>
 
@@ -101,7 +107,7 @@ src="https://www.facebook.com/tr?id=809446638170174&ev=PageView&noscript=1"
     <p style="margin-top:12px">Inclui: 15 scripts essenciais + fluxo básico de primeiro atendimento + 10 modelos de respostas rápidas.</p>
   </div>
   <!-- BOTAO-ONECLICK-DOWNSELL -->
-  <a class="cta" href="https://pay.kiwify.com.br/eOaGjd0">QUERO OS SCRIPTS ESSENCIAIS POR R$ 27<small>Adicionado à sua compra · Checkout seguro da Kiwify</small></a>
+  <button class="cta" style="border:none;cursor:pointer;font-family:inherit;width:100%" onclick="document.getElementById('kiwify-upsell-trigger-eOaGjd0').click()">QUERO OS SCRIPTS ESSENCIAIS POR R$ 27<small>Adicionado à sua compra · Checkout seguro da Kiwify</small></button>
   <a class="recusa" href="https://dashboard.kiwify.com/members-area/c3f74282-27a4-4d1c-a9f6-3cffeaa3f0ba">Não, obrigado — quero finalizar só com o que já comprei.</a>
 </section>
 
