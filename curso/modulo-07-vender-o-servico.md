@@ -1,1 +1,24 @@
-IyBNw7NkdWxvIDcg4oCUIFZlbmRlciBvIHNlcnZpw6dvCgoqKk9iamV0aXZvOioqIG8gYWx1bm8gdHJhbnNmb3JtYSBvIHF1ZSBhcHJlbmRldSBlbSBzZXJ2acOnbzogcHJlY2lmaWNhIG8gdHLDoWZlZ28gbG9jYWwsIG1vbnRhIGEgcHJvcG9zdGEgZSBmZWNoYSBvIHByaW1laXJvIGNsaWVudGUg4oCUIHNlbSBwcm9tZXRlciByZXN1bHRhZG8gZ2FyYW50aWRvIGEgbmluZ3XDqW0uCgojIyBBdWxhIDcuMSDigJQgUXVhbnRvIGNvYnJhciBwZWxvIHNlcnZpw6dvIGRlIHRyw6FmZWdvIGxvY2FsCi0gKipPIHF1ZSBlbnNpbmFyOioqIG1vZGVsb3MgZGUgcHJlY2lmaWNhw6fDo28gKG1lbnNhbGlkYWRlICsgdmVyYmEgZG8gY2xpZW50ZSBzZXBhcmFkYSksIG8gcXVlIGluY2x1aXIgbm8gcGFjb3RlIChnZXN0w6NvLCBjcmlhdGl2b3MsIHJlbGF0w7NyaW8pIGUgbyBxdWUgbsOjbyBpbmNsdWlyLiBGYWl4YSBkZSByZWZlcsOqbmNpYSBwYXJhIGNvbWXDp2FyLCBzZW0gdHJhdmFyIHByZcOnbyBkZSBtZXJjYWRvIGNvbW8gdmVyZGFkZSBhYnNvbHV0YS4KLSAqKkV4ZXJjw61jaW86KiogbW9udGFyIGEgdGFiZWxhIGRlIHByZcOnb3MgZG8gYWx1bm86IDEgcGFjb3RlIHNpbXBsZXMsIGNvbSBvIHF1ZSBlbnRyYSBlIG8gcXVlIG7Do28gZW50cmEuCi0gKipSb3RlaXJvIHBhcmEgZ3JhdmHDp8OjbzoqKiAiVm9jw6ogbsOjbyB2ZW5kZSBhbsO6bmNpby4gVm9jw6ogdmVuZGUgY2xpZW50ZSBjaGVnYW5kbyBuYSBwb3J0YS4gUHJlY2lmaXF1ZSBvIHNlcnZpw6dvLCBuw6NvIG8gY2xpcXVlLiIKCiMjIEF1bGEgNy4yIOKAlCBQcm9wb3N0YSBlIGZlY2hhbWVudG86IGEgY29udmVyc2EgcXVlIGZlY2hhCi0gKipPIHF1ZSBlbnNpbmFyOioqIGNvbW8gYXByZXNlbnRhciBhIHByb3Bvc3RhIChkaWFnbsOzc3RpY28g4oaSIHBsYW5vIOKGkiBwcmXDp28g4oaSIHByw7N4aW1vcyBwYXNzb3MpLCBjb21vIHJlc3BvbmRlciAiw6kgY2FybyIgZSAidm91IHBlbnNhciIsIGUgbyBxdWUgbnVuY2EgcHJvbWV0ZXIgKG7Do28gcHJvbWV0YSB2ZW5kYXMsIHByb21ldGEgdHJhYmFsaG8gZSB0cmFuc3BhcsOqbmNpYSkuCi0gKipFeGVyY8OtY2lvOioqIGVzY3JldmVyIG8gcm90ZWlybyBkYSBjb252ZXJzYSBkZSBmZWNoYW1lbnRvIGRvIGFsdW5vLCBjb20gYXMgcmVzcG9zdGFzIHBhcmEgYXMgMyBvYmplw6fDtWVzIG1haXMgY29tdW5zLgotICoqUm90ZWlybyBwYXJhIGdyYXZhw6fDo286Kiogc2ltdWxhciB1bWEgY29udmVyc2EgZGUgZmVjaGFtZW50bywgbW9zdHJhbmRvIG8gY2VydG8gZSBvIGVycmFkby4KCiMjIEF1bGEgNy4zIOKAlCBFbnRyZWdhIGUgcmV0ZW7Dp8OjbzogbyBjbGllbnRlIHF1ZSBmaWNhCi0gKipPIHF1ZSBlbnNpbmFyOioqIHJvdGluYSBzZW1hbmFsIGRlIGVudHJlZ2EgKHJlbGF0w7NyaW8gc2ltcGxlczogcXVhbnRvIGdhc3RvdSwgbyBxdWUgdmVuZGV1LCBvIHF1ZSB2YWkgbXVkYXIpLCBjb21vIG1vc3RyYXIgcmVzdWx0YWRvIHNlbSBlbnJvbGFyIGUgY29tbyByZW5vdmFyIG8gY29udHJhdG8uCi0gKipFeGVyY8OtY2lvOioqIG1vbnRhciBvIG1vZGVsbyBkZSByZWxhdMOzcmlvIHNlbWFuYWwgZG8gYWx1bm8gKHVtYSBww6FnaW5hLCBuw7ptZXJvcyArIHByw7N4aW1vcyBwYXNzb3MpLgotICoqUm90ZWlybyBwYXJhIGdyYXZhw6fDo286KiogZmVjaGFyIG8gY3Vyc28gY29tIG8gcGxhbm8gZG9zIHByw7N4aW1vcyAzMCBkaWFzIGRvIGFsdW5vLiAiVm9jw6ogdGVybWlub3UgbyBjdXJzby4gQWdvcmEgbyBqb2dvIGNvbWXDp2EgZGUgdmVyZGFkZSDigJQgZSB2b2PDqiBqw6Egc2FiZSBqb2dhci4iCgotLS0KCiMjIELDtG51cyAoaW5jbHXDrWRvcyBubyBjdXJzbykKLSAqKlBsYW5pbGhhIGRlIGFjb21wYW5oYW1lbnRvIGRlIGNhbXBhbmhhczoqKiBnYXN0bywgQ1RSLCBDUEMsIENQQSBlIFJPQVMgcG9yIGNvbmp1bnRvLCBjb20gYSByZWdyYSBkZSBkZWNpc8OjbyBkbyBNw7NkdWxvIDYuCi0gKipNb2RlbG9zIGRlIGNyaWF0aXZvcyBwcm9udG9zOioqIHJvdGVpcm9zIGRlIFJlZWxzIGUgYXJ0ZXMgZGUgb2ZlcnRhIG5vIENhbnZhIHBhcmEgYWRhcHRhciBhbyBuZWfDs2NpbyBkbyBhbHVuby4K
+# Módulo 7 — Vender o serviço
+
+**Objetivo:** o aluno transforma o que aprendeu em serviço: precifica o tráfego local, monta a proposta e fecha o primeiro cliente — sem prometer resultado garantido a ninguém.
+
+## Aula 7.1 — Quanto cobrar pelo serviço de tráfego local
+- **O que ensinar:** modelos de precificação (mensalidade + verba do cliente separada), o que incluir no pacote (gestão, criativos, relatório) e o que não incluir. Faixa de referência para começar, sem travar preço de mercado como verdade absoluta.
+- **Exercício:** montar a tabela de preços do aluno: 1 pacote simples, com o que entra e o que não entra.
+- **Roteiro para gravação:** "Você não vende anúncio. Você vende cliente chegando na porta. Precifique o serviço, não o clique."
+
+## Aula 7.2 — Proposta e fechamento: a conversa que fecha
+- **O que ensinar:** como apresentar a proposta (diagnóstico → plano → preço → próximos passos), como responder "é caro" e "vou pensar", e o que nunca prometer (não prometa vendas, prometa trabalho e transparência).
+- **Exercício:** escrever o roteiro da conversa de fechamento do aluno, com as respostas para as 3 objeções mais comuns.
+- **Roteiro para gravação:** simular uma conversa de fechamento, mostrando o certo e o errado.
+
+## Aula 7.3 — Entrega e retenção: o cliente que fica
+- **O que ensinar:** rotina semanal de entrega (relatório simples: quanto gastou, o que vendeu, o que vai mudar), como mostrar resultado sem enrolar e como renovar o contrato.
+- **Exercício:** montar o modelo de relatório semanal do aluno (uma página, números + próximos passos).
+- **Roteiro para gravação:** fechar o curso com o plano dos próximos 30 dias do aluno. "Você terminou o curso. Agora o jogo começa de verdade — e você já sabe jogar."
+
+---
+
+## Bônus (incluídos no curso)
+- **Planilha de acompanhamento de campanhas:** gasto, CTR, CPC, CPA e ROAS por conjunto, com a regra de decisão do Módulo 6.
+- **Modelos de criativos prontos:** roteiros de Reels e artes de oferta no Canva para adaptar ao negócio do aluno.

@@ -1,1 +1,18 @@
-IyBNw7NkdWxvIDQg4oCUIENyaWF0aXZvcyBxdWUgcGFyYW0gbyBzY3JvbGwKCioqT2JqZXRpdm86KiogbyBhbHVubyBwcm9kdXogUmVlbHMgZSBpbWFnZW5zIHF1ZSBmYXplbSBhIHBlc3NvYSBwYXJhciBubyBmZWVkLCB1c2FuZG8gY2VsdWxhciwgQ2FwQ3V0IGUgQ2FudmEsIG5vIGVzdGlsbyBkaXJldG8gcXVlIG8gVGhpYWdvIHVzYSBub3MgY2xpZW50ZXMgZGEgRGVzYnJhdmUuCgojIyBBdWxhIDQuMSDigJQgTyBxdWUgZmF6IHVtIGNyaWF0aXZvIHBhcmFyIG8gc2Nyb2xsCi0gKipPIHF1ZSBlbnNpbmFyOioqIGdhbmNobyBub3MgMyBwcmltZWlyb3Mgc2VndW5kb3MsIHVtYSBpZGVpYSBwb3IgY3JpYXRpdm8sIG1vc3RyYXIgbyBwcm9kdXRvIGRlIHZlcmRhZGUgKGNvbWlkYSBkZSB2ZXJkYWRlLCBsb2phIGRlIHZlcmRhZGUpLCB0ZXh0byBjdXJ0byBuYSB0ZWxhLgotICoqRXhlcmPDrWNpbzoqKiBhc3Npc3RpciA1IFJlZWxzIGRlIG5lZ8OzY2lvcyBsb2NhaXMgZSBhbm90YXIgbyBnYW5jaG8gZGUgY2FkYSB1bS4KLSAqKlJvdGVpcm8gcGFyYSBncmF2YcOnw6NvOioqIG1vc3RyYXIgZXhlbXBsb3MgYm9ucyBlIHJ1aW5zLiAiTmluZ3XDqW0gcGFyYSBvIHNjcm9sbCBwYXJhIHZlciBhbsO6bmNpby4gUGFyYSBwYXJhIHZlciBjb21pZGEsIHByZcOnbyBlIGNvaXNhIGludGVyZXNzYW50ZS4iCgojIyBBdWxhIDQuMiDigJQgUmVlbHMgbm8gQ2FwQ3V0OiBncmF2YcOnw6NvIGUgZWRpw6fDo28gbm8gZXN0aWxvIERlc2JyYXZlCi0gKipPIHF1ZSBlbnNpbmFyOioqIGdyYXZhciBjb20gbyBjZWx1bGFyIChsdXosIMOibmd1bG8sIHNvbSksIGNvcnRlcyByw6FwaWRvcywgdGV4dG8gZ3JhbmRlIG5hIHRlbGEsIGxlZ2VuZGEsIG3DunNpY2EgZSBjYXBhLiBPIHBhc3NvIGEgcGFzc28gZGUgZWRpw6fDo28gbm8gQ2FwQ3V0IHF1ZSBvIFRoaWFnbyB1c2Egbm9zIGNsaWVudGVzLgotICoqRXhlcmPDrWNpbzoqKiBncmF2YXIgZSBlZGl0YXIgMSBSZWVscyBkZSAxNSBzZWd1bmRvcyBjb20gbyBjZWx1bGFyLCBzZWd1aW5kbyBvIHJvdGVpcm8gZGEgYXVsYS4KLSAqKlJvdGVpcm8gcGFyYSBncmF2YcOnw6NvOioqIGdyYXZhw6fDo28gZGUgdGVsYSBkbyBDYXBDdXQsIGRvIHplcm8gYW8gUmVlbHMgcHJvbnRvLiBNb3N0cmFyIG8gYW50ZXMgZSBvIGRlcG9pcyBkYSBlZGnDp8Ojby4KCiMjIEF1bGEgNC4zIOKAlCBJbWFnZW5zIG5vIENhbnZhOiBvZmVydGEgcXVlIHNlIGzDqiBlbSAyIHNlZ3VuZG9zCi0gKipPIHF1ZSBlbnNpbmFyOioqIGZvdG8gZG8gcHJvZHV0byBncmFuZGUsIHByZcOnbyBnaWdhbnRlLCBwb3VjYXMgcGFsYXZyYXMsIGlkZW50aWRhZGUgZG8gbmVnw7NjaW8uIEVycm9zIGNvbXVuczogbXVpdG8gdGV4dG8sIGZvdG8gcGVxdWVuYSwgcHJlw6dvIGVzY29uZGlkby4KLSAqKkV4ZXJjw61jaW86KiogY3JpYXIgMiBhcnRlcyBkZSBvZmVydGEgbm8gQ2FudmEgKHVtYSBwYXJhIGZlZWQsIHVtYSBwYXJhIHN0b3J5KS4KLSAqKlJvdGVpcm8gcGFyYSBncmF2YcOnw6NvOioqIG1vbnRhciBhcyBhcnRlcyBhbyB2aXZvIG5vIENhbnZhLCBleHBsaWNhbmRvIGNhZGEgZGVjaXPDo28gZGUgbGF5b3V0Lgo=
+# Módulo 4 — Criativos que param o scroll
+
+**Objetivo:** o aluno produz Reels e imagens que fazem a pessoa parar no feed, usando celular, CapCut e Canva, no estilo direto que o Thiago usa nos clientes da Desbrave.
+
+## Aula 4.1 — O que faz um criativo parar o scroll
+- **O que ensinar:** gancho nos 3 primeiros segundos, uma ideia por criativo, mostrar o produto de verdade (comida de verdade, loja de verdade), texto curto na tela.
+- **Exercício:** assistir 5 Reels de negócios locais e anotar o gancho de cada um.
+- **Roteiro para gravação:** mostrar exemplos bons e ruins. "Ninguém para o scroll para ver anúncio. Para para ver comida, preço e coisa interessante."
+
+## Aula 4.2 — Reels no CapCut: gravação e edição no estilo Desbrave
+- **O que ensinar:** gravar com o celular (luz, ângulo, som), cortes rápidos, texto grande na tela, legenda, música e capa. O passo a passo de edição no CapCut que o Thiago usa nos clientes.
+- **Exercício:** gravar e editar 1 Reels de 15 segundos com o celular, seguindo o roteiro da aula.
+- **Roteiro para gravação:** gravação de tela do CapCut, do zero ao Reels pronto. Mostrar o antes e o depois da edição.
+
+## Aula 4.3 — Imagens no Canva: oferta que se lê em 2 segundos
+- **O que ensinar:** foto do produto grande, preço gigante, poucas palavras, identidade do negócio. Erros comuns: muito texto, foto pequena, preço escondido.
+- **Exercício:** criar 2 artes de oferta no Canva (uma para feed, uma para story).
+- **Roteiro para gravação:** montar as artes ao vivo no Canva, explicando cada decisão de layout.

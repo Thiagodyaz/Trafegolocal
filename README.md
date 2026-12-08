@@ -1,1 +1,54 @@
-IyBUcsOhZmVnbyBMb2NhbDogbyBtw6l0b2RvIERlc2JyYXZlCgpQw6FnaW5hIGRlIHZlbmRhcyArIGNvbnRlw7pkbyBkbyBjdXJzbyAqKiJUcsOhZmVnbyBMb2NhbDogbyBtw6l0b2RvIERlc2JyYXZlIioqLCBkYSBEZXNicmF2ZSBNYXJrZXRpbmcgKFRoaWFnbywgTm92YSBJZ3Vhw6d1L1JKKS4KCi0gKipQcm9tZXNzYToqKiBlbSAzMCBkaWFzLCBtb250YXIgZSByb2RhciBhIHByaW1laXJhIGNhbXBhbmhhIGRlIHVtIG5lZ8OzY2lvIGxvY2FsIG5vIEluc3RhZ3JhbSBlIG5vIEZhY2Vib29rLCBlIGFwcmVuZGVyIGEgbGVyIG9zIG7Dum1lcm9zIHNlbSBxdWVpbWFyIGRpbmhlaXJvLgotICoqUMO6YmxpY286KiogZG9ub3MgZGUgaGFtYnVyZ3VlcmlhLCBsYW5jaG9uZXRlLCBkZXDDs3NpdG8gZGUgYmViaWRhLCBiYXJiZWFyaWEsIGNsw61uaWNhLCBhY2FkZW1pYSBlIHBlcXVlbm9zIGNvbcOpcmNpb3M7IGUgc29jaWFsIG1lZGlhcyBpbmljaWFudGVzLgotICoqUHJlw6dvOioqIGRlIFIkIDQ5NyBwb3IgKipSJCAxOTcqKiDDoCB2aXN0YSBvdSAxMnggZGUgUiQgMTksOTAuIEzDrXF1aWRvIHBvciB2ZW5kYSBuYSBLaXdpZnk6IFIkIDE3Niw4MCAodGF4YSA4LDk5JSArIFIkIDIsNDkpLgotICoqUGxhdGFmb3JtYSBkZSB2ZW5kYToqKiBLaXdpZnkgKGNoZWNrb3V0ICsgw6FyZWEgZGUgbWVtYnJvcykuICoqTmFkYSBhcXVpIHByb21ldGUgcmVuZGEgb3UgcmVzdWx0YWRvIGdhcmFudGlkby4qKgoKIyMgQXJxdWl2b3MKCnwgQXJxdWl2byB8IE8gcXXDqiB8CnwtLS18LS0tfAp8IGBpbmRleC5odG1sYCB8IFDDoWdpbmEgZGUgdmVuZGFzIGNvbXBsZXRhIChtb2JpbGUtZmlyc3QsIHNlbSBkZXBlbmTDqm5jaWFzIHBlc2FkYXMpIHwKfCBgY29tcHJhci9pbmRleC5odG1sYCB8IFJlZGlyZWN0IGRlIG1hcmNhIHByw7NwcmlhIHBhcmEgbyBjaGVja291dCBkYSBLaXdpZnkgKGAvY29tcHJhcmApIHwKfCBgY3Vyc28vbW9kdWxvLTAxLW8tam9nby1kby10cmFmZWdvLWxvY2FsLm1kYCDigKYgYGN1cnNvL21vZHVsby0wNy12ZW5kZXItby1zZXJ2aWNvLm1kYCB8IENvbnRlw7pkbyBjb21wbGV0byBkbyBjdXJzbzogb2JqZXRpdm8sIGF1bGFzIGUgcm90ZWlybyBkZSBncmF2YcOnw6NvIHBvciBtw7NkdWxvIHwKfCBgUkVBRE1FLm1kYCB8IEVzdGUgYXJxdWl2byB8CgojIyBBbnRlcyBkZSBwdWJsaWNhciDigJQgMyB0cm9jYXMgb2JyaWdhdMOzcmlhcwoKMS4gKipMaW5rIGRvIGNoZWNrb3V0IGRhIEtpd2lmeToqKiBwcm9jdXJlIHBvciBgU0VVLUxJTkstQVFVSWAgZW0gYGluZGV4Lmh0bWxgIGUgZW0gYGNvbXByYXIvaW5kZXguaHRtbGAgZSB0cm9xdWUgcGVsbyBsaW5rIHJlYWwgZG8gY2hlY2tvdXQgKGFiYSBMaW5rcyBkbyBwcm9kdXRvIG5hIEtpd2lmeSkuIE1hbnRlbmhhIG9zIHBhcsOibWV0cm9zIFVUTS4KMi4gKipNZXRhIFBpeGVsOioqIGVtIGBpbmRleC5odG1sYCBvIGJsb2NvIGRvIFBpeGVsIGVzdMOhIGNvbWVudGFkby4gRGVzY29tZW50ZSBlIHRyb3F1ZSBgU0VVLVBJWEVMLUlEYCBwZWxvIFBpeGVsIElEIHJlYWwgZGEgQk1fQnJhdmFyaV9CdXJndWVyLiAqKk51bmNhIGludmVudGUgdW0gUGl4ZWwgSUQuKioKMy4gKipQcm92YSBzb2NpYWw6KiogYSBzZcOnw6NvIGRlIGRlcG9pbWVudG9zIGRhIHDDoWdpbmEgZXN0w6EgbWFyY2FkYSBjb21vIHBsYWNlaG9sZGVyLiBTw7MgcHVibGlxdWUgZGVwb2ltZW50b3MvcHJpbnRzIHJlYWlzICoqY29tIGF1dG9yaXphw6fDo28qKiBkbyBjbGllbnRlLgoKIyMgQ29tbyBwdWJsaWNhcgoKPiAqKkdpdEh1YiBQYWdlcyBuw6NvIHBvZGUgc2VyIHVzYWRvIGNvbW8gaG9zcGVkYWdlbSBjb21lcmNpYWwqKiAodGVybW9zIGRvIEdpdEh1YiBwcm/DrWJlbSB1c2FyIG8gUGFnZXMgcGFyYSB0b2NhciB1bSBuZWfDs2Npby9sb2phIG9ubGluZSkuIE8gcmVwb3NpdMOzcmlvIGZpY2EgYXF1aSBubyBHaXRIdWIgcGFyYSB2ZXJzaW9uYW1lbnRvLCBlIG8gc2l0ZSDDqSBwdWJsaWNhZG8gZW0gKipWZXJjZWwgb3UgTmV0bGlmeSAocGxhbm9zIGdyYXR1aXRvcykqKi4KCiMjIyBWZXJjZWwgKHJlY29tZW5kYWRvKQoxLiBFbSBbdmVyY2VsLmNvbV0oaHR0cHM6Ly92ZXJjZWwuY29tKSwgY2xpcXVlIGVtICoqQWRkIE5ldyDihpIgUHJvamVjdCoqIGUgaW1wb3J0ZSBlc3RlIHJlcG9zaXTDs3JpbyAoYFRoaWFnb2R5YXovVHJhZmVnb2xvY2FsYCkuCjIuIEZyYW1ld29yazogKipPdGhlcioqLiBCdWlsZDogbmVuaHVtLiBPdXRwdXQ6IHJhaXogZG8gcmVwb3NpdMOzcmlvLgozLiBEZXBsb3kuIE8gc2l0ZSBmaWNhIGVtIGB0cmFmZWdvbG9jYWwudmVyY2VsLmFwcGAgKG91IG5vIGRvbcOtbmlvIHByw7NwcmlvIGNvbmZpZ3VyYWRvKS4KNC4gQ2FkYSBwdXNoIG5hIGJyYW5jaCBgbWFpbmAgZmF6IGRlcGxveSBhdXRvbcOhdGljby4KCiMjIyBOZXRsaWZ5IChhbHRlcm5hdGl2YSkKMS4gRW0gW25ldGxpZnkuY29tXShodHRwczovL3d3dy5uZXRsaWZ5LmNvbSksICoqQWRkIG5ldyBzaXRlIOKGkiBJbXBvcnQgYW4gZXhpc3RpbmcgcHJvamVjdCoqIOKGkiBHaXRIdWIg4oaSIGVzdGUgcmVwb3NpdMOzcmlvLgoyLiBCdWlsZCBjb21tYW5kOiB2YXppby4gUHVibGlzaCBkaXJlY3Rvcnk6IGAuYCAocmFpeikuCjMuIERlcGxveS4gTyBzaXRlIGZpY2EgZW0gYHRyYWZlZ29sb2NhbC5uZXRsaWZ5LmFwcGAgKG91IG5vIGRvbcOtbmlvIHByw7NwcmlvIGNvbmZpZ3VyYWRvKS4KCiMjIyBEb23DrW5pbyBwcsOzcHJpbyAob3BjaW9uYWwsIHJlY29tZW5kYWRvKQpSZWdpc3RyYXIgKGV4LjogUmVnaXN0cm8uYnIsIH5SJCA0MOKAkzYwL2FubykgZSBhcG9udGFyIG8gRE5TIHBhcmEgYSBWZXJjZWwvTmV0bGlmeSwgYXRpdmFuZG8gSFRUUFMuIEV4LjogYHRyYWZlZ29sb2NhbC5kZXNicmF2ZS5tYXJrZXRpbmdgLiBPIGxpbmsgY3VydG8gZGUgbWFyY2EgZmljYSBgc2V1c2l0ZS5jb20uYnIvY29tcHJhcmAuCgojIyBGbHV4byBjb21wbGV0byBkbyBwcm9qZXRvCgoxLiAqKktpd2lmeToqKiBjcmlhciBvIHByb2R1dG8gIlRyw6FmZWdvIExvY2FsOiBvIG3DqXRvZG8gRGVzYnJhdmUiIChwYWdhbWVudG8gw7puaWNvLCDDoXJlYSBkZSBtZW1icm9zIGRhIEtpd2lmeSksIDcgbcOzZHVsb3MsIHByZcOnbyBSJCAxOTcsIGNoZWNrb3V0IGNvbSBQaXgvY2FydMOjby9ib2xldG8sIFBpeGVsIGNvbmZpZ3VyYWRvLgoyLiAqKlDDoWdpbmE6KiogdHJvY2FyIG8gbGluayBkbyBjaGVja291dCBlIG8gUGl4ZWwgSUQgYXF1aSwgcHVibGljYXIgbmEgVmVyY2VsL05ldGxpZnkuCjMuICoqUGl4ZWw6KiogY3JpYXIvdmVyaWZpY2FyIFBpeGVsIGUgZG9tw61uaW8gbmEgQk1fQnJhdmFyaV9CdXJndWVyOyB0ZXN0YXIgZXZlbnRvcyAoUGFnZVZpZXcsIFZpZXdDb250ZW50LCBJbml0aWF0ZUNoZWNrb3V0LCBQdXJjaGFzZSkgbm8gR2VyZW5jaWFkb3IgZGUgRXZlbnRvcy4KNC4gKipUcsOhZmVnbyBwYWdvOioqIGNhbXBhbmhhIHBhdXNhZGEgbmEgQk1fQnJhdmFyaV9CdXJndWVyIChhZF9hY2NvdW50X2lkIDY1MTY2OTM5MTMwNDQ2NSksIG9iamV0aXZvIFZlbmRhcywgRmFjZWJvb2sgKyBJbnN0YWdyYW0sIHRlc3RlIEFCTyBSJCA2MC9kaWEgw5cgNyBkaWFzID0gUiQgNDIwLiBBdGl2YcOnw6NvIHPDsyBjb20gbyBkaW5oZWlybyBhZGljaW9uYWRvIHBlbG8gVGhpYWdvLgoKIyMgUmVncmFzIGRlc3RlIHJlcG9zaXTDs3JpbwoKLSBOdW5jYSBpbnZlbnRhciBkZXBvaW1lbnRvcywgcmVzdWx0YWRvcywgbsO6bWVyb3MgZGUgYWx1bm9zIG91IFBpeGVsIElELgotIFRvZG8gcGxhY2Vob2xkZXIgZXN0w6EgbWFyY2FkbyBjb20gYFNFVS1MSU5LLUFRVUlgIC8gYFNFVS1QSVhFTC1JRGAgLyAiUEVOREVOVEUiLgotIFNlbSBjbG9ha2VyOiBvIGJvdMOjbyBkZSBjb21wcmEgbW9zdHJhIHF1ZSB2YWkgcGFyYSBvIGNoZWNrb3V0IHNlZ3VybyBkYSBLaXdpZnksIGUgbyBkZXN0aW5vIMOpIG8gbWVzbW8gcGFyYSByZXZpc29yIGUgdmlzaXRhbnRlLgo=
+# Tráfego Local: o método Desbrave
+
+Página de vendas + conteúdo do curso **"Tráfego Local: o método Desbrave"**, da Desbrave Marketing (Thiago, Nova Iguaçu/RJ).
+
+- **Promessa:** em 30 dias, montar e rodar a primeira campanha de um negócio local no Instagram e no Facebook, e aprender a ler os números sem queimar dinheiro.
+- **Público:** donos de hamburgueria, lanchonete, depósito de bebida, barbearia, clínica, academia e pequenos comércios; e social medias iniciantes.
+- **Preço:** de R$ 497 por **R$ 197** à vista ou 12x de R$ 19,90. Líquido por venda na Kiwify: R$ 176,80 (taxa 8,99% + R$ 2,49).
+- **Plataforma de venda:** Kiwify (checkout + área de membros). **Nada aqui promete renda ou resultado garantido.**
+
+## Arquivos
+
+| Arquivo | O quê |
+|---|---|
+| `index.html` | Página de vendas completa (mobile-first, sem dependências pesadas) |
+| `comprar/index.html` | Redirect de marca própria para o checkout da Kiwify (`/comprar`) |
+| `curso/modulo-01-o-jogo-do-trafego-local.md` … `curso/modulo-07-vender-o-servico.md` | Conteúdo completo do curso: objetivo, aulas e roteiro de gravação por módulo |
+| `README.md` | Este arquivo |
+
+## Antes de publicar — 3 trocas obrigatórias
+
+1. **Link do checkout da Kiwify:** procure por `SEU-LINK-AQUI` em `index.html` e em `comprar/index.html` e troque pelo link real do checkout (aba Links do produto na Kiwify). Mantenha os parâmetros UTM.
+2. **Meta Pixel:** em `index.html` o bloco do Pixel está comentado. Descomente e troque `SEU-PIXEL-ID` pelo Pixel ID real da BM_Bravari_Burguer. **Nunca invente um Pixel ID.**
+3. **Prova social:** a seção de depoimentos da página está marcada como placeholder. Só publique depoimentos/prints reais **com autorização** do cliente.
+
+## Como publicar
+
+> **GitHub Pages não pode ser usado como hospedagem comercial** (termos do GitHub proíbem usar o Pages para tocar um negócio/loja online). O repositório fica aqui no GitHub para versionamento, e o site é publicado em **Vercel ou Netlify (planos gratuitos)**.
+
+### Vercel (recomendado)
+1. Em [vercel.com](https://vercel.com), clique em **Add New → Project** e importe este repositório (`Thiagodyaz/Trafegolocal`).
+2. Framework: **Other**. Build: nenhum. Output: raiz do repositório.
+3. Deploy. O site fica em `trafegolocal.vercel.app` (ou no domínio próprio configurado).
+4. Cada push na branch `main` faz deploy automático.
+
+### Netlify (alternativa)
+1. Em [netlify.com](https://www.netlify.com), **Add new site → Import an existing project** → GitHub → este repositório.
+2. Build command: vazio. Publish directory: `.` (raiz).
+3. Deploy. O site fica em `trafegolocal.netlify.app` (ou no domínio próprio configurado).
+
+### Domínio próprio (opcional, recomendado)
+Registrar (ex.: Registro.br, ~R$ 40–60/ano) e apontar o DNS para a Vercel/Netlify, ativando HTTPS. Ex.: `trafegolocal.desbrave.marketing`. O link curto de marca fica `seusite.com.br/comprar`.
+
+## Fluxo completo do projeto
+
+1. **Kiwify:** criar o produto "Tráfego Local: o método Desbrave" (pagamento único, área de membros da Kiwify), 7 módulos, preço R$ 197, checkout com Pix/cartão/boleto, Pixel configurado.
+2. **Página:** trocar o link do checkout e o Pixel ID aqui, publicar na Vercel/Netlify.
+3. **Pixel:** criar/verificar Pixel e domínio na BM_Bravari_Burguer; testar eventos (PageView, ViewContent, InitiateCheckout, Purchase) no Gerenciador de Eventos.
+4. **Tráfego pago:** campanha pausada na BM_Bravari_Burguer (ad_account_id 651669391304465), objetivo Vendas, Facebook + Instagram, teste ABO R$ 60/dia × 7 dias = R$ 420. Ativação só com o dinheiro adicionado pelo Thiago.
+
+## Regras deste repositório
+
+- Nunca inventar depoimentos, resultados, números de alunos ou Pixel ID.
+- Todo placeholder está marcado com `SEU-LINK-AQUI` / `SEU-PIXEL-ID` / "PENDENTE".
+- Sem cloaker: o botão de compra mostra que vai para o checkout seguro da Kiwify, e o destino é o mesmo para revisor e visitante.
