@@ -204,55 +204,178 @@ footer{background:#fff;margin-top:34px;padding:30px 16px 20px;color:var(--muted)
  .cartitem img{width:70px;height:70px}
  .row{flex-direction:column;gap:0}
 }
+
+/* ===== App marketplace (mobile-first, marca Mercado Top) ===== */
+:root{--pink:#e6007e;--bg:#f5f5f5}
+body{padding-bottom:0}
+header{box-shadow:none}
+.hwrap{max-width:1200px;padding:12px 14px 0}
+.htop{gap:12px}
+.avatarbtn{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid rgba(0,0,0,.08);background:#fff;font-weight:700;font-size:16px;color:#333;display:flex;align-items:center;justify-content:center}
+.logo{display:none}
+.search{max-width:none;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.18);align-items:center}
+.search input{padding:13px 6px 13px 4px;font-size:16px}
+.search .sicon{padding-left:16px;color:#999;font-size:19px}
+.search button{border-left:0;padding:0 16px;font-size:20px;color:#333}
+.bellbtn{position:relative;background:none;border:0;font-size:26px;line-height:1;padding:4px}
+.bellbtn .nbadge{position:absolute;top:-4px;right:-6px;background:#f23d4f;color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:2px solid var(--primary)}
+.hactions{gap:8px}
+.addrrow{display:flex;align-items:center;gap:7px;padding:13px 2px 4px;font-size:16px;color:#333;background:none;border:0;width:100%;text-align:left}
+.addrrow .pin{font-size:18px}.addrrow .chev{font-size:13px;color:#666}
+.hnav{gap:26px;padding:12px 2px 0}
+.hnav button{font-size:17px;color:#333;padding:2px 0 10px}
+.hnav button.on{font-weight:700;border-bottom:3px solid #333}
+.topplus{margin:12px 0 0;background:var(--pink);color:#fff;border:0;width:100%;border-radius:999px;padding:15px 20px;display:flex;align-items:center;gap:10px;font-size:16px;text-align:left}
+.topplus b{font-size:19px;font-style:italic}.topplus .arr{margin-left:auto;font-size:22px}
+.announce{display:none!important}
+main{padding:0 10px 90px}
+.shortcuts{display:flex;gap:6px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:none;background:linear-gradient(180deg,#fff8bf,#f5f5f5 78%)}
+.shortcuts::-webkit-scrollbar{display:none}
+.shortcut{flex:0 0 82px;background:none;border:0;text-align:center;font-size:13px;color:#333;line-height:1.25}
+.shortcut .sic{width:62px;height:62px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.shortcut .stag{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:#3483fa;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.shortcut .stag.green{background:#00a650}.shortcut .stag.pink{background:var(--pink)}
+.masonry{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-top:8px}
+.mcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tallbanner{border-radius:10px;overflow:hidden;position:relative;min-height:430px;background:#123;color:#fff;cursor:pointer;box-shadow:var(--shadow)}
+.tallbanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tallbanner .tbcap{position:absolute;inset:auto 0 0;padding:70px 16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.tallbanner .tbtag{display:inline-block;background:var(--primary);color:#333;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:10px}
+.tallbanner h3{font-size:25px;line-height:1.15}.tallbanner p{margin-top:7px;font-size:15px}
+.tallbanner .tbdots{display:flex;gap:6px;margin-top:14px}.tallbanner .tbdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}.tallbanner .tbdots i.on{background:#3483fa}
+.card{border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.card img{height:190px}
+.card .body{border-top:0;padding:10px 12px 13px}
+.card h4{font-size:15px;min-height:0;white-space:nowrap;text-overflow:ellipsis;display:block}
+.bestseller{display:inline-block;background:#ff6a2b;color:#fff;font-weight:800;font-size:11px;letter-spacing:.4px;border-radius:4px;padding:4px 8px;margin-top:-14px;position:relative;z-index:2;align-self:flex-start}
+.addcart{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--secondary);font-size:21px;box-shadow:0 2px 8px rgba(0,0,0,.22);z-index:3}
+.soldline{color:#999;font-size:13px;margin-left:auto}
+.pixsel{align-self:flex-start;background:#e3edfb;color:var(--secondary);font-weight:600;font-size:13px;border-radius:5px;padding:5px 8px;line-height:1.35}
+.freepill{align-self:flex-start;background:var(--greenbg);color:var(--green);font-weight:700;font-size:14px;border-radius:999px;padding:4px 10px}
+.flash{background:var(--primary);border-radius:10px;padding:14px 10px 10px;margin:16px 0}
+.flashhead{display:flex;align-items:center;gap:10px;padding:0 4px 12px}
+.flashhead h2{font-size:21px;font-weight:900;line-height:1.05;letter-spacing:-.3px}
+.flashhead .cd{margin-left:auto;display:flex;gap:4px;align-items:center;font-weight:800}
+.flashhead .cd span{background:#fff;border-radius:5px;padding:4px 6px;font-size:14px}
+.flashlist{display:flex;flex-direction:column;gap:8px}
+.flashitem{display:flex;gap:12px;background:#fff;border-radius:8px;padding:9px;cursor:pointer;align-items:center}
+.flashitem img{width:92px;height:92px;object-fit:cover;border-radius:6px}
+.flashitem .foff{background:#fff3b0;font-weight:800;font-size:13px;border-radius:4px;padding:3px 7px;display:inline-block}
+.flashitem .fold{color:#999;text-decoration:line-through;margin-top:6px}
+.flashitem .fprice{font-size:21px;margin-top:2px}
+.flashitem h5{font-size:14px;font-weight:500;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e6e6e6;z-index:50;display:none;grid-template-columns:repeat(5,1fr);padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+.bottomnav button{background:none;border:0;font-size:12px;color:#333;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.bottomnav .bic{font-size:25px;line-height:1}
+.bottomnav button.on{color:var(--secondary);font-weight:600}
+.bottomnav .cbadge{position:absolute;top:-3px;right:calc(50% - 24px);background:#f23d4f;color:#fff;border-radius:999px;font-size:10px;font-weight:800;min-width:18px;height:18px;display:none;align-items:center;justify-content:center}
+/* Mais / Perfil */
+body.bare header,body.bare footer{display:none}
+body.bare main{padding:0 0 90px;max-width:none}
+.pagehead{background:var(--primary);padding:16px 16px 18px}
+.pagehead .prow{display:flex;align-items:center;gap:14px}
+.pagehead .avatarbtn{width:64px;height:64px;flex-basis:64px;font-size:22px}
+.pagehead h2{font-size:23px}.pagehead .sub{font-size:16px;margin-top:2px}
+.pagehead .hicons{margin-left:auto;display:flex;gap:18px;align-items:center}
+.paystrip{margin-top:12px;background:#fff3a6;border:0;width:100%;border-radius:999px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:16px;text-align:left}
+.paystrip .arr{margin-left:auto}
+.morewrap{max-width:900px;margin:auto;padding:14px 12px 30px;display:flex;flex-direction:column;gap:14px}
+.assistcard{background:linear-gradient(90deg,#e3f0ff,#f2f8ff);border:0;border-radius:12px;padding:18px;text-align:left;width:100%}
+.assistcard b{font-size:18px}.assistcard span{display:block;color:#666;margin-top:4px;font-size:15px}
+.mcard{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mcard h3{font-size:19px;margin-bottom:14px}
+.activity{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.activity button{background:none;border:0;font-size:14px;line-height:1.3;position:relative}
+.activity .aic{font-size:31px;display:block;margin-bottom:7px}
+.activity .abadge{position:absolute;top:-5px;right:calc(50% - 26px);background:#f23d4f;color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+.duogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo{background:#fff;border:1px solid #eee;border-radius:10px;padding:16px;text-align:left;display:flex;align-items:center;gap:12px;font-size:16px;width:100%;position:relative;min-height:72px}
+.duo .dic{font-size:29px;flex:0 0 auto}
+.duo small{display:block;color:var(--secondary);font-size:14px;margin-top:3px}
+.duo .arr{margin-left:auto;color:#999}
+.duo .ntag{position:absolute;top:0;right:0;background:#e3edfb;color:var(--secondary);font-size:10px;font-weight:800;border-radius:0 10px 0 8px;padding:3px 8px}
+.duo .ntag.green{background:var(--greenbg);color:var(--green)}
+.wide{grid-column:1/-1}
+.profilehead{background:var(--primary);padding:14px 16px 34px;text-align:center;position:relative}
+.profilehead .back{position:absolute;left:14px;top:14px;background:none;border:0;font-size:26px}
+.profilehead h2{font-size:19px;font-weight:500}
+.profilehead .bigavatar{width:118px;height:118px;border-radius:50%;background:#fff;margin:26px auto 16px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:600}
+.profilehead .pname{font-size:25px;font-weight:800}
+.profilehead .pmail{font-size:16px;margin-top:5px}
+.securepill{max-width:900px;margin:24px auto 0;background:#fff3a6;border-radius:28px;padding:18px 22px;text-align:left;font-size:16px;line-height:1.45}
+.securepill a{font-weight:600;cursor:pointer}
+.menulist{max-width:900px;margin:auto;background:#fff;padding:8px 0 24px}
+.menuitem{display:flex;align-items:center;gap:18px;width:100%;background:none;border:0;border-bottom:1px solid #f2f2f2;padding:19px 22px;font-size:17px;text-align:left}
+.menuitem .mic{font-size:24px;width:30px;text-align:center}
+.menuitem .arr{margin-left:auto;color:#999}
+.menuitem .alertdot{background:#ff6a2b;color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.menuitem .ntag{background:#3483fa;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px}
+.internal{max-width:900px;margin:auto;padding:16px 12px 30px}
+.internal h2{font-size:24px;margin:8px 0 14px}
+.coupon{border:2px dashed var(--secondary);border-radius:12px;padding:18px;background:#f5f9ff;margin-bottom:12px}
+.videogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.videocard{border-radius:12px;overflow:hidden;position:relative;background:#111;color:#fff;cursor:pointer;border:0;text-align:left;padding:0}
+.videocard img{width:100%;height:250px;object-fit:cover;opacity:.88}
+.videocard .vplay{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);color:#333;display:flex;align-items:center;justify-content:center;font-size:22px}
+.videocard .vcap{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:14px}
+@media(max-width:900px){.bottomnav{display:grid}footer{padding-bottom:96px}}
+@media(min-width:901px){
+ .masonry{grid-template-columns:1.1fr 1fr 1fr 1fr}
+ .flashlist{display:grid;grid-template-columns:1fr 1fr}
+ .shortcuts{justify-content:center}
+ main{padding-bottom:40px}
+}
+@media(max-width:620px){
+ .hwrap{padding:10px 12px 0}.htop{flex-wrap:nowrap;gap:10px}
+ .search{order:0;flex:1}.hactions{display:none}
+ .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .card img{height:165px}.tallbanner{min-height:400px}
+ .activity button{font-size:13px}
+ .duogrid{gap:8px}.duo{font-size:15px;padding:14px 12px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="hwrap">
     <div class="htop">
-      <div class="logo" id="logo" onclick="go('home')">Mercado<span>Top</span></div>
-      <div class="search"><input id="q" placeholder="Buscar produtos, marcas e muito mais..." oninput="onSearch()"><button onclick="onSearch()" aria-label="Buscar">⌕</button></div>
-      <div class="hactions">
-        <span id="userArea"></span>
-        <button class="hlink" onclick="openCart()">Compras</button>
+      <button class="avatarbtn" id="avatarBtn" onclick="openProfile()" aria-label="Meu perfil">MT</button>
+      <div class="search"><span class="sicon">⌕</span><input id="q" placeholder="Buscar na Mercado Top" oninput="onSearch()"><button onclick="openCameraSearch()" aria-label="Buscar por foto">📷</button></div>
+      <button class="bellbtn" onclick="openNotifications()" aria-label="Notificações">🔔<span class="nbadge" id="notifBadge">3</span></button>
+      <div class="hactions"><span id="userArea"></span>
         <button class="cartbtn" onclick="openCart()" aria-label="Carrinho">🛒<span class="badge" id="cartBadge" style="display:none">0</span></button>
       </div>
     </div>
-    <nav class="hnav" id="hnav">
-      <span class="loc">Enviar para<b>📍 Brasil</b></span>
-    </nav>
+    <button class="addrrow" onclick="editAddress()"><span class="pin">📍</span><span id="addrText">Enviar para Brasil</span><span class="chev">⌄</span></button>
+    <nav class="hnav" id="hnav"></nav>
+    <button class="topplus" onclick="openPage('topplus')"><b>Top+</b><span>Aproveite benefícios que se pagam sozinhos</span><span class="arr">›</span></button>
   </div>
   <div class="announce" id="announce"></div>
+  <div id="logo" style="display:none"></div>
 </header>
 
 <main>
   <!-- HOME -->
   <section class="view on" id="view-home">
-    <div class="carousel" id="carousel">
-      <div class="slides" id="slides"></div>
-      <button class="arrow prev" onclick="moveSlide(-1)">‹</button>
-      <button class="arrow next" onclick="moveSlide(1)">›</button>
-      <div class="dots" id="dots"></div>
+    <div class="shortcuts" id="shortcuts"></div>
+    <div class="masonry" id="masonry"></div>
+    <div class="flash" id="flashBox">
+      <div class="flashhead"><h2>OFERTAS<br>RELÂMPAGO</h2><div class="cd" id="countdown"><span>00</span>:<span>00</span>:<span>00</span></div></div>
+      <div class="flashlist" id="deals"></div>
     </div>
-    <div class="benefits">
+    <div class="section">
+      <div class="sechead"><h2 id="gridTitle">Para você</h2></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" style="display:none"><div class="big">🔍</div><p>Nenhum produto encontrado. Tente outra busca ou categoria.</p></div>
+    </div>
+    <div class="section"><div class="sechead"><h2>Categorias</h2></div><div class="cats" id="cats"></div></div>
+    <div class="benefits" style="margin:18px 0">
       <div class="benefit"><span class="ic">💳</span><div><b>Parcele sem juros</b><span>em até 10x no cartão</span></div></div>
       <div class="benefit"><span class="ic">🚚</span><div><b>Frete grátis</b><span id="benefitShip">em compras selecionadas</span></div></div>
       <div class="benefit"><span class="ic">🛡️</span><div><b>Compra garantida</b><span>receba ou devolvemos</span></div></div>
       <div class="benefit"><span class="ic">↩️</span><div><b>Devolução grátis</b><span>em até 30 dias</span></div></div>
     </div>
-    <div class="section">
-      <div class="sechead"><h2>Ofertas do dia</h2><span class="countdown" id="countdown">⏰ --:--:--</span><a onclick="showAll()">Ver todas as ofertas</a></div>
-      <div class="grid" id="deals"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-    </div>
-    <div class="section">
-      <div class="sechead"><h2>Categorias</h2></div>
-      <div class="cats" id="cats"></div>
-    </div>
-    <div class="section">
-      <div class="sechead"><h2 id="gridTitle">Para você</h2></div>
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="empty" style="display:none"><div class="big">🔍</div><p>Nenhum produto encontrado para a sua busca.</p></div>
-    </div>
+    <div class="carousel" id="carousel" style="display:none"><div class="slides" id="slides"></div><div class="dots" id="dots"></div></div>
   </section>
 
   <!-- PRODUCT -->
@@ -263,6 +386,9 @@ footer{background:#fff;margin-top:34px;padding:30px 16px 20px;color:var(--muted)
 
   <!-- CHECKOUT -->
   <section class="view" id="view-checkout"><div id="checkoutView"></div></section>
+  <section class="view" id="view-page"><div id="pageView"></div></section>
+  <section class="view" id="view-more"><div id="moreView"></div></section>
+  <section class="view" id="view-profile"><div id="profileView"></div></section>
 </main>
 
 <footer>
@@ -278,6 +404,13 @@ footer{background:#fff;margin-top:34px;padding:30px 16px 20px;color:var(--muted)
   </div>
 </footer>
 
+<nav class="bottomnav" id="bottomNav">
+  <button data-nav="home" class="on" onclick="go('home')"><span class="bic">⌂</span>Início</button>
+  <button data-nav="videos" onclick="openPage('videos')"><span class="bic">▷</span>Lives e Vídeos</button>
+  <button data-nav="cart" onclick="openCart()"><span class="bic">🛒</span>Carrinho<span class="cbadge" id="cartBadge2">0</span></button>
+  <button data-nav="top" onclick="openPage('assistente')"><span class="bic">✦</span>Top</button>
+  <button data-nav="more" onclick="openMore()"><span class="bic">☰</span>Mais</button>
+</nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -301,8 +434,13 @@ function openModal(html){ $("sheet").innerHTML = '<button class="close" onclick=
   $("modal").classList.add("open"); document.body.style.overflow = "hidden"; }
 function closeModal(){ $("modal").classList.remove("open"); document.body.style.overflow = ""; }
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
-function go(view){ document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
-  $("view-" + view).classList.add("on"); window.scrollTo({ top: 0 }); }
+let currentView="home";
+function go(view){ currentView=view; document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
+  $("view-" + view).classList.add("on"); window.scrollTo({ top: 0 });
+  document.body.classList.toggle("bare", view==="more"||view==="profile");
+  const map={home:"home",cart:"cart",more:"more",profile:"more"};
+  document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.toggle("on",b.dataset.nav===(map[view]||"")));
+}
 
 /* Fotos reais (Unsplash) por palavra-chave, usadas quando o produto não tem foto própria */
 const U = id => "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=800&q=80";
@@ -351,7 +489,10 @@ function starsHTML(r, n){
 }
 
 /* ===== Conta do cliente ===== */
+function initials(){ if(!currentUser) return "MT"; return currentUser.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase(); }
 function renderUserArea(){
+  const ab=$("avatarBtn"); if(ab) ab.textContent=initials();
+  const at=$("addrText"); if(at) at.textContent="Enviar para "+(localStorage.getItem("mt_address")||"Brasil");
   $("userArea").innerHTML = currentUser
     ? '<button class="hlink" onclick="toast(\'Olá, ' + esc(currentUser.name.split(" ")[0]) + '!\')">Olá, ' +
       esc(currentUser.name.split(" ")[0]) + '</button>' +
@@ -427,31 +568,29 @@ async function load(){
     $("deals").innerHTML = "";
     return;
   }
-  restoreUser(); applySettings(); renderNav(); renderCarousel(); renderCats(); render(); updateBadge(); startCountdown();
+  restoreUser(); applySettings(); renderNav(); renderShortcuts(); renderCarousel(); renderCats(); render(); updateBadge(); startCountdown();
 }
 function applySettings(){
   const s = store.settings;
   document.documentElement.style.setProperty("--primary", s.primaryColor || "#ffe600");
   document.documentElement.style.setProperty("--secondary", s.secondaryColor || "#3483fa");
   document.title = s.storeName || "Mercado Top";
-  $("logo").innerHTML = s.logoUrl ? '<img src="' + esc(s.logoUrl) + '" alt="' + esc(s.storeName) + '">'
-    : esc((s.storeName || "Mercado Top").replace(/\s*Top\s*$/i, "")) + "<span>Top</span>";
+  if($("logo")) $("logo").textContent=s.storeName||"Mercado Top";
   $("announce").textContent = s.announcement || "";
   $("announce").style.display = s.announcement ? "block" : "none";
   $("footerText").textContent = s.footerText || "";
   $("benefitShip").textContent = "em compras a partir de " + money(s.freeShippingFrom || 79);
 }
 function categories(){ return [...new Set(store.products.filter(p => p.active !== false).map(p => p.category))]; }
+const TABS=[["Tudo",null],["Moda",/moda|tênis|tenis|roupa|óculos|oculos|mochila/i],["Beleza",/beleza|perfume|cosm/i],["Celulares",/celular|smartphone|fone|smartwatch/i],["Veículos",/veículo|veiculo|automotivo|capacete|moto|carro/i],["Lar",/casa|lar|panela|cafeteira|liquidificador|air fryer|aspirador|cadeira/i],["Computação",/informática|informatica|notebook|mouse|teclado|tv|tecnologia/i],["Games",/game|controle|videogame/i],["Esporte",/esporte|corrida|tênis|tenis/i]];
+let activeTab="Tudo";
 function renderNav(){
-  const base = '<span class="loc">Enviar para<b>📍 Brasil</b></span>';
-  $("hnav").innerHTML = base + ["Todos", ...categories()].map(c =>
-    '<button class="' + (c === category ? "on" : "") + '" onclick="setCategory(\'' +
-    esc(c).replace(/'/g, "\\'") + '\')">' + esc(c) + "</button>").join("") +
-    '<button onclick="openCart()">Meus pedidos</button>';
+  $("hnav").innerHTML=TABS.map(t=>'<button class="'+(t[0]===activeTab?"on":"")+'" onclick="setTab(\''+t[0]+'\')">'+t[0]+"</button>").join("");
 }
-function setCategory(c){ category = c; go("home"); renderNav(); renderCats(); render();
+function setTab(t){ activeTab=t; category="Todos"; go("home"); renderNav(); render(); }
+function setCategory(c){ activeTab="Tudo"; category = c; go("home"); renderNav(); renderCats(); render();
   $("gridTitle").scrollIntoView({ behavior: "smooth" }); }
-function showAll(){ category = "Todos"; $("q").value = ""; renderNav(); renderCats(); render();
+function showAll(){ activeTab="Tudo"; category = "Todos"; $("q").value = ""; renderNav(); renderCats(); render();
   $("gridTitle").scrollIntoView({ behavior: "smooth" }); }
 function renderCarousel(){
   const banners = store.banners.length ? store.banners :
@@ -479,7 +618,7 @@ function startCountdown(){
     const h = String(Math.floor(s / 3600)).padStart(2, "0"),
           m = String(Math.floor(s % 3600 / 60)).padStart(2, "0"),
           sec = String(s % 60).padStart(2, "0");
-    $("countdown").textContent = "⏰ Termina em " + h + ":" + m + ":" + sec;
+    $("countdown").innerHTML="<span>"+h+"</span>:<span>"+m+"</span>:<span>"+sec+"</span>";
   };
   tick(); setInterval(tick, 1000);
 }
@@ -488,34 +627,56 @@ function renderCats(){
     '<button class="cat" onclick="setCategory(\'' + esc(c).replace(/'/g, "\\'") + '\')">' +
     '<span class="ic">' + (CAT_ICONS[c] || "🛍️") + "</span>" + esc(c) + "</button>").join("");
 }
+function favs(){ try{return JSON.parse(localStorage.getItem("mt_favs")||"[]")}catch(e){return[]} }
+function toggleFav(id,ev){ ev.stopPropagation(); let f=favs(); f=f.includes(id)?f.filter(x=>x!==id):[...f,id];
+  localStorage.setItem("mt_favs",JSON.stringify(f)); toast(f.includes(id)?"Adicionado aos favoritos ❤️":"Removido dos favoritos"); render(); }
 function cardHTML(p){
-  const off = offPct(p);
-  return '<article class="card" onclick="openProduct(' + p.id + ')">' +
-    '<div class="imgwrap"><img loading="lazy" src="' + esc(productPhoto(p)) + '" alt="' + esc(p.name) + '">' +
-    '<button class="heart" onclick="event.stopPropagation();toast(\'Adicionado aos favoritos ❤️\')">♡</button></div>' +
-    '<div class="body"><h4>' + esc(p.name) + "</h4>" + starsHTML(p.rating, p.reviewsCount) +
-    (off ? '<div class="old">' + money(p.oldPrice) + "</div>" : "") +
-    '<div class="priceline"><span class="price">' + priceHTML(p.price) + "</span>" +
-    (off ? '<span class="off">' + off + "% OFF</span>" : "") + "</div>" +
-    '<div class="inst">em <b>10x ' + money(p.price / 10) + " sem juros</b></div>" +
-    '<div class="pixline">' + money(p.price * 0.95) + " no Pix (5% OFF)</div>" +
-    '<div class="ship">' + (freeShip(p) ? 'Frete grátis <span class="full">⚡ FULL</span>'
-      : "Frete " + money(store.settings.shipping)) + "</div></div></article>";
+  const off=offPct(p), fav=favs().includes(p.id);
+  return '<article class="card" onclick="openProduct('+p.id+')">'+
+   '<div class="imgwrap"><img loading="lazy" src="'+esc(productPhoto(p))+'" alt="'+esc(p.name)+'">'+
+   '<button class="heart" onclick="toggleFav('+p.id+',event)">'+(fav?"♥":"♡")+"</button>"+
+   '<button class="addcart" aria-label="Adicionar ao carrinho" onclick="event.stopPropagation();addCart('+p.id+')">🛒+</button></div>'+
+   '<div class="body">'+((p.sold||0)>=500?'<span class="bestseller">MAIS VENDIDO</span>':"")+
+   "<h4>"+esc(p.name)+"</h4>"+
+   (off?'<div class="old">'+money(p.oldPrice)+"</div>":"")+
+   '<div class="priceline"><span class="price">'+priceHTML(p.price)+"</span>"+
+   '<span class="soldline">+'+Number(p.sold||0).toLocaleString("pt-BR")+" vendidos</span></div>"+
+   '<span class="pixsel">'+(off?off+"% OFF · ":"")+"5% OFF no Pix<br>"+money(p.price*0.95)+"</span>"+
+   '<div class="inst">em <b>10x '+money(p.price/10)+" sem juros</b></div>"+
+   (freeShip(p)?'<span class="freepill">🚚 Frete grátis ⚡</span>':'<div class="ship">Frete '+money(store.settings.shipping)+"</div>")+
+   "</div></article>";
 }
+function flashHTML(p){ const off=offPct(p);
+  return '<div class="flashitem" onclick="openProduct('+p.id+')"><img src="'+esc(productPhoto(p))+'" alt="">'+
+  "<div>"+(off?'<span class="foff">'+off+"% OFF</span>":"")+
+  (off?'<div class="fold">'+money(p.oldPrice)+"</div>":"")+
+  '<div class="fprice">'+priceHTML(p.price)+"</div><h5>"+esc(p.name)+"</h5></div></div>"; }
 function onSearch(){ go("home"); render(); }
 function render(){
-  if (!store) return;
-  const q = $("q").value.trim().toLowerCase();
-  const active = store.products.filter(p => p.active !== false);
-  const deals = [...active].sort((a, b) => offPct(b) - offPct(a)).slice(0, 5);
-  $("deals").innerHTML = deals.map(cardHTML).join("");
-  const list = active.filter(p =>
-    (category === "Todos" || p.category === category) &&
-    (!q || (p.name + " " + p.category).toLowerCase().includes(q)));
-  $("gridTitle").textContent = q ? 'Resultados para "' + $("q").value.trim() + '"'
-    : category === "Todos" ? "Para você" : category;
-  $("grid").innerHTML = list.map(cardHTML).join("");
-  $("empty").style.display = list.length ? "none" : "block";
+  if(!store) return;
+  const q=$("q").value.trim().toLowerCase();
+  const active=store.products.filter(p=>p.active!==false);
+  const deals=[...active].sort((a,b)=>offPct(b)-offPct(a)).slice(0,4);
+  $("deals").innerHTML=deals.map(flashHTML).join("");
+  const tab=TABS.find(t=>t[0]===activeTab);
+  const list=active.filter(p=>(category==="Todos"||p.category===category)&&
+    (!tab||!tab[1]||tab[1].test(p.name+" "+p.category))&&
+    (!q||(p.name+" "+p.category).toLowerCase().includes(q)));
+  const banners=store.banners.length?store.banners:[{title:store.settings.heroTitle,subtitle:store.settings.heroSubtitle,image:""}];
+  const b=banners[slideIdx%banners.length];
+  const tall='<div class="tallbanner" onclick="showAll()"><img src="'+esc(b.image||U(BANNER_PHOTOS[slideIdx%BANNER_PHOTOS.length]))+'" alt="">'+
+    '<div class="tbcap"><span class="tbtag">Mercado Top</span><h3>'+esc(b.title||"Ofertas da semana")+"</h3><p>"+esc(b.subtitle||"")+"</p>"+
+    '<div class="tbdots">'+banners.map((_,i)=>'<i class="'+(i===slideIdx%banners.length?"on":"")+'"></i>').join("")+"</div></div></div>";
+  const feat=[...active].sort((a,b2)=>(b2.sold||0)-(a.sold||0));
+  const colA=[tall,...feat.slice(2,4).map(cardHTML)].join("");
+  const colB=feat.slice(0,2).map(cardHTML).join("");
+  $("masonry").innerHTML='<div class="mcol">'+colA+'</div><div class="mcol">'+colB+"</div>"+
+    (window.innerWidth>900?feat.slice(4,6).map(cardHTML).join(""):"");
+  $("gridTitle").textContent=q?'Resultados para "'+$("q").value.trim()+'"':activeTab!=="Tudo"?activeTab:category==="Todos"?"Para você":category;
+  $("grid").innerHTML=list.map(cardHTML).join("");
+  $("empty").style.display=list.length?"none":"block";
+  $("flashBox").style.display=(q||activeTab!=="Tudo"||category!=="Todos")?"none":"block";
+  $("masonry").style.display=(q||activeTab!=="Tudo"||category!=="Todos")?"none":"grid";
 }
 
 /* ===== Página do produto ===== */
@@ -631,6 +792,7 @@ function updateBadge(){
   const n = cart.reduce((a, i) => a + i.qty, 0);
   $("cartBadge").style.display = n ? "flex" : "none";
   $("cartBadge").textContent = n;
+  const b2=$("cartBadge2"); if(b2){ b2.style.display=n?"flex":"none"; b2.textContent=n; }
 }
 function addCart(id, qty, buyNow){
   qty = qty || 1;
@@ -652,12 +814,14 @@ function cartTotals(){
     if (p) { subtotal += p.price * i.qty; count += i.qty; } });
   const shipping = !subtotal || subtotal >= (store.settings.freeShippingFrom || 79)
     ? 0 : (store.settings.shipping || 0);
-  return { subtotal, shipping, total: subtotal + shipping, count };
+  const coupon = localStorage.getItem("mt_coupon")==="TOP10" ? subtotal*0.10 : 0;
+  return { subtotal, shipping, coupon, total: Math.max(0,subtotal+shipping-coupon), count };
 }
 function summaryHTML(btnLabel, onclick){
   const t = cartTotals();
   return '<div class="panel summary"><h2>Resumo da compra</h2>' +
     '<div class="line"><span>Produtos (' + t.count + ")</span><span>" + money(t.subtotal) + "</span></div>" +
+    (t.coupon?'<div class="line"><span>Cupom TOP10</span><span class="free">-'+money(t.coupon)+"</span></div>":"")+
     '<div class="line"><span>Frete</span><span class="' + (t.shipping ? "" : "free") + '">' +
       (t.shipping ? money(t.shipping) : "Grátis") + "</span></div>" +
     '<div class="line total"><span>Total</span><span>' + money(t.total) + "</span></div>" +
@@ -933,6 +1097,7 @@ function adminPanel(tab){
       '<label>Link de pagamento Mercado Pago</label>' +
       '<input id="sMpLink" type="url" placeholder="https://link.mercadopago.com.br/sualoja" value="' +
         esc(s.mercadoPagoLink || "") + '">' +
+      '<label style="display:flex;gap:8px;align-items:center"><input id="sUseFixed" type="checkbox" style="width:auto" '+(s.useFixedLink?"checked":"")+'> Usar link fixo como alternativa</label>'+
       '<p style="font-size:13px;color:var(--muted);line-height:1.5">Cole aqui o link de pagamento da sua ' +
       "conta Mercado Pago. O botão “Pagar com Mercado Pago” do checkout abrirá esse link. " +
       "Deixe vazio para mostrar o aviso de pagamento em liberação.</p>" +
@@ -998,6 +1163,181 @@ function deleteProduct(id){
   store.products = store.products.filter(x => x.id !== id);
   saveStore(); adminPanel("produtos");
 }
+
+/* ===== Atalhos, Mais, Perfil e áreas internas ===== */
+const SHORTCUTS=[
+ ["ofertas","🏷️","Ofertaço","2026",""],["cupons","🎟️","Cupons","",""],["pontos","⭐","Pontos","",""],
+ ["presentes","🎁","Amigo secreto","NOVO",""],["afiliados","🔗","Afiliados","GANHE $","green"],
+ ["lojas","🏪","Lojas","",""],["mercado","🧺","Mercado","",""],["vendidos","🌟","Mais vendidos","",""],
+ ["veiculos","🚗","Veículos","",""],["internacional","✈️","Internacional","",""],["categorias","➕","Ver mais","",""]];
+function renderShortcuts(){
+  $("shortcuts").innerHTML=SHORTCUTS.map(x=>'<button class="shortcut" onclick="openPage(\''+x[0]+'\')">'+
+   '<span class="sic">'+x[1]+(x[3]?'<span class="stag '+x[4]+'">'+x[3]+"</span>":"")+"</span>"+x[2]+"</button>").join("");
+}
+function editAddress(){
+  openModal("<h2>Endereço de entrega</h2><label>Cidade / endereço</label>"+
+   '<input id="addrInput" value="'+esc(localStorage.getItem("mt_address")||"")+'" placeholder="Ex.: Nova Iguaçu - RJ">'+
+   '<button class="btn primary" onclick="saveAddress()">Salvar endereço</button>');
+}
+function saveAddress(){ const v=$("addrInput").value.trim(); if(v)localStorage.setItem("mt_address",v);
+  renderUserArea(); closeModal(); toast("Endereço atualizado 📍"); }
+function openNotifications(){
+  $("notifBadge").style.display="none";
+  openModal("<h2>Notificações</h2>"+
+   '<div class="prodrow"><span>🏷️ <b>Ofertas relâmpago</b><br>Descontos novos hoje na Mercado Top.</span></div>'+
+   '<div class="prodrow"><span>🎟️ <b>Cupom TOP10</b><br>10% OFF esperando você em Cupons.</span></div>'+
+   '<div class="prodrow"><span>🚚 <b>Frete grátis</b><br>Em compras a partir de '+money(store?store.settings.freeShippingFrom:79)+".</span></div>");
+}
+function openCameraSearch(){
+  openModal("<h2>Buscar por foto</h2><p style='line-height:1.6;color:var(--muted)'>Envie uma foto do produto e a gente procura itens parecidos na loja.</p>"+
+   '<label>Foto do produto</label><input type="file" accept="image/*" onchange="toast(\'Foto recebida! Mostrando produtos em destaque.\');closeModal();showAll()">'+
+   '<button class="btn light" onclick="closeModal();showAll()">Ver produtos em destaque</button>');
+}
+function pageShell(title,body){
+  $("pageView").innerHTML='<div class="internal"><button class="hlink" style="display:inline-block" onclick="go(\'home\')">‹ Voltar</button><h2>'+esc(title)+"</h2>"+body+"</div>";
+  go("page");
+}
+function prodGrid(list){ return list.length?'<div class="grid">'+list.map(cardHTML).join("")+"</div>":
+  '<div class="empty"><div class="big">🛍️</div><p>Nada por aqui ainda. Veja as ofertas da loja.</p><button class="btn primary" style="max-width:300px;margin:auto" onclick="showAll()">Ver ofertas</button></div>'; }
+function byWords(re){ return store.products.filter(p=>p.active!==false&&re.test(p.name+" "+p.category)); }
+function openPage(key){
+  if(!store) return;
+  document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.toggle("on",
+    (key==="videos"&&b.dataset.nav==="videos")||(key==="assistente"&&b.dataset.nav==="top")));
+  const active=store.products.filter(p=>p.active!==false);
+  if(key==="ofertas") return pageShell("Ofertaço",prodGrid([...active].sort((a,b)=>offPct(b)-offPct(a))));
+  if(key==="vendidos") return pageShell("Mais vendidos",prodGrid([...active].sort((a,b)=>(b.sold||0)-(a.sold||0))));
+  if(key==="mercado") return pageShell("Mercado",prodGrid(byWords(/cafeteira|panela|liquidificador|air fryer|casa|lar/i).concat(active.slice(0,4))));
+  if(key==="veiculos") return pageShell("Veículos",prodGrid(byWords(/capacete|moto|automotivo|veículo|carro/i)));
+  if(key==="internacional") return pageShell("Internacional",'<div class="notice" style="margin:0 0 14px">🌎 Produtos importados selecionados, com compra garantida Mercado Top.</div>'+prodGrid(active.slice().reverse().slice(0,8)));
+  if(key==="presentes") return pageShell("Amigo secreto",'<div class="notice" style="margin:0 0 14px">🎁 Ideias de presente para todos os bolsos.</div>'+prodGrid([...active].sort((a,b)=>a.price-b.price).slice(0,8)));
+  if(key==="lojas") return pageShell("Lojas oficiais",'<div class="mcard"><h3>'+esc(store.settings.storeName||"Mercado Top")+' Store ✓</h3><p style="line-height:1.6;color:var(--muted)">Loja oficial da Mercado Top: postagem rápida, compra garantida e atendimento todos os dias.</p></div><div style="height:14px"></div>'+prodGrid(active.slice(0,8)));
+  if(key==="categorias") return pageShell("Categorias",'<div class="cats">'+categories().map(c=>'<button class="cat" onclick="setCategory(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+(CAT_ICONS[c]||"🛍️")+"</span>"+esc(c)+"</button>").join("")+"</div>");
+  if(key==="cupons"){
+    const applied=localStorage.getItem("mt_coupon")==="TOP10";
+    return pageShell("Cupons",
+     '<div class="coupon"><b style="font-size:20px">TOP10</b><p style="margin:6px 0;color:var(--muted)">10% OFF nos produtos do carrinho.</p>'+
+     '<button class="btn '+(applied?"light":"primary")+'" onclick="applyCoupon()">'+(applied?"Cupom aplicado ✓":"Aplicar cupom")+"</button></div>"+
+     '<div class="coupon"><b style="font-size:20px">FRETEGRATIS</b><p style="margin:6px 0;color:var(--muted)">Frete grátis a partir de '+money(store.settings.freeShippingFrom||79)+" (automático).</p></div>");
+  }
+  if(key==="pontos"){
+    const pts=currentUser?120:0;
+    return pageShell("Meus pontos",'<div class="mcard" style="text-align:center"><div style="font-size:52px">⭐</div><h3 style="font-size:30px">'+pts+' pontos</h3><p style="color:var(--muted);line-height:1.6">'+(currentUser?"Você ganha pontos a cada compra confirmada e troca por cupons.":"Entre na sua conta para acumular pontos a cada compra.")+'</p>'+(currentUser?"":'<button class="btn primary" onclick="openAuth(\'login\')">Entrar</button>')+"</div>");
+  }
+  if(key==="afiliados") return pageShell("Afiliados e criadores",'<div class="mcard"><h3>Ganhe divulgando a Mercado Top 🔗</h3><p style="line-height:1.7;color:var(--muted)">Compartilhe produtos da loja com seu link e ganhe comissão nas vendas confirmadas. Cadastre seu interesse e a gente te chama.</p><label>Seu e-mail</label><input id="affEmail" type="email" placeholder="voce@email.com"><button class="btn primary" onclick="toast(\'Interesse registrado! Te chamamos em breve.\')">Quero ser afiliado</button></div>');
+  if(key==="topplus") return pageShell("Top+",'<div class="mcard"><h3>Benefícios Top+ ✨</h3><p style="line-height:1.9;color:var(--muted)">🚚 Frete grátis em compras selecionadas<br>🎟️ Cupons exclusivos toda semana<br>⚡ Ofertas relâmpago em primeira mão<br>⭐ Pontos em dobro nas compras</p><button class="btn primary" onclick="openPage(\'cupons\')">Ver meus cupons</button></div>');
+  if(key==="videos") return pageShell("Lives e Vídeos",'<div class="videogrid">'+active.slice(0,6).map(p=>'<button class="videocard" onclick="openProduct('+p.id+')"><img src="'+esc(productPhoto(p))+'" alt=""><span class="vplay">▶</span><span class="vcap">'+esc(p.name)+"<br><b>"+money(p.price)+"</b></span></button>").join("")+"</div>");
+  if(key==="assistente") return pageShell("Top, seu assistente",'<div class="mcard"><h3>✦ Busque com o assistente</h3><p style="color:var(--muted);line-height:1.6">Me conta o que você procura que eu recomendo o que melhor te atende.</p><label>O que você procura?</label><input id="assistQ" placeholder="Ex.: fone bom e barato"><button class="btn primary" onclick="assistSearch()">Buscar pra mim</button><div id="assistOut" style="margin-top:16px"></div></div>');
+  if(key==="compras"){
+    let last=null; try{last=JSON.parse(localStorage.getItem("mt_last_order")||"null")}catch(e){}
+    return pageShell("Minhas compras",last?'<div class="mcard"><h3>Pedido '+esc(last.id)+'</h3><p style="color:var(--muted);line-height:1.6">Estamos acompanhando a confirmação do pagamento. Assim que aprovar, sua compra fica confirmada aqui.</p></div>':
+     '<div class="empty"><div class="big">🛍️</div><p>Você ainda não fez compras. Que tal ver as ofertas?</p><button class="btn primary" style="max-width:300px;margin:auto" onclick="showAll()">Ver ofertas</button></div>');
+  }
+  if(key==="favoritos"){ const f=favs(); return pageShell("Favoritos",prodGrid(active.filter(p=>f.includes(p.id)))); }
+  if(key==="avaliar") return pageShell("A avaliar",'<div class="empty"><div class="big">⭐</div><p>Nenhuma compra aguardando avaliação agora.</p></div>');
+  if(key==="ajuda") return pageShell("Ajuda",'<div class="mcard"><p style="line-height:2;color:var(--muted)">🛡️ <b style="color:var(--ink)">Compra garantida:</b> receba ou devolvemos seu dinheiro.<br>↩️ <b style="color:var(--ink)">Devolução grátis</b> em até 30 dias.<br>💳 <b style="color:var(--ink)">Pagamento:</b> Pix, cartão ou boleto pelo Mercado Pago, sem precisar de conta lá.<br>📦 <b style="color:var(--ink)">Entrega:</b> postagem em até 24h úteis após a confirmação.</p></div>');
+  if(key==="assinaturas") return pageShell("Assinaturas",'<div class="mcard"><h3>Top+ ✨</h3><p style="color:var(--muted);line-height:1.7">Frete grátis selecionado, cupons semanais e pontos em dobro.</p><button class="btn primary" onclick="openPage(\'topplus\')">Conhecer o Top+</button></div>');
+  if(key==="negocio") return pageShell("Para seu negócio",'<div class="mcard"><h3>Venda na Mercado Top 🏪</h3><p style="color:var(--muted);line-height:1.7">Abra sua loja, anuncie produtos e receba pelo Mercado Pago. Fale com a gente para começar.</p><button class="btn primary" onclick="openPage(\'afiliados\')">Quero vender</button></div>');
+  if(key==="vender") return openPage("negocio");
+  if(key==="central") return pageShell("Central de vendedores",'<div class="mcard"><p style="line-height:2;color:var(--muted)">📦 Postagem em até 24h úteis<br>💬 Atendimento aos compradores todos os dias<br>🛡️ Compra garantida em todos os pedidos</p></div>');
+  return pageShell("Mercado Top",prodGrid(active.slice(0,8)));
+}
+function applyCoupon(){ localStorage.setItem("mt_coupon","TOP10"); toast("Cupom TOP10 aplicado 🎟️"); openPage("cupons"); }
+function assistSearch(){
+  const q=$("assistQ").value.trim().toLowerCase();
+  const words=q.split(/\s+/).filter(w=>w.length>2);
+  let list=store.products.filter(p=>p.active!==false&&words.some(w=>(p.name+" "+p.category).toLowerCase().includes(w)));
+  if(!list.length) list=[...store.products].sort((a,b)=>(b.sold||0)-(a.sold||0)).slice(0,4);
+  $("assistOut").innerHTML='<p style="margin-bottom:12px">Achei estas opções pra você 👇</p><div class="grid">'+list.slice(0,4).map(cardHTML).join("")+"</div>";
+}
+function duo(icon,title,sub,onclick,tag,tagClass){
+  return '<button class="duo" onclick="'+onclick+'"><span class="dic">'+icon+"</span><span>"+title+(sub?"<small>"+sub+"</small>":"")+"</span>"+
+   (tag?'<span class="ntag '+(tagClass||"")+'">'+tag+"</span>":"")+'<span class="arr">›</span></button>';
+}
+function openMore(){
+  const name=currentUser?currentUser.name.split(" ")[0]:"Visitante";
+  $("moreView").innerHTML=
+   '<div class="pagehead"><div class="prow"><button class="avatarbtn" onclick="openProfile()">'+initials()+'</button>'+
+   '<div><h2>'+esc(name)+'</h2><div class="sub" onclick="openProfile()" style="cursor:pointer">Meu perfil ›</div></div>'+
+   '<div class="hicons"><button class="bellbtn" onclick="go(\'home\');setTimeout(()=>document.getElementById(\'q\').focus(),50)" aria-label="Buscar">⌕</button>'+
+   '<button class="bellbtn" onclick="openNotifications()" aria-label="Notificações">🔔<span class="nbadge">3</span></button></div></div>'+
+   '<button class="topplus" onclick="openPage(\'topplus\')"><b>Top+</b><span>Aproveite benefícios que se pagam sozinhos</span><span class="arr">›</span></button>'+
+   '<button class="paystrip" onclick="openPage(\'ajuda\')"><span>💳</span><span>Pagamentos com Mercado Pago</span><span class="arr">›</span></button></div>'+
+   '<div class="morewrap">'+
+   '<button class="assistcard" onclick="openPage(\'assistente\')"><b>✦ Busque com nosso assistente</b><span>Recomendo o que melhor te atende</span></button>'+
+   '<div class="mcard"><h3>Minha atividade</h3><div class="activity">'+
+    '<button onclick="openPage(\'compras\')"><span class="aic">🛍️</span>Minhas compras</button>'+
+    '<button onclick="openPage(\'favoritos\')"><span class="aic">♡</span>Favoritos</button>'+
+    '<button onclick="openPage(\'avaliar\')"><span class="aic">☆</span><span class="abadge">'+favs().length+'</span>A avaliar</button>'+
+    '<button onclick="openPage(\'ajuda\')"><span class="aic">🎧</span>Ajuda</button></div></div>'+
+   '<div class="mcard"><div class="duogrid">'+
+    '<button class="duo wide" style="background:#fffbe6;border-color:#ffe600" onclick="openPage(\'cupons\')"><span class="dic">🎟️</span><span>Cupons da semana<small>Descontos por tempo limitado</small></span><span class="ntag">EU QUERO</span><span class="arr">›</span></button>'+
+    duo("🎟️","Cupons",localStorage.getItem("mt_coupon")?"1 aplicado":"Ver cupons","openPage('cupons')")+
+    duo("⭐",(currentUser?"120":"0")+" pontos","Ganhe mais pontos","openPage('pontos')")+
+    '<button class="duo wide" onclick="openPage(\'ofertas\')"><span class="dic">🏷️</span><span>Descontos<small>Até 40% OFF</small></span><span class="arr">›</span></button>'+
+   "</div></div>"+
+   '<div class="mcard"><h3>Descubra</h3><div class="duogrid">'+
+    duo("👕","Moda","","setTab('Moda')")+
+    duo("🔗","Afiliados e criadores","","openPage('afiliados')","GANHE $","green")+
+    duo("🍿","Vídeos Top","","openPage('videos')","GRÁTIS","green")+
+    duo("🏷️","Ofertaço","","openPage('ofertas')")+
+    duo("⭐","Assinaturas","","openPage('assinaturas')")+
+    duo("▷","Lives e Vídeos","","openPage('videos')")+
+    duo("✈️","Internacional","","openPage('internacional')")+
+    duo("🎁","Amigo secreto","","openPage('presentes')","NOVO")+
+    duo("🏪","Para seu negócio","","openPage('negocio')","NOVO")+
+    duo("✔️","Lojas oficiais","","openPage('lojas')","NOVO")+
+    duo("🧺","Supermercado","","openPage('mercado')")+
+    duo("🌟","Mais vendidos","","openPage('vendidos')")+
+    '<button class="duo wide" onclick="openPage(\'categorias\')"><span class="dic">▦</span><span>Categorias</span><span class="arr">›</span></button>'+
+    duo("🏷️","Vender","","openPage('vender')")+
+    duo("🏬","Central de vendedores","","openPage('central')")+
+   "</div></div></div>";
+  go("more");
+}
+function openProfile(){
+  const logged=!!currentUser;
+  $("profileView").innerHTML=
+   '<div class="profilehead"><button class="back" onclick="openMore()">‹</button><h2>Meu perfil</h2>'+
+   '<div class="bigavatar">'+initials()+"</div>"+
+   '<div class="pname">'+esc(logged?currentUser.name:"Visitante")+"</div>"+
+   '<div class="pmail">'+esc(logged?currentUser.email:"Entre para comprar e acompanhar pedidos")+"</div>"+
+   (logged?'<div class="securepill">🔐 Mantenha sua conta segura: nunca compartilhe sua senha. <a onclick="openPage(\'ajuda\')">Saiba mais →</a></div>'
+          :'<div class="securepill">👋 Crie sua conta grátis para finalizar compras. <a onclick="openAuth(\'register\')">Criar conta →</a></div>')+
+   "</div>"+
+   '<div class="menulist">'+
+    menuItem("🪪","Informações do seu perfil","profileInfo()")+
+    menuItem("🔒","Segurança","profileSecurity()","alert")+
+    menuItem("📍","Endereços","editAddress()")+
+    menuItem("🏪","Lojas que sigo","openPage('lojas')","novo")+
+    menuItem("🛡️","Privacidade","profilePrivacy()")+
+    (logged?menuItem("🚪","Sair","userLogout().then(openProfile)")
+          :menuItem("👋","Entrar / Criar conta","openAuth('login')"))+
+   "</div>";
+  go("profile");
+}
+function menuItem(icon,label,onclick,badge){
+  return '<button class="menuitem" onclick="'+onclick+'"><span class="mic">'+icon+"</span>"+label+
+   (badge==="alert"?'<span class="alertdot" style="margin-left:auto">!</span><span class="arr" style="margin-left:0">›</span>'
+    :badge==="novo"?'<span class="ntag" style="margin-left:auto">NOVO</span><span class="arr" style="margin-left:0">›</span>'
+    :'<span class="arr">›</span>')+"</button>";
+}
+function profileInfo(){
+  if(!currentUser) return openAuth("login");
+  openModal("<h2>Informações do seu perfil</h2><label>Nome</label><input value=\""+esc(currentUser.name)+"\" disabled>"+
+   '<label>E-mail</label><input value="'+esc(currentUser.email)+'" disabled>'+
+   '<p style="color:var(--muted);line-height:1.6;margin-top:12px">Para alterar nome ou e-mail, fale com o atendimento da loja.</p>'+
+   '<button class="btn primary" onclick="closeModal()">Entendi</button>');
+}
+function profileSecurity(){
+  openModal("<h2>Segurança</h2><p style='line-height:1.8;color:var(--muted)'>🔒 Sua senha fica guardada de forma protegida e nunca é pedida por mensagem.<br>💳 Nenhum dado de cartão é coletado nesta loja: o pagamento é feito no ambiente seguro do Mercado Pago.<br>✅ A compra só é confirmada após a aprovação real do pagamento.</p>"+
+   '<button class="btn primary" onclick="closeModal()">Entendi</button>');
+}
+function profilePrivacy(){
+  openModal("<h2>Privacidade</h2><p style='line-height:1.8;color:var(--muted)'>Usamos seus dados só para processar compras, entregar pedidos e melhorar sua experiência na Mercado Top. Você pode sair da conta a qualquer momento em Meu perfil.</p>"+
+   '<button class="btn primary" onclick="closeModal()">Entendi</button>');
+}
+
 load().then(() => checkOrderReturn());
 </script>
 </body>
