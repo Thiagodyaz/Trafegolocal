@@ -213,8 +213,7 @@ footer{background:#fff;margin-top:34px;padding:30px 16px 20px;color:var(--muted)
       <div class="logo" id="logo" onclick="go('home')">Mercado<span>Top</span></div>
       <div class="search"><input id="q" placeholder="Buscar produtos, marcas e muito mais..." oninput="onSearch()"><button onclick="onSearch()" aria-label="Buscar">⌕</button></div>
       <div class="hactions">
-        <button class="hlink" onclick="toast('Área do cliente em breve')">Crie a sua conta</button>
-        <button class="hlink" onclick="toast('Área do cliente em breve')">Entre</button>
+        <span id="userArea"></span>
         <button class="hlink" onclick="openCart()">Compras</button>
         <button class="cartbtn" onclick="openCart()" aria-label="Carrinho">🛒<span class="badge" id="cartBadge" style="display:none">0</span></button>
       </div>
@@ -286,6 +285,9 @@ footer{background:#fff;margin-top:34px;padding:30px 16px 20px;color:var(--muted)
 const API_BASE = "https://mercadotop-api.thdyazpereira.workers.dev";
 let store = null, category = "Todos", cart = JSON.parse(localStorage.getItem("mt_cart") || "[]");
 let token = localStorage.getItem("mt_token") || "";
+let userToken = localStorage.getItem("mt_user_token") || "";
+let currentUser = JSON.parse(localStorage.getItem("mt_user") || "null");
+let pendingCheckout = false;
 let slideIdx = 0, slideTimer = null, currentProduct = null, pdpQty = 1;
 let checkout = { step: 1, pay: "pix", name: "", cep: "", address: "", city: "" };
 const $ = id => document.getElementById(id);
@@ -347,6 +349,73 @@ function starsHTML(r, n){
     ' <span class="n">' + Number(r || 5).toFixed(1).replace(".", ",") +
     (n != null ? " (" + Number(n).toLocaleString("pt-BR") + ")" : "") + "</span></span>";
 }
+
+/* ===== Conta do cliente ===== */
+function renderUserArea(){
+  $("userArea").innerHTML = currentUser
+    ? '<button class="hlink" onclick="toast(\'Olá, ' + esc(currentUser.name.split(" ")[0]) + '!\')">Olá, ' +
+      esc(currentUser.name.split(" ")[0]) + '</button>' +
+      '<button class="hlink" onclick="userLogout()">Sair</button>'
+    : '<button class="hlink" onclick="openAuth(\'register\')">Crie a sua conta</button>' +
+      '<button class="hlink" onclick="openAuth(\'login\')">Entre</button>';
+}
+function openAuth(mode){
+  const reg = mode === "register";
+  openModal("<h2>" + (reg ? "Criar conta" : "Entrar") + "</h2>" +
+    "<p style='color:var(--muted);margin-bottom:6px'>" +
+    (reg ? "Crie sua conta para comprar na Mercado Top." : "Entre para continuar sua compra.") + "</p>" +
+    (reg ? '<label>Nome completo</label><input id="uName" autocomplete="name" placeholder="Seu nome">' : "") +
+    '<label>E-mail</label><input id="uEmail" type="email" autocomplete="email" placeholder="voce@email.com">' +
+    '<label>Senha</label><input id="uPass" type="password" autocomplete="' +
+    (reg ? "new-password" : "current-password") + '" placeholder="Mínimo 8 caracteres">' +
+    '<button class="btn primary" onclick="doUserAuth(\'' + mode + '\')">' +
+    (reg ? "Criar conta" : "Entrar") + "</button>" +
+    '<button class="btn light" onclick="openAuth(\'' + (reg ? "login" : "register") + '\')">' +
+    (reg ? "Já tenho conta — Entrar" : "Não tenho conta — Criar conta") + "</button>");
+}
+async function doUserAuth(mode){
+  const payload = { email: $("uEmail").value.trim(), password: $("uPass").value };
+  if (mode === "register") payload.name = $("uName").value.trim();
+  const r = await fetch(API_BASE + (mode === "register" ? "/api/register" : "/api/user-login"), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).catch(() => null);
+  const data = r ? await r.json().catch(() => ({})) : {};
+  if (!r || !r.ok) return toast(data.error || "Não foi possível entrar.");
+  userToken = data.token; currentUser = data.user;
+  localStorage.setItem("mt_user_token", userToken);
+  localStorage.setItem("mt_user", JSON.stringify(currentUser));
+  if (!checkout.name) checkout.name = currentUser.name;
+  renderUserArea(); closeModal();
+  toast("Olá, " + currentUser.name.split(" ")[0] + "! 👋");
+  if (pendingCheckout) { pendingCheckout = false; startCheckout(); }
+}
+async function userLogout(){
+  await fetch(API_BASE + "/api/user-logout", { method: "POST",
+    headers: { Authorization: "Bearer " + userToken } }).catch(() => {});
+  userToken = ""; currentUser = null;
+  localStorage.removeItem("mt_user_token"); localStorage.removeItem("mt_user");
+  renderUserArea(); toast("Você saiu da sua conta.");
+}
+async function restoreUser(){
+  renderUserArea();
+  if (!userToken) return;
+  const r = await fetch(API_BASE + "/api/me", {
+    headers: { Authorization: "Bearer " + userToken } }).catch(() => null);
+  if (r && r.ok) { const d = await r.json(); currentUser = d.user;
+    localStorage.setItem("mt_user", JSON.stringify(currentUser)); }
+  else { userToken = ""; currentUser = null;
+    localStorage.removeItem("mt_user_token"); localStorage.removeItem("mt_user"); }
+  renderUserArea();
+}
+function requireAccount(){
+  if (currentUser && userToken) return true;
+  pendingCheckout = true;
+  openAuth("register");
+  toast("Crie sua conta ou entre para finalizar a compra.");
+  return false;
+}
+
 /* ===== Loja ===== */
 async function load(){
   try {
@@ -358,7 +427,7 @@ async function load(){
     $("deals").innerHTML = "";
     return;
   }
-  applySettings(); renderNav(); renderCarousel(); renderCats(); render(); updateBadge(); startCountdown();
+  restoreUser(); applySettings(); renderNav(); renderCarousel(); renderCats(); render(); updateBadge(); startCountdown();
 }
 function applySettings(){
   const s = store.settings;
@@ -623,7 +692,7 @@ function openCart(){
 }
 
 /* ===== Checkout em etapas ===== */
-function startCheckout(){ checkout.step = 1; renderCheckout(); go("checkout"); }
+function startCheckout(){ if (!requireAccount()) return; if (!checkout.name && currentUser) checkout.name = currentUser.name; checkout.step = 1; renderCheckout(); go("checkout"); }
 function stepsHTML(){
   const names = ["Entrega", "Pagamento", "Revisão"];
   return '<div class="steps">' + names.map((n, i) =>
@@ -692,18 +761,39 @@ function checkoutStep(n){
   }
   checkout.step = n; renderCheckout(); window.scrollTo({ top: 0 });
 }
-function payWithMercadoPago(){
-  const link = (store.settings.mercadoPagoLink || "").trim();
-  if (link) {
-    toast("Redirecionando para o pagamento seguro…");
-    window.open(link, "_blank", "noopener");
-    confirmOrder(true);
-  } else {
-    openModal("<h2>Pagamento em liberação</h2><p style='line-height:1.6'>O pagamento online desta loja " +
-      "está sendo liberado. Assim que o link de pagamento do Mercado Pago for conectado no painel do " +
-      "administrador, você poderá pagar por aqui com Pix, cartão de crédito, débito ou boleto.</p>" +
+async function payWithMercadoPago(){
+  if (!requireAccount()) return;
+  const t = cartTotals();
+  const finalTotal = Math.round((checkout.pay === "pix" ? t.total * 0.95 : t.total) * 100) / 100;
+  const items = cart.map(i => { const p = store.products.find(x => x.id === i.id);
+    return p ? { id: p.id, title: p.name, qty: i.qty, unit_price: p.price } : null; }).filter(Boolean);
+  toast("Gerando pagamento seguro…");
+  const r = await fetch(API_BASE + "/api/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + userToken },
+    body: JSON.stringify({ items, total: finalTotal, email: currentUser.email })
+  }).catch(() => null);
+  const data = r ? await r.json().catch(() => ({})) : {};
+  if (r && r.ok && data.init_point) {
+    toast("Redirecionando para o Mercado Pago…");
+    window.open(data.init_point, "_blank", "noopener");
+    return confirmOrder(true);
+  }
+  if (data.error === "login_required") { userToken = ""; currentUser = null;
+    localStorage.removeItem("mt_user_token"); localStorage.removeItem("mt_user");
+    renderUserArea(); return requireAccount(); }
+  if (data.error === "mp_not_configured") {
+    // Fallback opcional: link fixo só se o admin ativar explicitamente.
+    const link = (store.settings.mercadoPagoLink || "").trim();
+    if (store.settings.useFixedLink && link) {
+      window.open(link, "_blank", "noopener"); return confirmOrder(true);
+    }
+    return openModal("<h2>Pagamento em liberação</h2><p style='line-height:1.6'>" +
+      "O pagamento online está em liberação. Em breve você pagará aqui com Pix, cartão de crédito, " +
+      "débito ou boleto pelo Mercado Pago, já com o valor exato da sua compra.</p>" +
       '<button class="btn primary" onclick="closeModal()">Entendi</button>');
   }
+  toast(data.message || "Não foi possível iniciar o pagamento. Tente de novo.");
 }
 function confirmOrder(external){
   const num = "MT" + Math.floor(100000 + Math.random() * 900000);
@@ -753,7 +843,7 @@ async function saveStore(){
   if (r.status === 401) { token = ""; localStorage.removeItem("mt_token");
     toast("Sessão expirada. Entre de novo."); return openAdmin(); }
   if (!r.ok) return toast("Erro ao salvar.");
-  applySettings(); renderNav(); renderCarousel(); renderCats(); render();
+  restoreUser(); applySettings(); renderNav(); renderCarousel(); renderCats(); render();
   toast("Salvo com sucesso ✅");
 }
 function adminPanel(tab){
@@ -811,7 +901,7 @@ function saveSettings(){
     heroSubtitle: $("sHeroSub").value, footerText: $("sFooter").value,
     shipping: Number($("sShipping").value) || 0,
     freeShippingFrom: Number($("sFreeFrom").value) || 0,
-    mercadoPagoLink: $("sMpLink").value.trim()
+    mercadoPagoLink: $("sMpLink").value.trim(), useFixedLink: $("sUseFixed").checked
   });
   saveStore();
 }
