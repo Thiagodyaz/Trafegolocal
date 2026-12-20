@@ -746,7 +746,9 @@ function renderCheckout(){
       '<button class="btn green" onclick="payWithMercadoPago()">Pagar com Mercado Pago</button>' +
       '<button class="btn light" onclick="checkoutStep(2)">Voltar</button>' +
       '<p style="font-size:13px;color:var(--muted);margin-top:12px;text-align:center">' +
-      "🔒 Pagamento processado com segurança pelo Mercado Pago. Nenhum dado de cartão é coletado nesta loja.</p></div>";
+      "🔒 Pagamento processado com segurança pelo Mercado Pago — você não precisa ter conta " +
+      "nem aplicativo do Mercado Pago: pague como convidado com cartão, Pix ou boleto. " +
+      "Nenhum dado de cartão é coletado nesta loja.</p></div>";
   }
   $("checkoutView").innerHTML = '<div class="crumb"><b>Finalizar compra</b></div>' + stepsHTML() +
     '<div class="twocol"><div>' + body + "</div>" +
@@ -771,13 +773,18 @@ async function payWithMercadoPago(){
   const r = await fetch(API_BASE + "/api/checkout", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + userToken },
-    body: JSON.stringify({ items, total: finalTotal, email: currentUser.email })
+    body: JSON.stringify({ items, total: finalTotal, email: currentUser.email,
+      return_url: location.origin + location.pathname })
   }).catch(() => null);
   const data = r ? await r.json().catch(() => ({})) : {};
   if (r && r.ok && data.init_point) {
-    toast("Redirecionando para o Mercado Pago…");
-    window.open(data.init_point, "_blank", "noopener");
-    return confirmOrder(true);
+    // Guarda o pedido e vai ao checkout do Mercado Pago na mesma aba.
+    // A compra só é confirmada depois, com o status real consultado na API.
+    localStorage.setItem("mt_last_order", JSON.stringify(
+      { id: data.order_id, token: data.order_token }));
+    toast("Redirecionando para o pagamento seguro…");
+    location.href = data.init_point;
+    return;
   }
   if (data.error === "login_required") { userToken = ""; currentUser = null;
     localStorage.removeItem("mt_user_token"); localStorage.removeItem("mt_user");
@@ -786,7 +793,10 @@ async function payWithMercadoPago(){
     // Fallback opcional: link fixo só se o admin ativar explicitamente.
     const link = (store.settings.mercadoPagoLink || "").trim();
     if (store.settings.useFixedLink && link) {
-      window.open(link, "_blank", "noopener"); return confirmOrder(true);
+      window.open(link, "_blank", "noopener");
+      return showOrderMessage("⏳", "Pagamento iniciado",
+        "Conclua o pagamento na aba aberta. Assim que ele for aprovado, " +
+        "você receberá a confirmação da compra.");
     }
     return openModal("<h2>Pagamento em liberação</h2><p style='line-height:1.6'>" +
       "O pagamento online está em liberação. Em breve você pagará aqui com Pix, cartão de crédito, " +
@@ -795,16 +805,60 @@ async function payWithMercadoPago(){
   }
   toast(data.message || "Não foi possível iniciar o pagamento. Tente de novo.");
 }
-function confirmOrder(external){
-  const num = "MT" + Math.floor(100000 + Math.random() * 900000);
-  cart = []; saveCart();
-  $("checkoutView").innerHTML = '<div class="panel success"><div class="big">✅</div>' +
-    "<h2>Pedido " + num + " registrado!</h2><p>" +
-    (external ? "Conclua o pagamento na aba do Mercado Pago que foi aberta. " : "") +
-    "Você receberá as informações de entrega em breve.</p>" +
+function showOrderMessage(icon, title, text, extraBtn){
+  $("checkoutView").innerHTML = '<div class="panel success"><div class="big">' + icon + "</div>" +
+    "<h2>" + esc(title) + "</h2><p>" + esc(text) + "</p>" + (extraBtn || "") +
     '<button class="btn primary" style="max-width:340px;margin:22px auto 0" onclick="go(\'home\')">' +
     "Continuar comprando</button></div>";
   go("checkout");
+}
+/* Volta do Mercado Pago: NUNCA confirmar só pelo retorno (query params).
+   Consulta o status real do pedido na API até aprovar/recusar ou ~2 min. */
+let orderPollTimer = null;
+async function checkOrderReturn(){
+  const q = new URLSearchParams(location.search);
+  let pedido = q.get("pedido"), t = q.get("t") || "";
+  if (!pedido) {
+    try { const last = JSON.parse(localStorage.getItem("mt_last_order") || "null");
+      if (last && q.get("retorno")) { pedido = last.id; t = last.token || ""; } } catch(e) {}
+  }
+  if (!pedido) return;
+  history.replaceState(null, "", location.pathname);
+  const deadline = Date.now() + 2 * 60 * 1000;
+  const poll = async () => {
+    const r = await fetch(API_BASE + "/api/order/" + encodeURIComponent(pedido) +
+      (t ? "?t=" + encodeURIComponent(t) : ""),
+      { headers: userToken ? { Authorization: "Bearer " + userToken } : {} }).catch(() => null);
+    const data = r ? await r.json().catch(() => ({})) : {};
+    const order = data.order;
+    if (order && order.status === "paid") {
+      cart = []; saveCart(); localStorage.removeItem("mt_last_order");
+      return showOrderMessage("✅", "Compra confirmada!",
+        "Pagamento aprovado no pedido " + order.id + " (" + money(order.total) + "). " +
+        "Sua compra já está a caminho e você receberá as informações de entrega em breve.");
+    }
+    if (order && order.status === "failed") {
+      localStorage.removeItem("mt_last_order");
+      return showOrderMessage("❌", "Pagamento não aprovado",
+        "O pagamento do pedido " + order.id + " não foi aprovado e nenhuma compra foi confirmada. " +
+        "Confira os dados ou tente outra forma de pagamento.",
+        '<button class="btn green" style="max-width:340px;margin:22px auto 0" ' +
+        'onclick="startCheckout()">Tentar de novo</button>');
+    }
+    // pending (Pix/boleto aguardando, ou webhook ainda não chegou)
+    const waiting = order
+      ? "Pedido " + order.id + " aguardando confirmação do pagamento (" + money(order.total) + "). " +
+        "Se você pagou com Pix ou boleto, a confirmação pode levar alguns instantes. " +
+        "Não feche esta página — estamos confirmando com o Mercado Pago."
+      : "Estamos confirmando seu pagamento com o Mercado Pago. Aguarde um instante.";
+    showOrderMessage("⏳", "Confirmando pagamento…", waiting);
+    if (Date.now() < deadline) orderPollTimer = setTimeout(poll, 4000);
+    else showOrderMessage("⏳", "Pagamento em confirmação",
+      "Ainda não recebemos a confirmação final do Mercado Pago. Se você já pagou " +
+      "(Pix/boleto), aguarde alguns minutos e verifique seu e-mail. " +
+      "A compra só será confirmada após a aprovação do pagamento.");
+  };
+  poll();
 }
 
 /* ===== Administrador ===== */
@@ -944,7 +998,7 @@ function deleteProduct(id){
   store.products = store.products.filter(x => x.id !== id);
   saveStore(); adminPanel("produtos");
 }
-load();
+load().then(() => checkOrderReturn());
 </script>
 </body>
 </html>
