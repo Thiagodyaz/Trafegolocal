@@ -1464,8 +1464,12 @@ async function checkOrderReturn(){
 }
 
 /* ===== Administrador ===== */
+async function loadAdminStore(){
+  const r = await fetch(API_BASE + "/api/admin/store", { headers: { Authorization: "Bearer " + token } }).catch(() => null);
+  if (r && r.ok) { const data = await r.json().catch(() => null); if (data) store = data; }
+}
 function openAdmin(){
-  if (token) return adminPanel("produtos");
+  if (token) return loadAdminStore().then(() => adminPanel("produtos"));
   const setup = store && !store.adminConfigured;
   openModal("<h2>" + (setup ? "Primeiro acesso do administrador" : "Entrar como administrador") + "</h2>" +
     (setup ? "<p style='margin-bottom:8px;color:var(--muted)'>Defina sua senha para ativar o painel.</p>" : "") +
@@ -1483,7 +1487,7 @@ async function doLogin(setup){
   if (!r.ok) return toast(data.error || "Não foi possível entrar.");
   token = data.token; localStorage.setItem("mt_token", token);
   if (store) store.adminConfigured = true;
-  toast("Bem-vindo, administrador!"); adminPanel("produtos");
+  toast("Bem-vindo, administrador!"); loadAdminStore().then(() => adminPanel("produtos"));
 }
 async function doLogout(){
   await fetch(API_BASE + "/api/logout", { method: "POST",
@@ -1503,12 +1507,15 @@ async function saveStore(){
   toast("Salvo com sucesso ✅");
 }
 function adminPanel(tab){
-  const tabs = [["produtos", "Produtos"], ["loja", "Loja e cores"], ["banners", "Banners"]];
+  const tabs = [["pedidos", "Pedidos"], ["produtos", "Produtos"], ["loja", "Loja e cores"], ["banners", "Banners"]];
   let body = "<h2>Painel do administrador</h2><div class='tabs'>" +
     tabs.map(t => '<button class="' + (t[0] === tab ? "on" : "") +
       '" onclick="adminPanel(\'' + t[0] + '\')">' + t[1] + "</button>").join("") +
     '<button onclick="doLogout()">Sair</button></div>';
-  if (tab === "produtos") {
+  if (tab === "pedidos") {
+    body += '<div id="adminOrders"><p style="color:var(--muted)">Carregando pedidos…</p></div>';
+    setTimeout(loadAdminOrders, 0);
+  } else if (tab === "produtos") {
     body += '<button class="btn primary" onclick="editProduct(0)">+ Adicionar produto</button>' +
       '<div style="height:14px"></div>' +
       store.products.map(p =>
@@ -1579,6 +1586,10 @@ function editProduct(id){
     '<div class="row"><div><label>Categoria</label><input id="pCat" value="' + esc(p.category) + '"></div>' +
     '<div><label>Estoque</label><input id="pStock" type="number" value="' + p.stock + '"></div></div>' +
     '<label>Foto (URL da imagem; vazio = foto automática)</label><input id="pImg" value="' + esc(p.image) + '">' +
+    '<h3 style="margin:16px 0 2px">Dropshipping (só admin vê)</h3>' +
+    '<label>Fornecedor</label><input id="pSupplier" value="' + esc(p.supplier || "") + '" placeholder="Ex.: fornecedor nacional">' +
+    '<label>Link do produto no fornecedor</label><input id="pSupplierUrl" type="url" value="' + esc(p.supplierUrl || "") + '" placeholder="https://...">' +
+    '<label>Custo no fornecedor (R$)</label><input id="pCost" type="number" step="0.01" value="' + (p.cost != null ? p.cost : "") + '">' +
     '<label>Descrição</label><textarea id="pDesc" rows="4">' + esc(p.description) + "</textarea>" +
     '<button class="btn primary" onclick="saveProduct(' + id + ')">Salvar produto</button>' +
     (id ? '<button class="btn danger" onclick="deleteProduct(' + id + ')">Excluir produto</button>' : "") +
@@ -1589,6 +1600,8 @@ function saveProduct(id){
     name: $("pName").value.trim(), price: Number($("pPrice").value) || 0,
     oldPrice: Number($("pOld").value) || 0, category: $("pCat").value.trim() || "Geral",
     stock: Number($("pStock").value) || 0, image: $("pImg").value.trim(),
+    supplier: $("pSupplier").value.trim(), supplierUrl: $("pSupplierUrl").value.trim(),
+    cost: $("pCost").value === "" ? null : Number($("pCost").value),
     description: $("pDesc").value.trim(), active: true
   };
   if (!data.name) return toast("Dê um nome ao produto.");
@@ -1600,6 +1613,111 @@ function deleteProduct(id){
   if (!confirm("Excluir este produto?")) return;
   store.products = store.products.filter(x => x.id !== id);
   saveStore(); adminPanel("produtos");
+}
+
+
+/* ===== Dropshipping manual: pedidos ===== */
+const FULFILL_LABEL = { aguardando_pagamento:"Aguardando pagamento",
+  aguardando_aprovacao:"Aguardando sua aprovação", aprovado:"Aprovado para compra",
+  comprado_no_fornecedor:"Comprado no fornecedor", enviado:"Enviado",
+  entregue:"Entregue", cancelado:"Cancelado" };
+const FULFILL_CLIENT = { aguardando_pagamento:"Aguardando confirmação do pagamento",
+  aguardando_aprovacao:"Pagamento confirmado! Preparando seu pedido",
+  aprovado:"Preparando seu pedido", comprado_no_fornecedor:"Seu pedido está sendo separado",
+  enviado:"Pedido enviado! Acompanhe pelo rastreio", entregue:"Pedido entregue 🎉",
+  cancelado:"Pedido cancelado" };
+function trackingUrl(code, carrier){
+  const c = encodeURIComponent(String(code || "").trim());
+  if (!c) return "";
+  return /correios/i.test(carrier || "")
+    ? "https://rastreamento.correios.com.br/app/index.php?objetos=" + c
+    : "https://melhorrastreio.com.br/rastreio/" + c;
+}
+let adminOrders = [];
+async function loadAdminOrders(){
+  const box = $("adminOrders"); if (!box) return;
+  const r = await fetch(API_BASE + "/api/admin/orders",
+    { headers: { Authorization: "Bearer " + token } }).catch(() => null);
+  const data = r ? await r.json().catch(() => ({})) : {};
+  if (!r || !r.ok) { box.innerHTML = "<p>Não foi possível carregar os pedidos.</p>"; return; }
+  adminOrders = data.orders || [];
+  if (!adminOrders.length) { box.innerHTML = "<p style='color:var(--muted)'>Nenhum pedido ainda. Quando alguém comprar e pagar, ele aparece aqui aguardando sua aprovação.</p>"; return; }
+  box.innerHTML = adminOrders.map(o => {
+    const f = o.fulfillment || {};
+    const items = (o.items || []).map(it =>
+      '<div style="font-size:13px;line-height:1.6">• ' + esc(it.title) + " ×" + (it.quantity || 1) +
+      (it.supplier ? "<br><span style='color:var(--muted)'>Fornecedor: " + esc(it.supplier) +
+        (it.cost != null ? " · custo " + money(it.cost) : "") + "</span>" : "") +
+      (it.supplierUrl ? ' <a href="' + esc(it.supplierUrl) + '" target="_blank" rel="noopener">Abrir no fornecedor ↗</a>' : "") +
+      "</div>").join("");
+    return '<div class="prodrow" style="display:block">' +
+      "<b>Pedido " + esc(o.id) + "</b> · " + esc(o.email || "") + "<br>" +
+      '<span style="font-size:13px;color:var(--muted)">Pagamento: ' + esc(o.status) +
+      " · Operacional: <b>" + esc(FULFILL_LABEL[f.status] || f.status || "-") + "</b></span>" + items +
+      '<div style="font-size:14px;margin:6px 0">Total <b>' + money(o.total) + "</b>" +
+      (o.estimatedCost != null ? " · custo estimado " + money(o.estimatedCost) +
+        " · lucro estimado <b>" + money(o.estimatedProfit) + "</b>" : " · custo não cadastrado") + "</div>" +
+      (f.trackingCode ? '<div style="font-size:13px">Rastreio: <a href="' + trackingUrl(f.trackingCode, f.carrier) +
+        '" target="_blank" rel="noopener">' + esc(f.trackingCode) + "</a> " + esc(f.carrier || "") + "</div>" : "") +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' +
+      '<button onclick="orderAction(\'' + o.id + '\',\'aprovado\')">Aprovar compra</button>' +
+      '<button onclick="orderBought(\'' + o.id + '\')">Marcar comprado</button>' +
+      '<button onclick="orderTracking(\'' + o.id + '\')">Informar rastreio</button>' +
+      '<button onclick="orderAction(\'' + o.id + '\',\'entregue\')">Entregue</button>' +
+      (f.trackingCode ? '<button onclick="copyTrackingNotice(\'' + o.id + '\')">Copiar aviso de rastreio</button>' : "") +
+      "</div></div>";
+  }).join("");
+}
+async function patchOrder(id, payload){
+  const r = await fetch(API_BASE + "/api/admin/orders/" + encodeURIComponent(id), {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+    body: JSON.stringify(payload) }).catch(() => null);
+  if (!r || !r.ok) return toast("Erro ao atualizar o pedido.");
+  toast("Pedido atualizado ✅"); loadAdminOrders();
+}
+function orderAction(id, status){ patchOrder(id, { status }); }
+function orderBought(id){
+  const supplierOrderId = prompt("Número do pedido no fornecedor (opcional):") || "";
+  patchOrder(id, { status: "comprado_no_fornecedor", supplierOrderId });
+}
+function orderTracking(id){
+  const trackingCode = prompt("Código de rastreio:");
+  if (!trackingCode) return;
+  const carrier = prompt("Transportadora (ex.: Correios):", "Correios") || "";
+  patchOrder(id, { status: "enviado", trackingCode: trackingCode.trim(), carrier });
+}
+function copyTrackingNotice(id){
+  const o = adminOrders.find(x => x.id === id); if (!o) return;
+  const f = o.fulfillment || {};
+  const text = "Olá! Seu pedido " + o.id + " na Mercado Top foi enviado 📦\n" +
+    "Código de rastreio: " + (f.trackingCode || "") +
+    (f.carrier ? " (" + f.carrier + ")" : "") + "\nAcompanhe aqui: " +
+    trackingUrl(f.trackingCode, f.carrier) + "\nQualquer dúvida, chama a gente!";
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("Aviso copiado! Cole no e-mail/WhatsApp do cliente."));
+  else prompt("Copie o aviso:", text);
+}
+async function loadMyOrders(){
+  const box = $("myOrders"); if (!box) return;
+  if (!currentUser) { box.innerHTML = '<div class="empty"><p>Entre na sua conta para ver suas compras.</p>' +
+    '<button class="btn primary" style="max-width:300px;margin:auto" onclick="openAuth(\'login\')">Entrar</button></div>'; return; }
+  const r = await fetch(API_BASE + "/api/my-orders",
+    { headers: { Authorization: "Bearer " + userToken } }).catch(() => null);
+  const data = r ? await r.json().catch(() => ({})) : {};
+  const orders = (data && data.orders) || [];
+  if (!orders.length) { box.innerHTML = '<div class="empty"><div class="big">🛍️</div><p>Você ainda não fez compras. Que tal ver as ofertas?</p>' +
+    '<button class="btn primary" style="max-width:300px;margin:auto" onclick="showAll()">Ver ofertas</button></div>'; return; }
+  box.innerHTML = orders.map(o => {
+    const f = o.fulfillment || {};
+    return '<div class="mcard" style="margin-bottom:12px"><h3>Pedido ' + esc(o.id) + "</h3>" +
+      '<p style="color:var(--muted);line-height:1.7">' +
+      (o.items || []).map(it => esc(it.title) + " ×" + (it.quantity || 1)).join("<br>") +
+      "<br>Total: <b style='color:var(--ink)'>" + money(o.total) + "</b><br>" +
+      esc(FULFILL_CLIENT[f.status] || "Acompanhando seu pedido") + "</p>" +
+      (f.trackingCode ? '<a class="btn primary" style="text-decoration:none" target="_blank" rel="noopener" href="' +
+        trackingUrl(f.trackingCode, f.carrier) + '">Rastrear entrega: ' + esc(f.trackingCode) + "</a>" : "") +
+      "</div>";
+  }).join("");
 }
 
 /* ===== Atalhos, Mais, Perfil e áreas internas ===== */
@@ -1667,9 +1785,8 @@ function openPage(key){
   if(key==="videos") return pageShell("Lives e Vídeos",'<div class="videogrid">'+active.slice(0,6).map(p=>'<button class="videocard" onclick="openProduct('+p.id+')"><img loading="lazy" src="'+esc(productPhoto(p))+'" alt=""><span class="vplay">▶</span><span class="vcap">'+esc(p.name)+"<br><b>"+money(p.price)+"</b></span></button>").join("")+"</div>");
   if(key==="assistente") return pageShell("Top, seu assistente",'<div class="mcard"><h3>✦ Busque com o assistente</h3><p style="color:var(--muted);line-height:1.6">Me conta o que você procura que eu recomendo o que melhor te atende.</p><label>O que você procura?</label><input id="assistQ" placeholder="Ex.: fone bom e barato"><button class="btn primary" onclick="assistSearch()">Buscar pra mim</button><div id="assistOut" style="margin-top:16px"></div></div>');
   if(key==="compras"){
-    let last=null; try{last=JSON.parse(localStorage.getItem("mt_last_order")||"null")}catch(e){}
-    return pageShell("Minhas compras",last?'<div class="mcard"><h3>Pedido '+esc(last.id)+'</h3><p style="color:var(--muted);line-height:1.6">Estamos acompanhando a confirmação do pagamento. Assim que aprovar, sua compra fica confirmada aqui.</p></div>':
-     '<div class="empty"><div class="big">🛍️</div><p>Você ainda não fez compras. Que tal ver as ofertas?</p><button class="btn primary" style="max-width:300px;margin:auto" onclick="showAll()">Ver ofertas</button></div>');
+    setTimeout(loadMyOrders, 0);
+    return pageShell("Minhas compras",'<div id="myOrders"><p style="color:var(--muted)">Carregando suas compras…</p></div>');
   }
   if(key==="favoritos"){ const f=favs(); return pageShell("Favoritos",prodGrid(active.filter(p=>f.includes(p.id)))); }
   if(key==="avaliar") return pageShell("A avaliar",'<div class="empty"><div class="big">⭐</div><p>Nenhuma compra aguardando avaliação agora.</p></div>');
