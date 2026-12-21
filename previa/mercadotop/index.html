@@ -497,6 +497,95 @@ body.bare main{padding-bottom:76px}
 @media(min-width:901px){.gallery img{height:520px}.card img{height:190px}.shortcut{flex-basis:76px}}
 @media(max-width:620px){.card img{height:142px}.tallbanner{min-height:310px}.grid{gap:8px}}
 
+
+/* ===== Categorias temáticas + Ver mais + Notificações ===== */
+.bellbtn svg{width:24px;height:24px;display:block}
+.hnav{scrollbar-width:none}
+.hnav button{border-bottom:3px solid transparent}
+.hnav button.on{font-weight:700;border-bottom:3px solid #333}
+.catpage{margin:0 -12px -14px;padding-bottom:18px;min-height:60vh}
+.catbanner{position:relative;height:168px;overflow:hidden;color:#fff}
+.catbanner .cbslide{position:absolute;inset:0;opacity:0;transition:opacity .45s;display:flex;align-items:center}
+.catbanner .cbslide.on{opacity:1}
+.catbanner img{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover}
+.catbanner .cbcap{position:relative;z-index:2;padding:14px 16px;max-width:62%}
+.catbanner .cbtag{display:inline-block;background:#e6007e;color:#fff;font-size:10px;font-weight:800;letter-spacing:.6px;border-radius:4px;padding:3px 8px;margin-bottom:7px}
+.catbanner h2{font-size:23px;line-height:1.12;font-weight:800}
+.catbanner p{font-size:13px;margin-top:5px;opacity:.95}
+.catbanner .cbcta{display:inline-block;margin-top:9px;background:#fff;color:#333;font-size:12px;font-weight:700;border-radius:999px;padding:6px 14px;border:0}
+.catbanner .cbdots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+.catbanner .cbdots button{width:7px;height:7px;border-radius:50%;border:1.5px solid #fff;background:transparent;padding:0}
+.catbanner .cbdots button.on{background:#fff}
+.condlink{display:block;width:100%;background:none;border:0;color:#3483fa;font-size:14px;padding:13px 0 4px;cursor:pointer;text-align:center}
+.offbox{margin:10px 12px 0;border-radius:10px;padding:12px 10px 10px;position:relative}
+.offbox .obhead{display:flex;align-items:center;gap:8px;padding:0 2px 10px}
+.offbox .obhead h3{font-size:16px;font-weight:800}
+.offbox .obseal{margin-left:auto;font-size:12px;font-weight:400;white-space:nowrap}
+.offbox .obseal b{font-size:19px;font-weight:900}
+.offrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.offrow::-webkit-scrollbar{display:none}
+.offmini{flex:0 0 118px;background:#fff;border-radius:8px;overflow:hidden;border:0;text-align:left;padding:0;cursor:pointer}
+.offmini img{width:118px;height:86px;object-fit:cover;display:block}
+.offmini .omb{padding:7px 9px 9px}
+.offmini .oold{color:#999;text-decoration:line-through;font-size:11px}
+.offmini .oprice{font-size:17px;margin-top:1px}.offmini .oprice sup{font-size:10px}
+.subrow{display:flex;gap:10px;overflow-x:auto;padding:16px 12px 4px;scrollbar-width:none}
+.subrow::-webkit-scrollbar{display:none}
+.subitem{flex:0 0 96px;background:none;border:0;text-align:center;font-size:13px;color:inherit;cursor:pointer;padding:0}
+.subitem .subimg{width:96px;height:96px;border-radius:10px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:7px;position:relative}
+.subitem .subimg img{width:100%;height:100%;object-fit:cover}
+.subitem.circle{flex-basis:104px}
+.subitem.circle .subimg{width:104px;height:104px;border-radius:50%}
+.subitem .subtag{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#ffe600;color:#333;font-size:10px;font-weight:800;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.subitem.on{font-weight:700}
+.subitem.on .subimg{outline:2.5px solid #3483fa;outline-offset:2px}
+.pricecards{display:flex;gap:9px;overflow-x:auto;padding:6px 12px 4px;scrollbar-width:none}
+.pricecards::-webkit-scrollbar{display:none}
+.pricecard{flex:0 0 104px;background:#fff;border:0;border-radius:9px;padding:13px 10px;text-align:left;font-size:13px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pricecard b{display:block;font-size:15px;margin-top:2px;padding-bottom:6px;border-bottom:2px solid #ffe600}
+.catsec{padding:16px 12px 0}
+.catsec h2{font-size:18px;font-weight:600;margin-bottom:11px}
+.catsec .grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.alsolike{display:flex;align-items:center;gap:14px;margin:20px 12px 12px;font-size:16px;font-weight:600;text-align:center}
+.alsolike:before,.alsolike:after{content:"";flex:1;border-top:1px solid #d9d9d9}
+/* Ver mais / departamentos */
+.allcats{display:flex;margin:0 -12px -14px;background:#fff;min-height:70vh;align-items:stretch}
+.deptcol{flex:0 0 31%;max-width:190px;background:#f7f7f7;border-right:1px solid #eee}
+.deptcol button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;border-left:3px solid transparent;padding:15px 12px;font-size:13.5px;color:#333;cursor:pointer;line-height:1.3}
+.deptcol button.on{color:#3483fa;font-weight:600;border-left-color:#3483fa;background:#fff}
+.subgrid{flex:1;padding:16px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;align-content:start}
+.subcell{background:none;border:0;text-align:center;font-size:13px;color:#333;cursor:pointer;padding:0;line-height:1.3}
+.subcell .scimg{width:76px;height:76px;border-radius:50%;background:#f5f5f5;margin:0 auto 8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:34px}
+.subcell .scimg img{width:100%;height:100%;object-fit:cover}
+/* Notificações */
+.notifwrap{max-width:900px;margin:auto;background:#fff;min-height:80vh}
+.notifhead{background:var(--primary);display:flex;align-items:center;padding:12px 14px;position:relative}
+.notifhead .back{background:none;border:0;font-size:24px;line-height:1;padding:2px 6px 2px 0}
+.notifhead h2{font-size:17px;font-weight:500;position:absolute;left:50%;transform:translateX(-50%)}
+.notifhead .gear{margin-left:auto;background:none;border:0;font-size:23px;line-height:1;padding:2px}
+.notiftabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid #eee}
+.notiftabs button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 2px 9px;font-size:13px;color:#777;cursor:pointer;position:relative}
+.notiftabs button.on{color:#3483fa;font-weight:600;border-bottom-color:#3483fa}
+.notiftabs .nic{display:block;font-size:27px;margin-bottom:4px;position:relative}
+.notiftabs .ndot{position:absolute;top:-2px;right:calc(50% - 22px);width:9px;height:9px;border-radius:50%;background:#f23d4f}
+.notifbanner{background:#ffe9a8;display:flex;gap:10px;padding:12px 14px;font-size:14px;align-items:flex-start}
+.notifbanner .nbell{font-size:17px}
+.notifbanner a{color:#2d3277;font-weight:600;cursor:pointer;display:inline-block;margin-top:3px}
+.notifbanner .nx{margin-left:auto;background:none;border:0;font-size:17px;padding:2px}
+.notiflist{background:#eef5ff}
+.notifitem{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #dbe7f7;padding:14px;cursor:pointer;align-items:flex-start}
+.notifitem .nicon{flex:0 0 54px;width:54px;height:54px;background:#fff;border:1px solid #e3e3e3;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:29px}
+.notifitem .nbody{flex:1;min-width:0}
+.notifitem .ntitle{font-size:15px;font-weight:700;color:#333;display:flex;gap:8px}
+.notifitem .ntime{margin-left:auto;font-size:12px;color:#999;font-weight:400;white-space:nowrap}
+.notifitem .ntext{font-size:14px;color:#777;margin-top:3px;line-height:1.4}
+.notifitem.read{opacity:.72}
+.notifempty{padding:34px 18px;text-align:center;color:#777;font-size:14px;background:#eef5ff}
+.prefrow{display:flex;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.prefrow .pswitch{margin-left:auto;width:46px;height:27px;border-radius:999px;border:0;background:#ccc;position:relative;flex:0 0 46px}
+.prefrow .pswitch:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .15s}
+.prefrow .pswitch.on{background:#3483fa}.prefrow .pswitch.on:after{left:22px}
+@media(min-width:901px){.catbanner{height:220px}.catsec .grid{grid-template-columns:repeat(4,1fr)}.subcell .scimg{width:92px;height:92px}}
 </style>
 </head>
 <body>
@@ -505,7 +594,7 @@ body.bare main{padding-bottom:76px}
     <div class="htop">
       <button class="avatarbtn" id="avatarBtn" onclick="openProfile()" aria-label="Meu perfil">MT</button>
       <div class="search"><span class="sicon">⌕</span><input id="q" placeholder="Buscar na Mercado Top" oninput="onSearch()"><button onclick="openCameraSearch()" aria-label="Buscar por foto">📷</button></div>
-      <button class="bellbtn" onclick="openNotifications()" aria-label="Notificações">🔔<span class="nbadge" id="notifBadge">3</span></button>
+      <button class="bellbtn" onclick="openNotifications()" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nbadge" id="notifBadge">3</span></button>
       <div class="hactions"><span id="userArea"></span>
         <button class="cartbtn" onclick="openCart()" aria-label="Carrinho">🛒<span class="badge" id="cartBadge" style="display:none">0</span></button>
       </div>
@@ -553,6 +642,9 @@ body.bare main{padding-bottom:76px}
   <section class="view" id="view-page"><div id="pageView"></div></section>
   <section class="view" id="view-more"><div id="moreView"></div></section>
   <section class="view" id="view-profile"><div id="profileView"></div></section>
+  <section class="view" id="view-category"><div id="categoryView"></div></section>
+  <section class="view" id="view-allcats"><div id="allcatsView"></div></section>
+  <section class="view" id="view-notifications"><div id="notificationsView"></div></section>
 </main>
 
 <footer>
@@ -1469,7 +1561,7 @@ function openMore(){
    '<div class="pagehead"><div class="prow"><button class="avatarbtn" onclick="openProfile()">'+initials()+'</button>'+
    '<div><h2>'+esc(name)+'</h2><div class="sub" onclick="openProfile()" style="cursor:pointer">Meu perfil ›</div></div>'+
    '<div class="hicons"><button class="bellbtn" onclick="go(\'home\');setTimeout(()=>document.getElementById(\'q\').focus(),50)" aria-label="Buscar">⌕</button>'+
-   '<button class="bellbtn" onclick="openNotifications()" aria-label="Notificações">🔔<span class="nbadge">3</span></button></div></div>'+
+   '<button class="bellbtn" onclick="openNotifications()" aria-label="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nbadge">3</span></button></div></div>'+
    '<button class="topplus" onclick="openPage(\'topplus\')"><b>Top+</b><span>Aproveite benefícios que se pagam sozinhos</span><span class="arr">›</span></button>'+
    '<button class="paystrip" onclick="openPage(\'ajuda\')"><span>💳</span><span>Pagamentos com Mercado Pago</span><span class="arr">›</span></button></div>'+
    '<div class="morewrap">'+
@@ -1546,6 +1638,229 @@ function profilePrivacy(){
   openModal("<h2>Privacidade</h2><p style='line-height:1.8;color:var(--muted)'>Usamos seus dados só para processar compras, entregar pedidos e melhorar sua experiência na Mercado Top. Você pode sair da conta a qualquer momento em Meu perfil.</p>"+
    '<button class="btn primary" onclick="closeModal()">Entendi</button>');
 }
+
+
+/* ===== Categorias temáticas, Ver mais e Notificações ===== */
+const BELL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>';
+const CATPAGES={
+ "Moda":{re:/moda|tênis|tenis|roupa|óculos|oculos|mochila|vestido|camisa/i,bg:"#fff3b8",ink:"#333",banner:"linear-gradient(100deg,#ffd9e8,#ffb7d5 55%,#fff0f6)",bink:"#c2185b",tag:"VERÃO E FÉRIAS",head:"Looks novos pra você",sub:"Moda com até 60% OFF em itens selecionados",offbox:"#3483fa",offink:"#fff",
+  subs:[["Feminino","👗"],["Masculino","👕"],["Infantil","🧒"],["Vestidos","👗",/vestido/i],["Moda Praia","👙",/praia|biquíni/i],["Tênis","👟",/tênis|tenis/i],["Óculos","🕶️",/óculos|oculos/i],["Mochilas","🎒",/mochila/i]]},
+ "Beleza":{re:/beleza|perfume|cosm|maquiagem|skincare/i,bg:"#0a1440",ink:"#fff",banner:"linear-gradient(100deg,#0a1440,#132a6b 60%,#1d3f8f)",bink:"#fff",tag:"ESPECIAL DE NATAL",head:"Presenteie com beleza",sub:"Perfumes e cuidados com desconto",offbox:"#fff",offink:"#0a1440",
+  subs:[["Até R$59","💄",null,59],["Até R$99","🧴",null,99],["Até R$199","🎁",null,199],["Acima de R$199","✨",null,Infinity,199],["Perfumes","🌸",/perfume/i],["Cuidados","🧴",/cosm|beleza|skincare/i]]},
+ "Celulares":{re:/celular|smartphone|fone|smartwatch|galaxy/i,bg:"#f5f5f5",ink:"#333",banner:"linear-gradient(100deg,#0a1440,#123a8f 60%,#3483fa)",bink:"#fff",tag:"TECNOLOGIA",head:"Celulares pra durar",sub:"Smartphones e acessórios em oferta",offbox:"#f0f0f0",offink:"#333",
+  subs:[["Ofertaço","🏷️"],["Até R$999","📱",null,999],["Até R$1.999","📱",null,1999],["Acima de R$1.999","✨",null,Infinity,1999],["Fones","🎧",/fone/i],["Smartwatches","⌚",/smartwatch|relógio/i]]},
+ "Veículos":{re:/veículo|veiculo|automotivo|capacete|moto|carro/i,bg:"#f5f5f5",ink:"#333",banner:"linear-gradient(100deg,#ffe600 45%,#29b6f6 46%)",bink:"#1a237e",tag:"FEIRÃO DE FIM DE ANO",head:"Seu próximo veículo",sub:"Acessórios e itens pra pegar a estrada",offbox:"#f0f0f0",offink:"#333",circles:true,priceCards:true,
+  subs:[["Carros novos","🚗","0 km"],["Carros usados","🚙","USADOS"],["Venda seu veículo","🔑"],["Veículos verificados","🛡️"],["Capacetes","⛑️",/capacete/i],["Acessórios","🧰",/automotivo|acessório/i]]},
+ "Lar":{re:/casa|lar|panela|cafeteira|liquidificador|air fryer|aspirador|cadeira|cozinha|móvel/i,bg:"#f7f1e6",ink:"#333",banner:"linear-gradient(100deg,#efe3d0,#e2cdb0 60%,#d9bd97)",bink:"#5d4037",tag:"ACHADINHOS",head:"Pra sua casa",sub:"Frete grátis em compras selecionadas",offbox:"#3a3a3a",offink:"#fff",
+  subs:[["Cozinha","🍳",/panela|cafeteira|liquidificador|air fryer|cozinha/i],["Móveis","🛋️",/cadeira|móvel|sofá/i],["Eletro","🔌",/aspirador|cafeteira|liquidificador|air fryer/i],["Decoração","🪴",/decora/i],["Até R$199","🏷️",null,199]]},
+ "Computação":{re:/informática|informatica|notebook|mouse|teclado|computador|pc/i,bg:"#fffdf0",ink:"#333",banner:"linear-gradient(100deg,#ffe600,#ffef8a 65%,#fff8bf)",bink:"#333",tag:"LANÇAMENTOS",head:"Notebooks e acessórios",sub:"Parcele em até 10x sem juros",offbox:"#f0f0f0",offink:"#333",
+  subs:[["Ofertaço","🏷️"],["Cupons","🎟️"],["Lojas oficiais","🏪"],["Notebooks","💻",/notebook/i],["Mouses","🖱️",/mouse/i],["Teclados","⌨️",/teclado/i]]},
+ "Televisores":{re:/tv|televis|caixa de som|som bluetooth|áudio|audio/i,bg:"#f5f5f5",ink:"#333",banner:"linear-gradient(100deg,#2a0a3a,#6a1b9a 60%,#ab47bc)",bink:"#fff",tag:"SEMANA DO ÁUDIO E VÍDEO",head:"Telas gigantes em oferta",sub:"TVs e som com até 35% OFF",offbox:"#f0f0f0",offink:"#333",
+  subs:[["Áudio para vibrar","🔊",/som|áudio|audio/i],["Móveis e sofás","🛋️",/cadeira|sofá/i],["Geladeiras","🧊",/geladeira/i],["TVs","📺",/tv|televis/i],["Até R$999","🏷️",null,999]]}
+};
+TABS.length=0;
+[["Tudo",null],["Moda",CATPAGES.Moda.re],["Beleza",CATPAGES.Beleza.re],["Celulares",CATPAGES.Celulares.re],
+ ["Veículos",CATPAGES["Veículos"].re],["Lar",CATPAGES.Lar.re],["Computação",CATPAGES["Computação"].re],
+ ["Televisores",CATPAGES.Televisores.re],["Ver mais",null]].forEach(t=>TABS.push(t));
+let catSlide=0, catTimer=null, currentSub=null;
+function renderNav(){
+  $("hnav").innerHTML=TABS.map(t=>'<button class="'+(t[0]===activeTab?"on":"")+'" onclick="setTab(\''+t[0]+'\')">'+t[0]+"</button>").join("");
+  const on=$("hnav").querySelector(".on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
+}
+function setTab(t){
+  activeTab=t; category="Todos"; currentSub=null; renderNav();
+  if(t==="Ver mais") return openAllCats();
+  if(t==="Tudo"){ go("home"); render(); return; }
+  openCategory(t);
+}
+function catProducts(name){
+  const cfg=CATPAGES[name], active=store.products.filter(p=>p.active!==false);
+  const matched=active.filter(p=>cfg.re.test(p.name+" "+p.category));
+  const rest=active.filter(p=>!matched.includes(p)).sort((a,b)=>(b.sold||0)-(a.sold||0));
+  return {matched, all:matched.concat(rest)};
+}
+function subFilter(list,sub){
+  if(!sub) return list;
+  const re=sub[2] instanceof RegExp?sub[2]:null, max=sub[3], min=sub[4]||0;
+  if(re){ const f=list.filter(p=>re.test(p.name+" "+p.category)); return f.length?f:list; }
+  if(max!=null){ const f=list.filter(p=>p.price>min&&p.price<=max); return f.length?f:list; }
+  return list;
+}
+function openCategory(name,subLabel){
+  if(!store||!CATPAGES[name]) return;
+  activeTab=name; renderNav();
+  const cfg=CATPAGES[name], {matched,all}=catProducts(name);
+  currentSub=subLabel?cfg.subs.find(s=>s[0]===subLabel)||null:null;
+  const offers=[...all].sort((a,b)=>offPct(b)-offPct(a)).slice(0,8);
+  const maxOff=Math.max(0,...offers.map(offPct));
+  const gridList=subFilter(matched.length?matched:all.slice(0,8),currentSub);
+  const like=all.filter(p=>!gridList.includes(p)).slice(0,4);
+  const slides=[0,1,2].map(i=>{
+    const p=all[i%all.length];
+    return '<div class="cbslide'+(i===0?" on":"")+'" style="background:'+cfg.banner+'">'+
+     (p?'<img src="'+esc(productPhoto(p))+'" alt="">':"")+
+     '<div class="cbcap" style="color:'+cfg.bink+'"><span class="cbtag">'+cfg.tag+"</span>"+
+     "<h2>"+cfg.head+"</h2><p>"+cfg.sub+"</p>"+
+     '<button class="cbcta" onclick="document.getElementById(\'catOffers\').scrollIntoView({behavior:\'smooth\'})">Ver ofertas</button></div></div>';
+  }).join("");
+  const subHTML=cfg.subs.map(s=>{
+    const isTag=typeof s[2]==="string";
+    const prod=s[2] instanceof RegExp?all.find(p=>s[2].test(p.name+" "+p.category)):null;
+    const inner=(isTag?'<span class="subtag">'+s[2]+"</span>":"")+
+      (prod?'<img src="'+esc(productPhoto(prod))+'" alt="">':s[1]);
+    return '<button class="subitem'+(cfg.circles?" circle":"")+(currentSub&&currentSub[0]===s[0]?" on":"")+
+     '" onclick="pickSub(\''+name+'\',\''+s[0].replace(/'/g,"\\'")+'\')"><span class="subimg">'+inner+"</span>"+s[0]+"</button>";
+  }).join("");
+  const priceHTML2=cfg.priceCards?'<div class="catsec"><h2 style="text-align:center;letter-spacing:.4px">COMPRAR POR PREÇO</h2></div>'+
+    '<div class="pricecards">'+[10,15,20,30,40,50].map(v=>'<button class="pricecard" onclick="toast(\'Mostrando acessórios e itens de veículos da loja\')">Carros até<b>R$ '+v+' mil</b></button>').join("")+"</div>":"";
+  $("categoryView").innerHTML='<div class="catpage" style="background:'+cfg.bg+';color:'+cfg.ink+'">'+
+   '<div class="catbanner" id="catBanner">'+slides+
+   '<div class="cbdots">'+[0,1,2].map(i=>'<button class="'+(i===0?"on":"")+'" onclick="catGoSlide('+i+')" aria-label="Banner '+(i+1)+'"></button>').join("")+"</div></div>"+
+   '<button class="condlink" onclick="openPage(\'ajuda\')">Confira condições ›</button>'+
+   '<div class="offbox" id="catOffers" style="background:'+cfg.offbox+';color:'+cfg.offink+'">'+
+    '<div class="obhead"><h3>Ofertas de '+name+'</h3>'+(maxOff?'<span class="obseal">ATÉ <b>'+maxOff+'% OFF</b></span>':"")+"</div>"+
+    '<div class="offrow">'+offers.map(p=>'<button class="offmini" onclick="openProduct('+p.id+')"><img src="'+esc(productPhoto(p))+'" alt="">'+
+      '<span class="omb" style="display:block">'+(p.oldPrice>p.price?'<span class="oold">'+money(p.oldPrice)+"</span><br>":"")+
+      '<span class="oprice">'+priceHTML(p.price)+"</span></span></button>").join("")+"</div></div>"+
+   '<div class="subrow">'+subHTML+"</div>"+priceHTML2+
+   '<div class="catsec"><h2>'+(currentSub?currentSub[0]+" em "+name:name+" em destaque")+"</h2>"+
+    '<div class="grid">'+gridList.map(cardHTML).join("")+"</div></div>"+
+   (like.length?'<div class="alsolike">Você também pode gostar</div><div class="catsec" style="padding-top:0"><div class="grid">'+like.map(cardHTML).join("")+"</div></div>":"")+
+   "</div>";
+  go("category");
+  catSlide=0; clearInterval(catTimer);
+  catTimer=setInterval(()=>catGoSlide(catSlide+1),4500);
+}
+function catGoSlide(i){
+  const b=$("catBanner"); if(!b) return clearInterval(catTimer);
+  const slides=b.querySelectorAll(".cbslide"), dots=b.querySelectorAll(".cbdots button");
+  catSlide=((i%slides.length)+slides.length)%slides.length;
+  slides.forEach((s,j)=>s.classList.toggle("on",j===catSlide));
+  dots.forEach((d,j)=>d.classList.toggle("on",j===catSlide));
+}
+function pickSub(cat,label){
+  if(label==="Cupons") return openPage("cupons");
+  if(label==="Lojas oficiais") return openPage("lojas");
+  if(label==="Ofertaço") return openPage("ofertas");
+  if(label==="Venda seu veículo") return openPage("negocio");
+  openCategory(cat,label);
+  setTimeout(()=>{const el=document.querySelector(".catsec"); if(el)el.scrollIntoView({behavior:"smooth"});},60);
+}
+/* ===== Ver mais: departamentos ===== */
+const DEPTS=[
+ ["Moda e Acessórios","Moda",[["Calçados","👟"],["Malas e Bolsas","🧳"],["Roupa Íntima e de Dormir","🩲"],["Calças","👖"],["Camisetas e Regatas","👕"],["Aces. Moda","🧢"],["Vestidos","👗"],["Bermudas e Shorts","🩳"],["Moda Fitness","🏋️"],["Agasalhos","🧥"],["Blusas","👚"],["Camisas","👔"],["Moda Praia","👙"],["Uniformes","🦺"],["Saias","👗"]]],
+ ["Esportes e Fitness","Moda",[["Tênis de corrida","👟"],["Musculação","🏋️"],["Bicicletas","🚲"],["Futebol","⚽"],["Yoga","🧘"],["Camping","⛺"]]],
+ ["Joias e Relógios","Beleza",[["Relógios","⌚"],["Óculos de sol","🕶️"],["Colares","📿"],["Brincos","✨"],["Pulseiras","💫"]]],
+ ["Beleza e Saúde","Beleza",[["Perfumes","🌸"],["Maquiagem","💄"],["Skincare","🧴"],["Cabelos","💇"],["Cuidados pessoais","🧼"]]],
+ ["Celulares e Telefones","Celulares",[["Smartphones","📱"],["Fones de ouvido","🎧"],["Smartwatches","⌚"],["Capinhas","📲"],["Carregadores","🔌"]]],
+ ["Móveis e Decoração","Lar",[["Sofás","🛋️"],["Cadeiras","🪑"],["Mesas","🪵"],["Iluminação","💡"],["Decoração","🪴"],["Cozinha","🍳"]]],
+ ["Computação","Computação",[["Notebooks","💻"],["Mouses","🖱️"],["Teclados","⌨️"],["Monitores","🖥️"],["Acessórios","🎧"]]],
+ ["Videogames","Computação",[["Consoles","🎮"],["Controles","🕹️"],["Jogos","💿"],["Headsets","🎧"]]],
+ ["Áudio e Vídeo","Televisores",[["TVs","📺"],["Caixas de som","🔊"],["Fones","🎧"],["Home theater","🎬"]]],
+ ["Acessórios Veículos","Veículos",[["Capacetes","⛑️"],["Som automotivo","🔊"],["Capas e tapetes","🚗"],["Segurança","🛡️"]]],
+ ["Eletrodomésticos","Lar",[["Air fryers","🍟"],["Cafeteiras","☕"],["Liquidificadores","🥤"],["Aspiradores","🧹"],["Panelas","🍲"]]],
+ ["Brinquedos e Games","Computação",[["Brinquedos","🧸"],["Games","🎮"],["Colecionáveis","⭐"]]]
+];
+let activeDept=0;
+function openAllCats(){
+  activeTab="Ver mais"; renderNav();
+  const dept=DEPTS[activeDept], active=store?store.products.filter(p=>p.active!==false):[];
+  $("allcatsView").innerHTML='<div class="allcats"><div class="deptcol">'+
+   DEPTS.map((d,i)=>'<button class="'+(i===activeDept?"on":"")+'" onclick="pickDept('+i+')">'+d[0]+"</button>").join("")+
+   '</div><div class="subgrid">'+dept[2].map(s=>{
+     const words=s[0].toLowerCase().split(/\s+/).filter(w=>w.length>3);
+     const prod=active.find(p=>words.some(w=>(p.name+" "+p.category).toLowerCase().includes(w.replace(/s$/,""))));
+     return '<button class="subcell" onclick="openCategory(\''+dept[1]+'\',\''+s[0].replace(/'/g,"\\'")+'\')"><span class="scimg">'+
+      (prod?'<img src="'+esc(productPhoto(prod))+'" alt="">':s[1])+"</span>"+s[0]+"</button>";
+   }).join("")+"</div></div>";
+  go("allcats");
+}
+function pickDept(i){ activeDept=i; openAllCats(); }
+/* ===== Notificações ===== */
+function notifItems(){
+  const first=currentUser?currentUser.name.split(" ")[0]:"";
+  let last=null; try{last=JSON.parse(localStorage.getItem("mt_last_order")||"null")}catch(e){}
+  const items=[
+   {id:"cupom",tab:"ofertas",icon:"🎟️",title:(first?first+", ":"")+"tem cupom pra você 🎉",time:"agora",text:"Use o cupom TOP10 e ganhe 10% OFF nos produtos do carrinho.",go:"openPage('cupons')"},
+   {id:"ofertas",tab:"ofertas",icon:"🏷️",title:"Ofertas relâmpago de hoje ⚡",time:"hoje",text:"Descontos novos na Mercado Top. Corre que acaba à meia-noite!",go:"openPage('ofertas')"},
+   {id:"frete",tab:"destacadas",icon:"🚚",title:"Frete grátis pra você",time:"hoje",text:"Em compras a partir de "+money(store?store.settings.freeShippingFrom||79:79)+" na Mercado Top.",go:"showAll();go('home')"},
+   {id:"loja",tab:"lojas",icon:"🏪",title:"Novidades da loja oficial",time:"ontem",text:"Produtos novos e reposições na Mercado Top Store.",go:"openPage('lojas')"}
+  ];
+  if(last) items.unshift({id:"pedido",tab:"compras",icon:"📦",title:"Acompanhe seu pedido",time:"agora",text:"Pedido "+last.id+": assim que o pagamento aprovar, a compra fica confirmada.",go:"openPage('compras')"});
+  else items.push({id:"compra",tab:"compras",icon:"🛍️",title:"Suas compras aqui",time:"ontem",text:"Quando você comprar, o andamento do pedido aparece nesta aba.",go:"openPage('compras')"});
+  return items;
+}
+function notifRead(){ try{return JSON.parse(localStorage.getItem("mt_notifs_read")||"[]")}catch(e){return[]} }
+function unreadNotifs(){ const r=notifRead(); return notifItems().filter(n=>!r.includes(n.id)).length; }
+function updateNotifBadge(){
+  const n=unreadNotifs();
+  document.querySelectorAll(".nbadge").forEach(b=>{ b.textContent=n; b.style.display=n?"flex":"none"; });
+}
+let notifTab="destacadas";
+function openNotifications(tab){
+  if(tab) notifTab=tab;
+  const read=notifRead(), items=notifItems();
+  const shown=notifTab==="destacadas"?items:items.filter(n=>n.tab===notifTab);
+  const tabs=[["destacadas","🔖","Destacadas"],["ofertas","🏷️","Ofertas"],["compras","🛍️","Compras"],["lojas","🏪","Lojas"]];
+  const bannerOff=localStorage.getItem("mt_notif_banner")==="off";
+  const like=store?store.products.filter(p=>p.active!==false).sort((a,b)=>(b.sold||0)-(a.sold||0)).slice(0,4):[];
+  $("notificationsView").innerHTML='<div class="notifwrap">'+
+   '<div class="notifhead"><button class="back" onclick="go(\'home\')" aria-label="Voltar">←</button><h2>Notificações</h2>'+
+   '<button class="gear" onclick="notifPrefs()" aria-label="Preferências">⚙️</button></div>'+
+   '<div class="notiftabs">'+tabs.map(t=>{
+     const has=items.some(n=>n.tab===t[0]&&!read.includes(n.id))||(t[0]==="destacadas"&&unreadNotifs()>0);
+     return '<button class="'+(notifTab===t[0]?"on":"")+'" onclick="openNotifications(\''+t[0]+'\')"><span class="nic">'+t[1]+(has?'<span class="ndot"></span>':"")+"</span>"+t[2]+"</button>";
+   }).join("")+"</div>"+
+   (bannerOff?"":'<div class="notifbanner"><span class="nbell">🔔</span><span>Fique por dentro de novidades e descontos!<br><a onclick="enableNotifs()">Ativar notificações</a></span><button class="nx" onclick="dismissNotifBanner()" aria-label="Fechar">✕</button></div>')+
+   '<div class="notiflist">'+(shown.length?shown.map(n=>
+     '<button class="notifitem'+(read.includes(n.id)?" read":"")+'" onclick="openNotif(\''+n.id+'\')"><span class="nicon">'+n.icon+"</span>"+
+     '<span class="nbody"><span class="ntitle">'+esc(n.title)+'<span class="ntime">'+n.time+"</span></span>"+
+     '<span class="ntext" style="display:block">'+esc(n.text)+"</span></span></button>").join("")
+     :'<div class="notifempty">Nenhuma notificação por aqui ainda.</div>')+"</div>"+
+   (like.length?'<div class="alsolike">Você também pode gostar</div><div class="catsec" style="padding-top:0"><div class="grid">'+like.map(cardHTML).join("")+"</div></div>":"")+
+   "</div>";
+  go("notifications"); updateNotifBadge();
+}
+function openNotif(id){
+  const n=notifItems().find(x=>x.id===id); if(!n) return;
+  const r=notifRead(); if(!r.includes(id)){ r.push(id); localStorage.setItem("mt_notifs_read",JSON.stringify(r)); }
+  updateNotifBadge(); eval(n.go);
+}
+function dismissNotifBanner(){ localStorage.setItem("mt_notif_banner","off"); openNotifications(); }
+function enableNotifs(){
+  localStorage.setItem("mt_notif_banner","off");
+  const done=()=>{ toast("Notificações ativadas 🔔"); openNotifications(); };
+  if("Notification" in window&&Notification.permission==="default") Notification.requestPermission().finally(done);
+  else done();
+}
+function notifPrefs(){
+  let prefs={}; try{prefs=JSON.parse(localStorage.getItem("mt_notif_prefs")||"{}")}catch(e){}
+  const row=(k,label)=>'<div class="prefrow"><span>'+label+'</span><button class="pswitch'+(prefs[k]!==false?" on":"")+'" onclick="toggleNotifPref(\''+k+'\',this)" aria-label="'+label+'"></button></div>';
+  openModal("<h2>Preferências de notificações</h2>"+
+   row("ofertas","🏷️ Ofertas e cupons")+row("compras","📦 Compras e pedidos")+row("lojas","🏪 Lojas que sigo")+
+   '<button class="btn primary" onclick="closeModal()">Salvar</button>');
+}
+function toggleNotifPref(k,btn){
+  let prefs={}; try{prefs=JSON.parse(localStorage.getItem("mt_notif_prefs")||"{}")}catch(e){}
+  prefs[k]=prefs[k]===false; localStorage.setItem("mt_notif_prefs",JSON.stringify(prefs));
+  btn.classList.toggle("on",prefs[k]);
+}
+/* ajustes de navegação existentes */
+const _go=go;
+go=function(view){
+  _go(view);
+  document.body.classList.toggle("bare",view==="more"||view==="profile"||view==="notifications");
+  if(view!=="category") clearInterval(catTimer);
+  setTimeout(updateNotifBadge,30);
+};
+const _openPage=openPage;
+openPage=function(key){
+  if(key==="categorias") return openAllCats();
+  if(key==="veiculos") return setTab("Veículos");
+  return _openPage(key);
+};
+document.addEventListener("DOMContentLoaded",updateNotifBadge);
+setTimeout(updateNotifBadge,800);
 
 load().then(() => checkOrderReturn());
 </script>
