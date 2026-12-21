@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mercado Top — Ofertas, frete grátis e pagamento seguro</title>
-<meta name="description" content="Mercado Top: ofertas em tecnologia, moda, casa e muito mais, com frete grátis acima de R$ 79 e pagamento seguro pelo Mercado Pago.">
+<meta name="description" content="Mercado Top: ofertas em tecnologia, moda, casa e muito mais, com frete grátis acima de R$ 199 e pagamento seguro pelo Mercado Pago.">
 <meta name="theme-color" content="#ffe600">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://mercadotop.vercel.app/">
@@ -751,7 +751,7 @@ let userToken = localStorage.getItem("mt_user_token") || "";
 let currentUser = JSON.parse(localStorage.getItem("mt_user") || "null");
 let pendingCheckout = false;
 let slideIdx = 0, slideTimer = null, currentProduct = null, pdpQty = 1;
-let checkout = { step: 1, pay: "pix", name: "", cep: "", address: "", city: "" };
+let checkout = { step: 1, pay: "pix", name: "", cep: localStorage.getItem("mt_cep") || "", address: "", city: "" };
 const $ = id => document.getElementById(id);
 const money = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const priceHTML = v => { const [i, c] = Number(v || 0).toFixed(2).split(".");
@@ -811,7 +811,36 @@ function galleryPhotos(p){
   return [main, ...alts];
 }
 const offPct = p => p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-const freeShip = p => p.price >= (store.settings.freeShippingFrom || 79);
+
+/* ===== Frete por região (origem: São Paulo/SP) ===== */
+const FRETE_GRATIS_DE = 199;
+function freightQuote(cepRaw, subtotal){
+  const cep = String(cepRaw || "").replace(/\\D/g, "");
+  if (cep.length !== 8) return null;
+  const p2 = Number(cep.slice(0, 2));
+  let region, price, eta;
+  if (p2 <= 9) { region = "São Paulo capital e região metropolitana"; price = 14.90; eta = "2 a 4 dias úteis"; }
+  else if (p2 <= 39) { region = "SP interior / Sudeste"; price = 19.90; eta = "3 a 6 dias úteis"; }
+  else if (p2 <= 65) { region = "Nordeste"; price = 29.90; eta = "6 a 12 dias úteis"; }
+  else if (p2 <= 69) { region = "Norte"; price = 39.90; eta = "8 a 15 dias úteis"; }
+  else if (p2 === 77) { region = "Norte"; price = 39.90; eta = "8 a 15 dias úteis"; }
+  else if (p2 <= 79) { region = "Centro-Oeste"; price = 24.90; eta = "4 a 8 dias úteis"; }
+  else { region = "Sul"; price = 24.90; eta = "4 a 8 dias úteis"; }
+  const free = Number(subtotal || 0) >= FRETE_GRATIS_DE;
+  return { cep, region, price: free ? 0 : price, basePrice: price, free, eta };
+}
+const fmtCep = c => { const d=String(c||"").replace(/\\D/g,""); return d.length===8 ? d.slice(0,5)+"-"+d.slice(5) : d; };
+function freightLineHTML(t){
+  if (!t.freight) return '<div class="line"><span>Frete</span><span>Calcular pelo CEP</span></div>' +
+    '<div style="font-size:13px;color:var(--muted)">Informe seu CEP para ver o frete e o prazo. ' +
+    'Frete grátis em compras a partir de ' + money(FRETE_GRATIS_DE) + '.</div>';
+  const f = t.freight;
+  return '<div class="line"><span>Frete · ' + esc(f.region) + '</span><span class="' +
+    (f.free ? "free" : "") + '">' + (f.free ? "Grátis" : money(f.price)) + "</span></div>" +
+    '<div style="font-size:13px;color:var(--muted)">🚚 Prazo estimado: ' + f.eta +
+    ' para o CEP ' + fmtCep(f.cep) + (f.free ? ' (frete grátis acima de ' + money(FRETE_GRATIS_DE) + ')' : '') + "</div>";
+}
+const freeShip = p => p.price >= FRETE_GRATIS_DE;
 function starsHTML(r, n){
   const full = Math.round(r || 5);
   return '<span class="stars">' + "★".repeat(full) + "☆".repeat(5 - full) +
@@ -910,7 +939,7 @@ function applySettings(){
   $("announce").textContent = s.announcement || "";
   $("announce").style.display = s.announcement ? "block" : "none";
   $("footerText").textContent = s.footerText || "";
-  $("benefitShip").textContent = "em compras a partir de " + money(s.freeShippingFrom || 79);
+  $("benefitShip").textContent = "em compras a partir de " + money(199);
 }
 function categories(){ return [...new Set(store.products.filter(p => p.active !== false).map(p => p.category))]; }
 const TABS=[["Tudo",null],["Moda",/moda|tênis|tenis|roupa|óculos|oculos|mochila/i],["Beleza",/beleza|perfume|cosm/i],["Celulares",/celular|smartphone|fone|smartwatch/i],["Veículos",/veículo|veiculo|automotivo|capacete|moto|carro/i],["Lar",/casa|lar|panela|cafeteira|liquidificador|air fryer|aspirador|cadeira/i],["Computação",/informática|informatica|notebook|mouse|teclado|tv|tecnologia/i],["Games",/game|controle|videogame/i],["Esporte",/esporte|corrida|tênis|tenis/i]];
@@ -981,7 +1010,7 @@ function cardHTML(p){
    '<span class="soldline">+'+Number(p.sold||0).toLocaleString("pt-BR")+" vendidos</span></div>"+
    '<span class="pixsel">'+(off?off+"% OFF · ":"")+"5% OFF no Pix<br>"+money(p.price*0.95)+"</span>"+
    '<div class="inst">em <b>10x '+money(p.price/10)+" sem juros</b></div>"+
-   (freeShip(p)?'<span class="freepill">🚚 Frete grátis ⚡</span>':'<div class="ship">Frete '+money(store.settings.shipping)+"</div>")+
+   (freeShip(p)?'<span class="freepill">🚚 Frete grátis ⚡</span>':'<div class="ship">Frete a partir de '+money(14.90)+"</div>")+
    "</div></article>";
 }
 function flashHTML(p){ const off=offPct(p);
@@ -1126,8 +1155,8 @@ function openProduct(id){
         '<span class="pm" title="Pix">◆</span><span class="pm" title="Cartão">💳</span>' +
         '<span class="pm" title="Boleto">▦</span><span class="pm">+1</span></div>' +
       '<span class="freesel">FRETE GRÁTIS ACIMA DE ' +
-        money(store.settings.freeShippingFrom || 79) + '</span>' +
-      '<div class="shipday"><b>' + (freeShip(p) ? "Grátis" : money(store.settings.shipping)) +
+        money(199) + '</span>' +
+      '<div class="shipday"><b>' + (freeShip(p) ? "Grátis" : "a partir de " + money(14.90)) +
         '</b> | Chegará ' + arrive + '</div>' +
       '<button class="shiplink" onclick="document.getElementById(\'cepBox\').style.display=\'block\';document.getElementById(\'cepInput\').focus()">Mais detalhes e formas de entrega</button>' +
       '<div id="cepBox" style="display:none;margin-top:10px"><div class="cep">' +
@@ -1216,10 +1245,12 @@ function calcCep(){
   const cep = $("cepInput").value.replace(/\D/g, "");
   if (cep.length !== 8) return toast("Digite um CEP válido com 8 dígitos.");
   const p = currentProduct;
-  const days = 2 + (Number(cep[0]) % 4);
-  $("cepResult").innerHTML = '<span class="ship">' + (freeShip(p) ? "Frete grátis" :
-    "Frete " + money(store.settings.shipping)) + "</span> · chega em até " + days +
-    " dias úteis para " + cep.slice(0, 5) + "-" + cep.slice(5);
+  const f = freightQuote(cep, p.price * pdpQty);
+  checkout.cep = cep; localStorage.setItem("mt_cep", cep);
+  $("cepResult").innerHTML = '<span class="ship">' + (f.free ? "Frete grátis" :
+    "Frete " + money(f.price)) + "</span> · " + esc(f.region) +
+    " · prazo estimado de " + f.eta + " para " + fmtCep(cep) +
+    (f.free ? "" : "<br>Frete grátis em compras a partir de " + money(FRETE_GRATIS_DE) + ".");
 }
 
 /* ===== Carrinho ===== */
@@ -1250,19 +1281,19 @@ function cartTotals(){
   let subtotal = 0, count = 0;
   cart.forEach(i => { const p = store.products.find(x => x.id === i.id);
     if (p) { subtotal += p.price * i.qty; count += i.qty; } });
-  const shipping = !subtotal || subtotal >= (store.settings.freeShippingFrom || 79)
-    ? 0 : (store.settings.shipping || 0);
+  const freight = subtotal ? freightQuote(checkout.cep, subtotal) : null;
+  const shipping = freight ? freight.price : 0;
   const coupon = localStorage.getItem("mt_coupon")==="TOP10" ? subtotal*0.10 : 0;
-  return { subtotal, shipping, coupon, total: Math.max(0,subtotal+shipping-coupon), count };
+  return { subtotal, shipping, freight, coupon,
+    total: Math.max(0,subtotal+shipping-coupon), count };
 }
 function summaryHTML(btnLabel, onclick){
   const t = cartTotals();
   return '<div class="panel summary"><h2>Resumo da compra</h2>' +
     '<div class="line"><span>Produtos (' + t.count + ")</span><span>" + money(t.subtotal) + "</span></div>" +
     (t.coupon?'<div class="line"><span>Cupom TOP10</span><span class="free">-'+money(t.coupon)+"</span></div>":"")+
-    '<div class="line"><span>Frete</span><span class="' + (t.shipping ? "" : "free") + '">' +
-      (t.shipping ? money(t.shipping) : "Grátis") + "</span></div>" +
-    '<div class="line total"><span>Total</span><span>' + money(t.total) + "</span></div>" +
+    freightLineHTML(t) +
+    '<div class="line total"><span>Total' + (t.freight ? "" : " sem frete") + '</span><span>' + money(t.total) + "</span></div>" +
     '<div style="font-size:14px;color:var(--muted)">em até 10x de ' + money(t.total / 10) +
       " sem juros<br>ou " + money(t.total * 0.95) + " no Pix (5% OFF)</div>" +
     '<button class="btn primary" onclick="' + onclick + '">' + btnLabel + "</button></div>";
@@ -1280,17 +1311,33 @@ function openCart(){
     return '<div class="cartitem"><img src="' + esc(productPhoto(p)) + '" alt="">' +
       '<div class="info"><h4>' + esc(p.name) + "</h4>" +
       '<div class="ship" style="margin-top:5px">' + (freeShip(p) ? "Frete grátis" :
-        "Frete " + money(store.settings.shipping)) + "</div>" +
+        "Frete calculado pelo CEP") + "</div>" +
       '<div class="acts"><button onclick="removeItem(' + p.id + ')">Excluir</button>' +
       '<button onclick="openProduct(' + p.id + ')">Ver produto</button></div></div>' +
       '<div class="right"><span class="qty"><button onclick="changeQty(' + p.id + ',-1)">−</button>' +
       "<span>" + i.qty + '</span><button onclick="changeQty(' + p.id + ',1)">+</button></span>' +
       '<div style="font-size:19px;margin-top:10px">' + money(p.price * i.qty) + "</div></div></div>";
   }).join("");
+  const t = cartTotals();
+  const cepBox = '<div class="panel" style="margin-top:16px"><h2>Calcular frete</h2>' +
+    '<div class="cep"><input id="cartCep" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP" value="' +
+    esc(fmtCep(checkout.cep)) + '">' +
+    '<button class="btn light" style="width:auto;margin:0;height:44px" onclick="calcCartCep()">Calcular</button></div>' +
+    '<div id="cartCepResult" style="font-size:14px">' + (t.freight
+      ? '<span class="ship">' + (t.freight.free ? "Frete grátis" : "Frete " + money(t.freight.price)) +
+        "</span> · " + esc(t.freight.region) + " · prazo estimado de " + t.freight.eta
+      : "Frete grátis em compras a partir de " + money(FRETE_GRATIS_DE) + ".") + "</div></div>";
   $("cartView").innerHTML = '<div class="crumb"><b>Carrinho</b></div><div class="twocol">' +
-    '<div class="panel"><h2>Produtos</h2>' + rows + "</div>" +
+    '<div><div class="panel"><h2>Produtos</h2>' + rows + "</div>" + cepBox + "</div>" +
     summaryHTML("Continuar compra", "startCheckout()") + "</div>";
   go("cart");
+}
+
+function calcCartCep(){
+  const cep = $("cartCep").value.replace(/\D/g, "");
+  if (cep.length !== 8) return toast("Digite um CEP válido com 8 dígitos.");
+  checkout.cep = cep; localStorage.setItem("mt_cep", cep);
+  openCart();
 }
 
 /* ===== Checkout em etapas ===== */
@@ -1307,12 +1354,12 @@ function renderCheckout(){
     body = '<div class="panel"><h2>Dados de entrega</h2>' +
       '<label>Nome completo</label><input id="ckName" value="' + esc(checkout.name) + '" placeholder="Seu nome">' +
       '<div class="row"><div><label>CEP</label><input id="ckCep" maxlength="9" inputmode="numeric" value="' +
-        esc(checkout.cep) + '" placeholder="00000-000"></div>' +
+        esc(fmtCep(checkout.cep)) + '" placeholder="00000-000" oninput="updateCheckoutFreight()"></div>' +
       '<div><label>Cidade / UF</label><input id="ckCity" value="' + esc(checkout.city) +
         '" placeholder="Cidade - UF"></div></div>' +
       '<label>Endereço (rua, número, complemento)</label><input id="ckAddr" value="' +
         esc(checkout.address) + '" placeholder="Rua, número, bairro">' +
-      '<div class="notice">🚚 Prazo estimado: até 3 dias úteis após a confirmação do pagamento.</div>' +
+      '<div class="notice" id="ckFreight">' + checkoutFreightText() + '</div>' +
       '<button class="btn primary" onclick="checkoutStep(2)">Continuar para o pagamento</button></div>';
   } else if (checkout.step === 2) {
     const t = cartTotals();
@@ -1342,6 +1389,8 @@ function renderCheckout(){
       '<div style="margin-top:16px;line-height:1.8;font-size:15px">' +
       "📍 <b>Entrega:</b> " + esc(checkout.name || "—") + " · " + esc(checkout.address || "—") +
       ", " + esc(checkout.city || "—") + " · CEP " + esc(checkout.cep || "—") + "<br>" +
+      "🚚 <b>Frete:</b> " + (t.freight ? (t.freight.free ? "Grátis" : money(t.freight.price)) +
+        " · " + esc(t.freight.region) + " · prazo estimado de " + t.freight.eta : "a calcular") + "<br>" +
       "💳 <b>Pagamento:</b> " + payNames[checkout.pay] + "<br>" +
       "🧾 <b>Total:</b> " + money(finalTotal) +
       (checkout.pay === "credito" ? " em até 10x de " + money(finalTotal / 10) + " sem juros" : "") + "</div>" +
@@ -1356,9 +1405,24 @@ function renderCheckout(){
     '<div class="twocol"><div>' + body + "</div>" +
     summaryHTML("Voltar ao carrinho", "openCart()") + "</div>";
 }
+function checkoutFreightText(){
+  const t = cartTotals();
+  if (!t.freight) return "🚚 Informe o CEP para calcular o frete e o prazo de entrega. Frete grátis a partir de " + money(FRETE_GRATIS_DE) + ".";
+  const f = t.freight;
+  return "🚚 Frete: <b>" + (f.free ? "Grátis" : money(f.price)) + "</b> · " + esc(f.region) +
+    " · prazo estimado de " + f.eta + " após a confirmação do pagamento.";
+}
+function updateCheckoutFreight(){
+  const cep = $("ckCep").value.replace(/\D/g, "");
+  if (cep.length === 8) { checkout.cep = cep; localStorage.setItem("mt_cep", cep); }
+  const el = $("ckFreight"); if (el) el.innerHTML = checkoutFreightText();
+  // Atualiza o resumo lateral sem perder os campos digitados.
+  const summary = document.querySelector("#checkoutView .summary");
+  if (summary) summary.outerHTML = summaryHTML("Voltar ao carrinho", "openCart()");
+}
 function checkoutStep(n){
   if (checkout.step === 1 && n === 2) {
-    checkout.name = $("ckName").value.trim(); checkout.cep = $("ckCep").value.trim();
+    checkout.name = $("ckName").value.trim(); checkout.cep = $("ckCep").value.replace(/\D/g, ""); localStorage.setItem("mt_cep", checkout.cep);
     checkout.city = $("ckCity").value.trim(); checkout.address = $("ckAddr").value.trim();
     if (!checkout.name || checkout.cep.replace(/\D/g, "").length !== 8 || !checkout.address)
       return toast("Preencha nome, CEP válido e endereço para continuar.");
@@ -1367,6 +1431,7 @@ function checkoutStep(n){
 }
 async function payWithMercadoPago(){
   if (!requireAccount()) return;
+  if (!freightQuote(checkout.cep, 0)) { toast("Informe um CEP válido para calcular o frete."); checkout.step = 1; renderCheckout(); return; }
   const t = cartTotals();
   const finalTotal = Math.round((checkout.pay === "pix" ? t.total * 0.95 : t.total) * 100) / 100;
   const items = cart.map(i => { const p = store.products.find(x => x.id === i.id);
@@ -1376,6 +1441,9 @@ async function payWithMercadoPago(){
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + userToken },
     body: JSON.stringify({ items, total: finalTotal, email: currentUser.email,
+      cep: checkout.cep, pay: checkout.pay,
+      coupon: localStorage.getItem("mt_coupon") || "",
+      name: checkout.name, address: checkout.address, city: checkout.city,
       return_url: location.origin + location.pathname })
   }).catch(() => null);
   const data = r ? await r.json().catch(() => ({})) : {};
@@ -1742,7 +1810,7 @@ function openNotifications(){
   openModal("<h2>Notificações</h2>"+
    '<div class="prodrow"><span>🏷️ <b>Ofertas relâmpago</b><br>Descontos novos hoje na Mercado Top.</span></div>'+
    '<div class="prodrow"><span>🎟️ <b>Cupom TOP10</b><br>10% OFF esperando você em Cupons.</span></div>'+
-   '<div class="prodrow"><span>🚚 <b>Frete grátis</b><br>Em compras a partir de '+money(store?store.settings.freeShippingFrom:79)+".</span></div>");
+   '<div class="prodrow"><span>🚚 <b>Frete grátis</b><br>Em compras a partir de '+money(199)+".</span></div>");
 }
 function openCameraSearch(){
   openModal("<h2>Buscar por foto</h2><p style='line-height:1.6;color:var(--muted)'>Envie uma foto do produto e a gente procura itens parecidos na loja.</p>"+
