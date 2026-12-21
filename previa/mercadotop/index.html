@@ -179,7 +179,13 @@ footer{background:#fff;margin-top:34px;padding:30px 16px 20px;color:var(--muted)
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;margin-bottom:22px}
 .fcols h5{color:var(--ink);font-size:15px;margin-bottom:10px}
 .fcols div{line-height:2}
-.adminlink{display:block;text-align:right;font-size:11px;color:#c4c4c4;cursor:pointer;margin-top:16px}
+.adminlink{display:block;text-align:center;font-size:11px;color:#c4c4c4;cursor:pointer;margin:26px 0 8px;padding:10px}
+.pbadge{display:inline-block;background:#f23d4f;color:#fff;font-size:10px;font-weight:800;border-radius:4px;padding:2px 7px;margin:0 4px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pbadge.blue{background:#3483fa}.pbadge.green{background:#00a650}.pbadge.orange{background:#ff6a2b}.pbadge.purple{background:#7b1fa2}
+.promosec{margin:18px 0}.promolist{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.promolist .card{flex:0 0 168px;scroll-snap-align:start}
+.tabs{flex-wrap:wrap}.bulkbar{background:#f5f9ff;border:1px solid #d6e6ff;border-radius:12px;padding:12px;margin:12px 0}
+.bulkbar input,.bulkbar select{margin:4px 0}.prodrow input[type=checkbox]{width:auto;flex:0 0 auto}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:60;overflow-y:auto;padding:14px}
 .modal.open{display:block}
 .sheet{background:#fff;max-width:780px;margin:24px auto;border-radius:12px;padding:24px;width:100%}
@@ -678,6 +684,7 @@ body.bare main{padding-bottom:76px}
       <div class="flashhead"><h2>OFERTAS<br>RELÂMPAGO</h2><div class="cd" id="countdown"><span>00</span>:<span>00</span>:<span>00</span></div></div>
       <div class="flashlist" id="deals"></div>
     </div>
+    <div id="promoSliders"></div>
     <div class="section">
       <div class="sechead"><h2 id="gridTitle">Para você</h2></div>
       <div class="grid" id="grid"></div>
@@ -718,7 +725,6 @@ body.bare main{padding-bottom:76px}
       <div><h5>Pagamentos</h5><div>Pix<br>Cartão de crédito<br>Cartão de débito<br>Boleto</div></div>
     </div>
     <p id="footerText"></p>
-    <span class="adminlink" onclick="openAdmin()">Entrar como administrador</span>
   </div>
 </footer>
 
@@ -812,35 +818,56 @@ function galleryPhotos(p){
 }
 const offPct = p => p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
 
-/* ===== Frete por região (origem: São Paulo/SP) ===== */
-const FRETE_GRATIS_DE = 199;
+/* ===== Frete/cupons configuráveis no painel admin ===== */
+const FREIGHT_DEFAULTS={spCapital:{label:"São Paulo capital e região metropolitana",price:14.90,eta:"2 a 4 dias úteis"},
+ sudeste:{label:"SP interior / Sudeste",price:19.90,eta:"3 a 6 dias úteis"},
+ nordeste:{label:"Nordeste",price:29.90,eta:"6 a 12 dias úteis"},
+ norte:{label:"Norte",price:39.90,eta:"8 a 15 dias úteis"},
+ centroOeste:{label:"Centro-Oeste",price:24.90,eta:"4 a 8 dias úteis"},
+ sul:{label:"Sul",price:24.90,eta:"4 a 8 dias úteis"}};
+function freightCfg(){ const f=(store&&store.settings&&store.settings.freight)||{};
+ const regions={}; for(const k in FREIGHT_DEFAULTS){ const r=(f.regions&&f.regions[k])||{};
+  regions[k]={label:r.label||FREIGHT_DEFAULTS[k].label,
+   price:r.price!=null?Number(r.price):FREIGHT_DEFAULTS[k].price,eta:r.eta||FREIGHT_DEFAULTS[k].eta}; }
+ const freeFrom=f.freeFrom!=null?Number(f.freeFrom):
+  (store&&store.settings&&store.settings.freeShippingFrom!=null?Number(store.settings.freeShippingFrom):199);
+ return {freeFrom,regions}; }
+function freeFrom(){ return freightCfg().freeFrom; }
+const FRETE_GRATIS_DE=199;
 function freightQuote(cepRaw, subtotal){
-  const cep = String(cepRaw || "").replace(/\\D/g, "");
-  if (cep.length !== 8) return null;
-  const p2 = Number(cep.slice(0, 2));
-  let region, price, eta;
-  if (p2 <= 9) { region = "São Paulo capital e região metropolitana"; price = 14.90; eta = "2 a 4 dias úteis"; }
-  else if (p2 <= 39) { region = "SP interior / Sudeste"; price = 19.90; eta = "3 a 6 dias úteis"; }
-  else if (p2 <= 65) { region = "Nordeste"; price = 29.90; eta = "6 a 12 dias úteis"; }
-  else if (p2 <= 69) { region = "Norte"; price = 39.90; eta = "8 a 15 dias úteis"; }
-  else if (p2 === 77) { region = "Norte"; price = 39.90; eta = "8 a 15 dias úteis"; }
-  else if (p2 <= 79) { region = "Centro-Oeste"; price = 24.90; eta = "4 a 8 dias úteis"; }
-  else { region = "Sul"; price = 24.90; eta = "4 a 8 dias úteis"; }
-  const free = Number(subtotal || 0) >= FRETE_GRATIS_DE;
-  return { cep, region, price: free ? 0 : price, basePrice: price, free, eta };
+  const cep=String(cepRaw||"").replace(/\D/g,""); if(cep.length!==8) return null;
+  const cfg=freightCfg(), p2=Number(cep.slice(0,2)); let key;
+  if(p2<=9)key="spCapital"; else if(p2<=39)key="sudeste"; else if(p2<=65)key="nordeste";
+  else if(p2<=69)key="norte"; else if(p2===77)key="norte"; else if(p2<=79)key="centroOeste"; else key="sul";
+  const r=cfg.regions[key], free=cfg.freeFrom>0&&Number(subtotal||0)>=cfg.freeFrom;
+  return {cep,region:r.label,regionKey:key,price:free?0:r.price,basePrice:r.price,free,freeFrom:cfg.freeFrom,eta:r.eta};
 }
-const fmtCep = c => { const d=String(c||"").replace(/\\D/g,""); return d.length===8 ? d.slice(0,5)+"-"+d.slice(5) : d; };
+function couponsList(){ const c=store&&store.settings&&store.settings.coupons;
+ return Array.isArray(c)?c:[{code:"TOP10",type:"percent",value:10,active:true,description:"10% OFF nos produtos do carrinho."}]; }
+function findCoupon(code){ code=String(code||"").trim().toUpperCase(); if(!code)return null;
+ return couponsList().find(c=>String(c.code||"").toUpperCase()===code&&c.active!==false)||null; }
+function couponCalc(subtotal){ const c=findCoupon(localStorage.getItem("mt_coupon"));
+ if(!c||(c.minSubtotal&&subtotal<Number(c.minSubtotal))) return {coupon:null,discount:0,freeShipping:false};
+ let d=0; if(c.type==="percent")d=subtotal*(Number(c.value)||0)/100;
+ else if(c.type==="fixed")d=Number(c.value)||0;
+ return {coupon:c,discount:Math.min(subtotal,Math.round(d*100)/100),
+  freeShipping:c.type==="freeShipping"||!!c.freeShipping}; }
+function pixPct(){ return store&&store.settings&&store.settings.pixDiscountPct!=null?Number(store.settings.pixDiscountPct):5; }
+function badgesHTML(p){ const list=[...(Array.isArray(p.badges)?p.badges:[]),...(p.badge?[p.badge]:[])].filter(Boolean);
+ const colors=["","blue","green","orange","purple"];
+ return list.map((b,i)=>'<span class="pbadge '+colors[i%colors.length]+'">'+esc(b)+"</span>").join(""); }
+const fmtCep = c => { const d=String(c||"").replace(/\D/g,""); return d.length===8 ? d.slice(0,5)+"-"+d.slice(5) : d; };
 function freightLineHTML(t){
   if (!t.freight) return '<div class="line"><span>Frete</span><span>Calcular pelo CEP</span></div>' +
     '<div style="font-size:13px;color:var(--muted)">Informe seu CEP para ver o frete e o prazo. ' +
-    'Frete grátis em compras a partir de ' + money(FRETE_GRATIS_DE) + '.</div>';
+    'Frete grátis em compras a partir de ' + money(freeFrom()) + '.</div>';
   const f = t.freight;
   return '<div class="line"><span>Frete · ' + esc(f.region) + '</span><span class="' +
     (f.free ? "free" : "") + '">' + (f.free ? "Grátis" : money(f.price)) + "</span></div>" +
     '<div style="font-size:13px;color:var(--muted)">🚚 Prazo estimado: ' + f.eta +
-    ' para o CEP ' + fmtCep(f.cep) + (f.free ? ' (frete grátis acima de ' + money(FRETE_GRATIS_DE) + ')' : '') + "</div>";
+    ' para o CEP ' + fmtCep(f.cep) + (f.free ? ' (frete grátis acima de ' + money(freeFrom()) + ')' : '') + "</div>";
 }
-const freeShip = p => p.price >= FRETE_GRATIS_DE;
+const freeShip = p => p.price >= freeFrom();
 function starsHTML(r, n){
   const full = Math.round(r || 5);
   return '<span class="stars">' + "★".repeat(full) + "☆".repeat(5 - full) +
@@ -936,10 +963,11 @@ function applySettings(){
   document.documentElement.style.setProperty("--secondary", s.secondaryColor || "#3483fa");
   document.title = s.storeName || "Mercado Top";
   if($("logo")) $("logo").textContent=s.storeName||"Mercado Top";
+  const av=$("avatarBtn"); if(av&&s.logoUrl){av.innerHTML='<img src="'+esc(s.logoUrl)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';}
   $("announce").textContent = s.announcement || "";
   $("announce").style.display = s.announcement ? "block" : "none";
   $("footerText").textContent = s.footerText || "";
-  $("benefitShip").textContent = "em compras a partir de " + money(199);
+  $("benefitShip").textContent = "em compras a partir de " + money(freeFrom());
 }
 function categories(){ return [...new Set(store.products.filter(p => p.active !== false).map(p => p.category))]; }
 const TABS=[["Tudo",null],["Moda",/moda|tênis|tenis|roupa|óculos|oculos|mochila/i],["Beleza",/beleza|perfume|cosm/i],["Celulares",/celular|smartphone|fone|smartwatch/i],["Veículos",/veículo|veiculo|automotivo|capacete|moto|carro/i],["Lar",/casa|lar|panela|cafeteira|liquidificador|air fryer|aspirador|cadeira/i],["Computação",/informática|informatica|notebook|mouse|teclado|tv|tecnologia/i],["Games",/game|controle|videogame/i],["Esporte",/esporte|corrida|tênis|tenis/i]];
@@ -952,13 +980,21 @@ function setCategory(c){ activeTab="Tudo"; category = c; go("home"); renderNav()
   $("gridTitle").scrollIntoView({ behavior: "smooth" }); }
 function showAll(){ activeTab="Tudo"; category = "Todos"; $("q").value = ""; renderNav(); renderCats(); render();
   $("gridTitle").scrollIntoView({ behavior: "smooth" }); }
+function activeBanners(){ const list=(store.banners||[]).filter(b=>b.active!==false)
+  .slice().sort((a,b)=>(a.order||0)-(b.order||0));
+ return list.length?list:[{title:store.settings.heroTitle,subtitle:store.settings.heroSubtitle,image:""}]; }
+function bannerGo(link){ link=String(link||"").trim(); if(!link) return showAll();
+ if(link.startsWith("categoria:")) return setCategory(link.slice(10).trim());
+ if(link.startsWith("produto:")) return openProduct(Number(link.slice(8)));
+ if(/^https?:\/\//i.test(link)) return window.open(link,"_blank","noopener");
+ showAll(); }
 function renderCarousel(){
-  const banners = store.banners.length ? store.banners :
-    [{ title: store.settings.heroTitle, subtitle: store.settings.heroSubtitle, image: "" }];
+  const banners = activeBanners();
   $("slides").innerHTML = banners.map((b, i) =>
     '<div class="slide" style="background-image:url(' + esc(b.image || U(BANNER_PHOTOS[i % BANNER_PHOTOS.length])) + ')">' +
     '<div class="cap"><h2>' + esc(b.title) + "</h2><p>" + esc(b.subtitle) + "</p>" +
-    '<button class="cta" onclick="showAll()">Aproveitar agora</button></div></div>').join("");
+    '<button class="cta" onclick="bannerGo(\'' + esc(b.link||"").replace(/'/g,"\\'") + '\')">' +
+    esc(b.cta||"Aproveitar agora") + "</button></div></div>").join("");
   $("dots").innerHTML = banners.map((_, i) =>
     '<button class="' + (i === slideIdx ? "on" : "") + '" onclick="goSlide(' + i + ')"></button>').join("");
   clearInterval(slideTimer);
@@ -1003,7 +1039,7 @@ function cardHTML(p){
    '<div class="imgwrap"><img loading="lazy" src="'+esc(productPhoto(p))+'" alt="'+esc(p.name)+'">'+
    '<button class="heart'+(fav?" on":"")+'" data-fav-id="'+p.id+'" aria-label="Favoritar" onclick="toggleFav('+p.id+',event)">'+(fav?"♥":"♡")+"</button>"+
    addCartBtn(p.id)+'</div>'+
-   '<div class="body">'+((p.sold||0)>=500?'<span class="bestseller">MAIS VENDIDO</span>':"")+
+   '<div class="body">'+badgesHTML(p)+((p.sold||0)>=500?'<span class="bestseller">MAIS VENDIDO</span>':"")+
    "<h4>"+esc(p.name)+"</h4>"+
    (off?'<div class="old">'+money(p.oldPrice)+"</div>":"")+
    '<div class="priceline"><span class="price">'+priceHTML(p.price)+"</span>"+
@@ -1015,7 +1051,7 @@ function cardHTML(p){
 }
 function flashHTML(p){ const off=offPct(p);
   return '<div class="flashitem" onclick="openProduct('+p.id+')"><img loading="lazy" src="'+esc(productPhoto(p))+'" alt="">'+
-  "<div>"+(off?'<span class="foff">'+off+"% OFF</span>":"")+
+  "<div>"+badgesHTML(p)+(off?'<span class="foff">'+off+"% OFF</span>":"")+
   (off?'<div class="fold">'+money(p.oldPrice)+"</div>":"")+
   '<div class="fprice">'+priceHTML(p.price)+"</div><h5>"+esc(p.name)+"</h5></div></div>"; }
 function onSearch(){ go("home"); render(); }
@@ -1059,6 +1095,27 @@ function loadMoreBatched(key){
     '<button class="loadmore" onclick="loadMoreBatched(\''+key+'\')">Carregar mais</button>':
     '<div class="gridmeta">'+st.list.length+' produtos</div>';
 }
+function renderPromoSliders(){
+  const box=$("promoSliders"); if(!box||!store) return;
+  const sliders=((store.settings&&store.settings.promoSliders)||[])
+    .filter(x=>x.active!==false).slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  const active=store.products.filter(p=>p.active!==false);
+  box.innerHTML=sliders.map(sl=>{
+    let list=[];
+    const ids=Array.isArray(sl.productIds)?sl.productIds:
+      String(sl.productIds||"").split(/[\s,;]+/).map(Number).filter(Boolean);
+    if(ids.length) list=ids.map(id=>active.find(p=>p.id===id)).filter(Boolean);
+    else if(sl.category) list=active.filter(p=>p.category===sl.category)
+      .sort((a,b)=>offPct(b)-offPct(a));
+    else list=[...active].sort((a,b)=>offPct(b)-offPct(a));
+    list=list.slice(0,Number(sl.limit)||12);
+    if(!list.length) return "";
+    return '<div class="section promosec"><div class="sechead"><h2>'+esc(sl.title||"Promoções")+
+      '</h2>'+(sl.category?'<button class="hlink" onclick="setCategory(\''+
+      esc(sl.category).replace(/'/g,"\\'")+'\')">Ver tudo ›</button>':"")+
+      '</div><div class="promolist">'+list.map(cardHTML).join("")+"</div></div>";
+  }).join("");
+}
 function render(){
   if(!store) return;
   const q=$("q").value.trim().toLowerCase();
@@ -1069,7 +1126,7 @@ function render(){
   const list=active.filter(p=>(category==="Todos"||p.category===category)&&
     (!tab||!tab[1]||tab[1].test(p.name+" "+p.category))&&
     (!q||(p.name+" "+p.category).toLowerCase().includes(q)));
-  const banners=store.banners.length?store.banners:[{title:store.settings.heroTitle,subtitle:store.settings.heroSubtitle,image:""}];
+  const banners=activeBanners();
   const b=banners[slideIdx%banners.length];
   const tall='<div class="tallbanner" onclick="showAll()"><img src="'+esc(b.image||U(BANNER_PHOTOS[slideIdx%BANNER_PHOTOS.length]))+'" alt="">'+
     '<div class="tbcap"><span class="tbtag">Mercado Top</span><h3>'+esc(b.title||"Ofertas da semana")+"</h3><p>"+esc(b.subtitle||"")+"</p>"+
@@ -1083,6 +1140,8 @@ function render(){
   gridList=list; renderGridBatch(true);
   $("empty").style.display=list.length?"none":"block";
   $("flashBox").style.display=(q||activeTab!=="Tudo"||category!=="Todos")?"none":"block";
+  if($("promoSliders")) $("promoSliders").style.display=(q||activeTab!=="Tudo"||category!=="Todos")?"none":"block";
+  renderPromoSliders();
   $("masonry").style.display=(q||activeTab!=="Tudo"||category!=="Todos")?"none":"grid";
 }
 
@@ -1155,7 +1214,7 @@ function openProduct(id){
         '<span class="pm" title="Pix">◆</span><span class="pm" title="Cartão">💳</span>' +
         '<span class="pm" title="Boleto">▦</span><span class="pm">+1</span></div>' +
       '<span class="freesel">FRETE GRÁTIS ACIMA DE ' +
-        money(199) + '</span>' +
+        money(freeFrom()) + '</span>' +
       '<div class="shipday"><b>' + (freeShip(p) ? "Grátis" : "a partir de " + money(14.90)) +
         '</b> | Chegará ' + arrive + '</div>' +
       '<button class="shiplink" onclick="document.getElementById(\'cepBox\').style.display=\'block\';document.getElementById(\'cepInput\').focus()">Mais detalhes e formas de entrega</button>' +
@@ -1250,7 +1309,7 @@ function calcCep(){
   $("cepResult").innerHTML = '<span class="ship">' + (f.free ? "Frete grátis" :
     "Frete " + money(f.price)) + "</span> · " + esc(f.region) +
     " · prazo estimado de " + f.eta + " para " + fmtCep(cep) +
-    (f.free ? "" : "<br>Frete grátis em compras a partir de " + money(FRETE_GRATIS_DE) + ".");
+    (f.free ? "" : "<br>Frete grátis em compras a partir de " + money(freeFrom()) + ".");
 }
 
 /* ===== Carrinho ===== */
@@ -1281,17 +1340,18 @@ function cartTotals(){
   let subtotal = 0, count = 0;
   cart.forEach(i => { const p = store.products.find(x => x.id === i.id);
     if (p) { subtotal += p.price * i.qty; count += i.qty; } });
-  const freight = subtotal ? freightQuote(checkout.cep, subtotal) : null;
+  let freight = subtotal ? freightQuote(checkout.cep, subtotal) : null;
+  const cp = couponCalc(subtotal);
+  if (cp.freeShipping && freight) freight = { ...freight, price: 0, free: true };
   const shipping = freight ? freight.price : 0;
-  const coupon = localStorage.getItem("mt_coupon")==="TOP10" ? subtotal*0.10 : 0;
-  return { subtotal, shipping, freight, coupon,
-    total: Math.max(0,subtotal+shipping-coupon), count };
+  return { subtotal, shipping, freight, coupon: cp.discount, couponObj: cp.coupon,
+    total: Math.max(0,subtotal+shipping-cp.discount), count };
 }
 function summaryHTML(btnLabel, onclick){
   const t = cartTotals();
   return '<div class="panel summary"><h2>Resumo da compra</h2>' +
     '<div class="line"><span>Produtos (' + t.count + ")</span><span>" + money(t.subtotal) + "</span></div>" +
-    (t.coupon?'<div class="line"><span>Cupom TOP10</span><span class="free">-'+money(t.coupon)+"</span></div>":"")+
+    (t.coupon?'<div class="line"><span>Cupom '+esc(t.couponObj?t.couponObj.code:"")+'</span><span class="free">-'+money(t.coupon)+"</span></div>":"")+
     freightLineHTML(t) +
     '<div class="line total"><span>Total' + (t.freight ? "" : " sem frete") + '</span><span>' + money(t.total) + "</span></div>" +
     '<div style="font-size:14px;color:var(--muted)">em até 10x de ' + money(t.total / 10) +
@@ -1326,7 +1386,7 @@ function openCart(){
     '<div id="cartCepResult" style="font-size:14px">' + (t.freight
       ? '<span class="ship">' + (t.freight.free ? "Frete grátis" : "Frete " + money(t.freight.price)) +
         "</span> · " + esc(t.freight.region) + " · prazo estimado de " + t.freight.eta
-      : "Frete grátis em compras a partir de " + money(FRETE_GRATIS_DE) + ".") + "</div></div>";
+      : "Frete grátis em compras a partir de " + money(freeFrom()) + ".") + "</div></div>";
   $("cartView").innerHTML = '<div class="crumb"><b>Carrinho</b></div><div class="twocol">' +
     '<div><div class="panel"><h2>Produtos</h2>' + rows + "</div>" + cepBox + "</div>" +
     summaryHTML("Continuar compra", "startCheckout()") + "</div>";
@@ -1364,7 +1424,7 @@ function renderCheckout(){
   } else if (checkout.step === 2) {
     const t = cartTotals();
     const opts = [
-      ["pix", "⚡", "Pix", money(t.total * 0.95) + " · 5% de desconto · aprovação imediata"],
+      ["pix", "⚡", "Pix", money(t.total*(1-pixPct()/100)) + " · "+pixPct()+"% de desconto · aprovação imediata"],
       ["credito", "💳", "Cartão de crédito", "em até 10x de " + money(t.total / 10) + " sem juros"],
       ["debito", "🏦", "Cartão de débito", money(t.total) + " · débito na hora"],
       ["boleto", "🧾", "Boleto bancário", money(t.total) + " · compensação em 1-2 dias úteis"]
@@ -1378,8 +1438,8 @@ function renderCheckout(){
       '<button class="btn light" onclick="checkoutStep(1)">Voltar</button></div>';
   } else {
     const t = cartTotals();
-    const payNames = { pix: "Pix (5% OFF)", credito: "Cartão de crédito", debito: "Cartão de débito", boleto: "Boleto" };
-    const finalTotal = checkout.pay === "pix" ? t.total * 0.95 : t.total;
+    const payNames = { pix: "Pix ("+pixPct()+"% OFF)", credito: "Cartão de crédito", debito: "Cartão de débito", boleto: "Boleto" };
+    const finalTotal = checkout.pay === "pix" ? t.total*(1-pixPct()/100) : t.total;
     body = '<div class="panel"><h2>Revise sua compra</h2>' +
       cart.map(i => { const p = store.products.find(x => x.id === i.id); if (!p) return "";
         return '<div class="cartitem"><img src="' + esc(productPhoto(p)) + '" alt="">' +
@@ -1407,7 +1467,7 @@ function renderCheckout(){
 }
 function checkoutFreightText(){
   const t = cartTotals();
-  if (!t.freight) return "🚚 Informe o CEP para calcular o frete e o prazo de entrega. Frete grátis a partir de " + money(FRETE_GRATIS_DE) + ".";
+  if (!t.freight) return "🚚 Informe o CEP para calcular o frete e o prazo de entrega. Frete grátis a partir de " + money(freeFrom()) + ".";
   const f = t.freight;
   return "🚚 Frete: <b>" + (f.free ? "Grátis" : money(f.price)) + "</b> · " + esc(f.region) +
     " · prazo estimado de " + f.eta + " após a confirmação do pagamento.";
@@ -1433,7 +1493,7 @@ async function payWithMercadoPago(){
   if (!requireAccount()) return;
   if (!freightQuote(checkout.cep, 0)) { toast("Informe um CEP válido para calcular o frete."); checkout.step = 1; renderCheckout(); return; }
   const t = cartTotals();
-  const finalTotal = Math.round((checkout.pay === "pix" ? t.total * 0.95 : t.total) * 100) / 100;
+  const finalTotal = Math.round((checkout.pay === "pix" ? t.total*(1-pixPct()/100) : t.total) * 100) / 100;
   const items = cart.map(i => { const p = store.products.find(x => x.id === i.id);
     return p ? { id: p.id, title: p.name, qty: i.qty, unit_price: p.price } : null; }).filter(Boolean);
   toast("Gerando pagamento seguro…");
@@ -1574,116 +1634,249 @@ async function saveStore(){
   restoreUser(); applySettings(); renderNav(); renderCarousel(); renderCats(); render();
   toast("Salvo com sucesso ✅");
 }
+let adminFilter={q:"",cat:""}, adminSelected=new Set();
+function ensureAdminDefaults(){
+  const s=store.settings;
+  if(!Array.isArray(s.coupons)) s.coupons=[{code:"TOP10",type:"percent",value:10,active:true,description:"10% OFF nos produtos do carrinho."}];
+  if(!s.freight) s.freight={freeFrom:s.freeShippingFrom!=null?s.freeShippingFrom:199,regions:JSON.parse(JSON.stringify(FREIGHT_DEFAULTS))};
+  if(!Array.isArray(s.promoSliders)) s.promoSliders=[];
+  if(s.pixDiscountPct==null) s.pixDiscountPct=5;
+  (store.banners||[]).forEach((b,i)=>{ if(b.active==null)b.active=true; if(b.order==null)b.order=i; });
+}
 function adminPanel(tab){
-  const tabs = [["pedidos", "Pedidos"], ["produtos", "Produtos"], ["loja", "Loja e cores"], ["banners", "Banners"]];
-  let body = "<h2>Painel do administrador</h2><div class='tabs'>" +
-    tabs.map(t => '<button class="' + (t[0] === tab ? "on" : "") +
-      '" onclick="adminPanel(\'' + t[0] + '\')">' + t[1] + "</button>").join("") +
+  ensureAdminDefaults();
+  const tabs=[["pedidos","Pedidos"],["produtos","Produtos"],["banners","Banners/Slider"],
+    ["sliders","Promoções"],["cupons","Cupons"],["frete","Frete"],["loja","Loja e layout"]];
+  let body="<h2>Painel do administrador — controle total</h2><div class='tabs'>"+
+    tabs.map(t=>'<button class="'+(t[0]===tab?"on":"")+'" onclick="adminPanel(\''+t[0]+'\')">'+t[1]+"</button>").join("")+
     '<button onclick="doLogout()">Sair</button></div>';
-  if (tab === "pedidos") {
-    body += '<div id="adminOrders"><p style="color:var(--muted)">Carregando pedidos…</p></div>';
-    setTimeout(loadAdminOrders, 0);
-  } else if (tab === "produtos") {
-    body += '<button class="btn primary" onclick="editProduct(0)">+ Adicionar produto</button>' +
-      '<div style="height:14px"></div>' +
-      store.products.map(p =>
-        '<div class="prodrow"><img src="' + esc(productPhoto(p)) + '" alt="">' +
-        '<span style="flex:1;min-width:0"><b>' + esc(p.name) + "</b><br>" + money(p.price) +
-        " · " + esc(p.category) + " · estoque " + p.stock + "</span>" +
-        '<button onclick="editProduct(' + p.id + ')">Editar</button></div>').join("");
-  } else if (tab === "loja") {
-    const s = store.settings;
-    body += '<label>Nome da loja</label><input id="sName" value="' + esc(s.storeName) + '">' +
-      '<label>Logo (URL da imagem, opcional)</label><input id="sLogo" value="' + esc(s.logoUrl) + '">' +
-      '<div class="row"><div><label>Cor primária</label><input id="sPrimary" type="color" value="' +
-        esc(s.primaryColor) + '"></div>' +
-      '<div><label>Cor secundária</label><input id="sSecondary" type="color" value="' +
-        esc(s.secondaryColor) + '"></div></div>' +
-      '<label>Aviso do topo</label><input id="sAnnounce" value="' + esc(s.announcement) + '">' +
-      '<label>Título principal</label><input id="sHeroTitle" value="' + esc(s.heroTitle) + '">' +
-      '<label>Subtítulo</label><input id="sHeroSub" value="' + esc(s.heroSubtitle) + '">' +
-      '<label>Texto do rodapé</label><textarea id="sFooter">' + esc(s.footerText) + "</textarea>" +
-      '<div class="row"><div><label>Frete (R$)</label><input id="sShipping" type="number" step="0.01" value="' +
-        s.shipping + '"></div>' +
-      '<div><label>Frete grátis a partir de (R$)</label><input id="sFreeFrom" type="number" step="0.01" value="' +
-        s.freeShippingFrom + '"></div></div>' +
-      '<label>Link de pagamento Mercado Pago</label>' +
-      '<input id="sMpLink" type="url" placeholder="https://link.mercadopago.com.br/sualoja" value="' +
-        esc(s.mercadoPagoLink || "") + '">' +
+  if(tab==="pedidos"){
+    body+='<div id="adminOrders"><p style="color:var(--muted)">Carregando pedidos…</p></div>';
+    setTimeout(loadAdminOrders,0);
+  } else if(tab==="produtos"){
+    const cats=[...new Set(store.products.map(p=>p.category))].sort();
+    const list=store.products.filter(p=>
+      (!adminFilter.cat||p.category===adminFilter.cat)&&
+      (!adminFilter.q||(p.name+" "+p.category+" "+p.id).toLowerCase().includes(adminFilter.q.toLowerCase())));
+    body+='<button class="btn primary" onclick="editProduct(0)">+ Adicionar produto</button>'+
+      '<div class="row"><div><label>Buscar (nome/categoria/ID)</label><input id="admQ" value="'+esc(adminFilter.q)+'" oninput="adminFilter.q=this.value;adminPanel(\'produtos\');var e=document.getElementById(\'admQ\');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></div>'+
+      '<div><label>Categoria</label><select id="admCat" onchange="adminFilter.cat=this.value;adminPanel(\'produtos\')"><option value="">Todas ('+store.products.length+')</option>'+
+      cats.map(c=>'<option '+(adminFilter.cat===c?"selected":"")+' value="'+esc(c)+'">'+esc(c)+"</option>").join("")+"</select></div></div>"+
+      '<div class="bulkbar"><b>Edição em massa</b> <span style="color:var(--muted)">('+adminSelected.size+' selecionados · '+list.length+' na lista)</span>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">'+
+      '<button onclick="bulkSelect(true)">Selecionar lista</button><button onclick="bulkSelect(false)">Limpar seleção</button></div>'+
+      '<label>Ação</label><select id="bulkAction">'+
+      '<option value="pricePct">Preço: ajustar % (ex.: 10 ou -10)</option>'+
+      '<option value="priceSet">Preço: definir valor R$</option>'+
+      '<option value="costSet">Custo: definir valor R$</option>'+
+      '<option value="oldPct">Preço antigo: ajustar %</option>'+
+      '<option value="stockSet">Estoque: definir quantidade</option>'+
+      '<option value="category">Categoria: definir</option>'+
+      '<option value="badgeAdd">Etiqueta: adicionar</option>'+
+      '<option value="badgeRemove">Etiqueta: remover</option>'+
+      '<option value="activeOn">Ativar produtos</option><option value="activeOff">Desativar produtos</option>'+
+      '<option value="delete">Excluir produtos</option></select>'+
+      '<label>Valor</label><input id="bulkValue" placeholder="Ex.: 10, 49.90, Casa, PROMOÇÃO">'+
+      '<button class="btn primary" onclick="applyBulk()">Aplicar aos selecionados</button></div>'+
+      list.slice(0,300).map(p=>
+        '<div class="prodrow"><input type="checkbox" '+(adminSelected.has(p.id)?"checked":"")+
+        ' onchange="bulkToggle('+p.id+',this.checked)"><img src="'+esc(productPhoto(p))+'" alt="">'+
+        '<span style="flex:1;min-width:0"><b>'+esc(p.name)+"</b><br>"+money(p.price)+
+        (p.cost!=null?" · custo "+money(p.cost):"")+" · "+esc(p.category)+" · estoque "+p.stock+
+        (p.active===false?" · <b>desativado</b>":"")+"<br>"+badgesHTML(p)+"</span>"+
+        '<button onclick="editProduct('+p.id+')">Editar</button></div>').join("")+
+      (list.length>300?'<p style="color:var(--muted)">Mostrando 300 de '+list.length+'. Use busca/categoria para refinar (selecionar lista pega todos).</p>':"");
+  } else if(tab==="loja"){
+    const s=store.settings;
+    body+='<label>Nome da loja</label><input id="sName" value="'+esc(s.storeName)+'">'+
+      '<label>Logo (URL da imagem)</label><input id="sLogo" value="'+esc(s.logoUrl||"")+'">'+
+      (s.logoUrl?'<img src="'+esc(s.logoUrl)+'" style="height:56px;margin:8px 0;border-radius:8px">':"")+
+      '<div class="row"><div><label>Cor primária</label><input id="sPrimary" type="color" value="'+esc(s.primaryColor||"#ffe600")+'"></div>'+
+      '<div><label>Cor secundária</label><input id="sSecondary" type="color" value="'+esc(s.secondaryColor||"#3483fa")+'"></div></div>'+
+      '<label>Anúncio do topo</label><input id="sAnnounce" value="'+esc(s.announcement||"")+'">'+
+      '<label>Título principal (hero)</label><input id="sHeroTitle" value="'+esc(s.heroTitle||"")+'">'+
+      '<label>Subtítulo</label><input id="sHeroSub" value="'+esc(s.heroSubtitle||"")+'">'+
+      '<label>Texto do rodapé</label><textarea id="sFooter">'+esc(s.footerText||"")+"</textarea>"+
+      '<div class="row"><div><label>Desconto Pix (%)</label><input id="sPix" type="number" step="0.1" value="'+(s.pixDiscountPct!=null?s.pixDiscountPct:5)+'"></div>'+
+      '<div><label>E-mail remetente (Brevo)</label><input id="sEmailFrom" value="'+esc(s.emailFrom||"")+'" placeholder="supoorte.kwify@gmail.com"></div></div>'+
+      '<label>Link de pagamento Mercado Pago (fallback)</label><input id="sMpLink" type="url" value="'+esc(s.mercadoPagoLink||"")+'">'+
       '<label style="display:flex;gap:8px;align-items:center"><input id="sUseFixed" type="checkbox" style="width:auto" '+(s.useFixedLink?"checked":"")+'> Usar link fixo como alternativa</label>'+
-      '<p style="font-size:13px;color:var(--muted);line-height:1.5">Cole aqui o link de pagamento da sua ' +
-      "conta Mercado Pago. O botão “Pagar com Mercado Pago” do checkout abrirá esse link. " +
-      "Deixe vazio para mostrar o aviso de pagamento em liberação.</p>" +
-      '<button class="btn primary" onclick="saveSettings()">Salvar loja</button>';
-  } else {
-    body += store.banners.map((b, i) =>
-      "<h3 style='margin:14px 0 2px'>Banner " + (i + 1) + "</h3>" +
-      '<label>Título</label><input id="bTitle' + i + '" value="' + esc(b.title) + '">' +
-      '<label>Subtítulo</label><input id="bSub' + i + '" value="' + esc(b.subtitle) + '">' +
-      '<label>Imagem (URL, opcional)</label><input id="bImg' + i + '" value="' + esc(b.image) + '">').join("") +
+      '<button class="btn primary" onclick="saveSettings()">Salvar loja e layout</button>';
+  } else if(tab==="banners"){
+    body+='<p style="color:var(--muted);line-height:1.6">Slider principal da home. Link: vazio = ofertas · <b>categoria:Casa</b> · <b>produto:123</b> · URL completa.</p>'+
+      store.banners.map((b,i)=>
+      "<h3 style='margin:14px 0 2px'>Banner "+(i+1)+"</h3>"+
+      '<label>Título</label><input id="bTitle'+i+'" value="'+esc(b.title||"")+'">'+
+      '<label>Subtítulo</label><input id="bSub'+i+'" value="'+esc(b.subtitle||"")+'">'+
+      '<label>Imagem (URL)</label><input id="bImg'+i+'" value="'+esc(b.image||"")+'">'+
+      (b.image?'<img src="'+esc(b.image)+'" style="width:100%;max-height:140px;object-fit:cover;border-radius:10px;margin:6px 0">':"")+
+      '<div class="row"><div><label>Link</label><input id="bLink'+i+'" value="'+esc(b.link||"")+'" placeholder="categoria:Casa"></div>'+
+      '<div><label>Texto do botão</label><input id="bCta'+i+'" value="'+esc(b.cta||"Aproveitar agora")+'"></div></div>'+
+      '<div class="row"><div><label>Ordem</label><input id="bOrder'+i+'" type="number" value="'+(b.order!=null?b.order:i)+'"></div>'+
+      '<div><label style="display:flex;gap:8px;align-items:center;margin-top:28px"><input id="bActive'+i+'" type="checkbox" style="width:auto" '+(b.active!==false?"checked":"")+'> Ativo</label></div></div>'+
+      '<div style="display:flex;gap:8px"><button onclick="moveBanner('+i+',-1)">↑ Subir</button><button onclick="moveBanner('+i+',1)">↓ Descer</button>'+
+      '<button onclick="deleteBanner('+i+')">Excluir banner</button></div>').join("")+
+      '<button class="btn light" onclick="addBanner()">+ Adicionar banner</button>'+
       '<button class="btn primary" onclick="saveBanners()">Salvar banners</button>';
+  } else if(tab==="sliders"){
+    const cats=[...new Set(store.products.map(p=>p.category))].sort();
+    body+='<p style="color:var(--muted);line-height:1.6">Sliders de promoções na home. Escolha uma categoria <b>ou</b> IDs de produtos (separados por vírgula) na ordem desejada.</p>'+
+      store.settings.promoSliders.map((sl,i)=>
+      "<h3 style='margin:14px 0 2px'>Slider "+(i+1)+"</h3>"+
+      '<label>Título</label><input id="slTitle'+i+'" value="'+esc(sl.title||"")+'" placeholder="Promoções de Casa">'+
+      '<label>Categoria</label><select id="slCat'+i+'"><option value="">— usar IDs / maiores descontos —</option>'+
+      cats.map(c=>'<option '+(sl.category===c?"selected":"")+' value="'+esc(c)+'">'+esc(c)+"</option>").join("")+"</select>"+
+      '<label>IDs dos produtos (opcional, ordem = exibição)</label><textarea id="slIds'+i+'" rows="2" placeholder="2501, 2502, 2600">'+
+      esc(Array.isArray(sl.productIds)?sl.productIds.join(", "):(sl.productIds||""))+"</textarea>"+
+      '<div class="row"><div><label>Quantidade</label><input id="slLimit'+i+'" type="number" value="'+(sl.limit||12)+'"></div>'+
+      '<div><label>Ordem</label><input id="slOrder'+i+'" type="number" value="'+(sl.order!=null?sl.order:i)+'"></div></div>'+
+      '<label style="display:flex;gap:8px;align-items:center"><input id="slActive'+i+'" type="checkbox" style="width:auto" '+(sl.active!==false?"checked":"")+'> Ativo</label>'+
+      '<button onclick="deleteSlider('+i+')">Excluir slider</button>').join("")+
+      '<button class="btn light" onclick="addSlider()">+ Adicionar slider de promoções</button>'+
+      '<button class="btn primary" onclick="saveSliders()">Salvar sliders</button>';
+  } else if(tab==="cupons"){
+    body+=store.settings.coupons.map((c,i)=>
+      "<h3 style='margin:14px 0 2px'>Cupom "+(i+1)+"</h3>"+
+      '<div class="row"><div><label>Código</label><input id="cpCode'+i+'" value="'+esc(c.code||"")+'"></div>'+
+      '<div><label>Tipo</label><select id="cpType'+i+'">'+
+      [["percent","% de desconto"],["fixed","R$ de desconto"],["freeShipping","Frete grátis"]]
+        .map(o=>'<option value="'+o[0]+'" '+(c.type===o[0]?"selected":"")+">"+o[1]+"</option>").join("")+"</select></div></div>"+
+      '<div class="row"><div><label>Valor (% ou R$)</label><input id="cpValue'+i+'" type="number" step="0.01" value="'+(c.value||0)+'"></div>'+
+      '<div><label>Compra mínima R$ (0 = sem mínimo)</label><input id="cpMin'+i+'" type="number" step="0.01" value="'+(c.minSubtotal||0)+'"></div></div>'+
+      '<label>Descrição</label><input id="cpDesc'+i+'" value="'+esc(c.description||"")+'">'+
+      '<label style="display:flex;gap:8px;align-items:center"><input id="cpActive'+i+'" type="checkbox" style="width:auto" '+(c.active!==false?"checked":"")+'> Ativo</label>'+
+      '<button onclick="deleteCoupon('+i+')">Excluir cupom</button>').join("")+
+      '<button class="btn light" onclick="addCoupon()">+ Adicionar cupom</button>'+
+      '<button class="btn primary" onclick="saveCoupons()">Salvar cupons</button>';
+  } else if(tab==="frete"){
+    const f=store.settings.freight;
+    body+='<label>Frete grátis a partir de (R$, 0 = nunca)</label><input id="frFree" type="number" step="0.01" value="'+(f.freeFrom!=null?f.freeFrom:199)+'">'+
+      Object.keys(FREIGHT_DEFAULTS).map(k=>{ const r=(f.regions&&f.regions[k])||FREIGHT_DEFAULTS[k];
+      return "<h3 style='margin:14px 0 2px'>"+esc(FREIGHT_DEFAULTS[k].label)+"</h3>"+
+      '<div class="row"><div><label>Preço R$</label><input id="frPrice_'+k+'" type="number" step="0.01" value="'+r.price+'"></div>'+
+      '<div><label>Prazo</label><input id="frEta_'+k+'" value="'+esc(r.eta||"")+'"></div></div>'+
+      '<label>Nome da região</label><input id="frLabel_'+k+'" value="'+esc(r.label||"")+'">'; }).join("")+
+      '<button class="btn primary" onclick="saveFreight()">Salvar frete</button>';
   }
   openModal(body);
 }
-function saveSettings(){
-  Object.assign(store.settings, {
-    storeName: $("sName").value, logoUrl: $("sLogo").value,
-    primaryColor: $("sPrimary").value, secondaryColor: $("sSecondary").value,
-    announcement: $("sAnnounce").value, heroTitle: $("sHeroTitle").value,
-    heroSubtitle: $("sHeroSub").value, footerText: $("sFooter").value,
-    shipping: Number($("sShipping").value) || 0,
-    freeShippingFrom: Number($("sFreeFrom").value) || 0,
-    mercadoPagoLink: $("sMpLink").value.trim(), useFixedLink: $("sUseFixed").checked
+function bulkToggle(id,on){ if(on)adminSelected.add(id); else adminSelected.delete(id); }
+function bulkSelect(all){
+  if(!all){ adminSelected.clear(); return adminPanel("produtos"); }
+  store.products.filter(p=>(!adminFilter.cat||p.category===adminFilter.cat)&&
+    (!adminFilter.q||(p.name+" "+p.category+" "+p.id).toLowerCase().includes(adminFilter.q.toLowerCase())))
+    .forEach(p=>adminSelected.add(p.id));
+  adminPanel("produtos");
+}
+function applyBulk(){
+  const action=$("bulkAction").value, raw=$("bulkValue").value.trim(), num=Number(raw.replace(",","."));
+  const targets=store.products.filter(p=>adminSelected.has(p.id));
+  if(!targets.length) return toast("Selecione pelo menos um produto.");
+  if(action==="delete"&&!confirm("Excluir "+targets.length+" produtos?")) return;
+  targets.forEach(p=>{
+    if(action==="pricePct") p.price=Math.max(0,Math.round(p.price*(1+num/100)*100)/100);
+    else if(action==="priceSet") p.price=Math.max(0,num||0);
+    else if(action==="costSet") p.cost=raw===""?null:num;
+    else if(action==="oldPct") p.oldPrice=Math.max(0,Math.round((p.oldPrice||p.price)*(1+num/100)*100)/100);
+    else if(action==="stockSet") p.stock=Math.max(0,parseInt(num)||0);
+    else if(action==="category"&&raw) p.category=raw;
+    else if(action==="badgeAdd"&&raw){ p.badges=[...new Set([...(p.badges||[]),raw])]; }
+    else if(action==="badgeRemove"){ p.badges=(p.badges||[]).filter(b=>b.toLowerCase()!==raw.toLowerCase());
+      if(p.badge&&p.badge.toLowerCase()===raw.toLowerCase()) delete p.badge; }
+    else if(action==="activeOn") p.active=true;
+    else if(action==="activeOff") p.active=false;
   });
+  if(action==="delete"){ store.products=store.products.filter(p=>!adminSelected.has(p.id)); adminSelected.clear(); }
+  saveStore(); adminPanel("produtos");
+}
+function readBanners(){ store.banners=store.banners.map((b,i)=>({id:b.id||Date.now()+i,
+  title:$("bTitle"+i).value,subtitle:$("bSub"+i).value,image:$("bImg"+i).value.trim(),
+  link:$("bLink"+i).value.trim(),cta:$("bCta"+i).value,order:Number($("bOrder"+i).value)||0,
+  active:$("bActive"+i).checked})); }
+function saveBanners(){ readBanners(); saveStore(); }
+function addBanner(){ readBanners(); store.banners.push({id:Date.now(),title:"Novo banner",subtitle:"",image:"",link:"",cta:"Aproveitar agora",order:store.banners.length,active:true}); adminPanel("banners"); }
+function deleteBanner(i){ readBanners(); store.banners.splice(i,1); adminPanel("banners"); }
+function moveBanner(i,d){ readBanners(); const j=i+d; if(j<0||j>=store.banners.length)return;
+  [store.banners[i],store.banners[j]]=[store.banners[j],store.banners[i]];
+  store.banners.forEach((b,k)=>b.order=k); adminPanel("banners"); }
+function readSliders(){ store.settings.promoSliders=store.settings.promoSliders.map((sl,i)=>({id:sl.id||Date.now()+i,
+  title:$("slTitle"+i).value,category:$("slCat"+i).value,
+  productIds:$("slIds"+i).value.split(/[\s,;]+/).map(Number).filter(Boolean),
+  limit:Number($("slLimit"+i).value)||12,order:Number($("slOrder"+i).value)||0,
+  active:$("slActive"+i).checked})); }
+function saveSliders(){ readSliders(); saveStore(); }
+function addSlider(){ readSliders(); store.settings.promoSliders.push({id:Date.now(),title:"Promoções",category:"",productIds:[],limit:12,order:store.settings.promoSliders.length,active:true}); adminPanel("sliders"); }
+function deleteSlider(i){ readSliders(); store.settings.promoSliders.splice(i,1); adminPanel("sliders"); }
+function readCoupons(){ store.settings.coupons=store.settings.coupons.map((c,i)=>({
+  code:$("cpCode"+i).value.trim().toUpperCase(),type:$("cpType"+i).value,
+  value:Number($("cpValue"+i).value)||0,minSubtotal:Number($("cpMin"+i).value)||0,
+  description:$("cpDesc"+i).value,active:$("cpActive"+i).checked})).filter(c=>c.code); }
+function saveCoupons(){ readCoupons(); saveStore(); }
+function addCoupon(){ readCoupons(); store.settings.coupons.push({code:"NOVO10",type:"percent",value:10,minSubtotal:0,description:"",active:true}); adminPanel("cupons"); }
+function deleteCoupon(i){ readCoupons(); store.settings.coupons.splice(i,1); adminPanel("cupons"); }
+function saveFreight(){
+  const regions={};
+  Object.keys(FREIGHT_DEFAULTS).forEach(k=>{ regions[k]={
+    label:$("frLabel_"+k).value,price:Number($("frPrice_"+k).value)||0,eta:$("frEta_"+k).value}; });
+  store.settings.freight={freeFrom:Number($("frFree").value)||0,regions};
+  store.settings.freeShippingFrom=store.settings.freight.freeFrom;
   saveStore();
 }
-function saveBanners(){
-  store.banners = store.banners.map((b, i) => ({ id: b.id, title: $("bTitle" + i).value,
-    subtitle: $("bSub" + i).value, image: $("bImg" + i).value }));
+function saveSettings(){
+  Object.assign(store.settings,{
+    storeName:$("sName").value,logoUrl:$("sLogo").value.trim(),
+    primaryColor:$("sPrimary").value,secondaryColor:$("sSecondary").value,
+    announcement:$("sAnnounce").value,heroTitle:$("sHeroTitle").value,
+    heroSubtitle:$("sHeroSub").value,footerText:$("sFooter").value,
+    pixDiscountPct:Number($("sPix").value)||0,emailFrom:$("sEmailFrom").value.trim(),
+    mercadoPagoLink:$("sMpLink").value.trim(),useFixedLink:$("sUseFixed").checked});
   saveStore();
 }
 function editProduct(id){
-  const p = id ? store.products.find(x => x.id === id)
-    : { id: 0, name: "", price: 0, oldPrice: 0, category: "", stock: 0, description: "", image: "", active: true };
-  openModal("<h2>" + (id ? "Editar produto" : "Novo produto") + "</h2>" +
-    '<label>Nome</label><input id="pName" value="' + esc(p.name) + '">' +
-    '<div class="row"><div><label>Preço (R$)</label><input id="pPrice" type="number" step="0.01" value="' +
-      p.price + '"></div>' +
-    '<div><label>Preço antigo (R$)</label><input id="pOld" type="number" step="0.01" value="' +
-      p.oldPrice + '"></div></div>' +
-    '<div class="row"><div><label>Categoria</label><input id="pCat" value="' + esc(p.category) + '"></div>' +
-    '<div><label>Estoque</label><input id="pStock" type="number" value="' + p.stock + '"></div></div>' +
-    '<label>Foto (URL da imagem; vazio = foto automática)</label><input id="pImg" value="' + esc(p.image) + '">' +
-    '<h3 style="margin:16px 0 2px">Dropshipping (só admin vê)</h3>' +
-    '<label>Fornecedor</label><input id="pSupplier" value="' + esc(p.supplier || "") + '" placeholder="Ex.: fornecedor nacional">' +
-    '<label>Link do produto no fornecedor</label><input id="pSupplierUrl" type="url" value="' + esc(p.supplierUrl || "") + '" placeholder="https://...">' +
-    '<label>Custo no fornecedor (R$)</label><input id="pCost" type="number" step="0.01" value="' + (p.cost != null ? p.cost : "") + '">' +
-    '<label>Descrição</label><textarea id="pDesc" rows="4">' + esc(p.description) + "</textarea>" +
-    '<button class="btn primary" onclick="saveProduct(' + id + ')">Salvar produto</button>' +
-    (id ? '<button class="btn danger" onclick="deleteProduct(' + id + ')">Excluir produto</button>' : "") +
+  const p=id?store.products.find(x=>x.id===id)
+    :{id:0,name:"",price:0,oldPrice:0,category:"",stock:0,description:"",image:"",active:true,badges:[]};
+  const badges=[...(p.badges||[]),...(p.badge?[p.badge]:[])].join(", ");
+  openModal("<h2>"+(id?"Editar produto":"Novo produto")+"</h2>"+
+    '<label>Nome</label><input id="pName" value="'+esc(p.name)+'">'+
+    '<div class="row"><div><label>Preço (R$)</label><input id="pPrice" type="number" step="0.01" value="'+p.price+'"></div>'+
+    '<div><label>Preço antigo (R$)</label><input id="pOld" type="number" step="0.01" value="'+(p.oldPrice||0)+'"></div></div>'+
+    '<div class="row"><div><label>Categoria</label><input id="pCat" value="'+esc(p.category)+'"></div>'+
+    '<div><label>Estoque</label><input id="pStock" type="number" value="'+p.stock+'"></div></div>'+
+    '<label>Etiquetas/badges (separadas por vírgula)</label><input id="pBadges" value="'+esc(badges)+'" placeholder="PROMOÇÃO, NOVO, FRETE GRÁTIS">'+
+    '<label>Foto (URL da imagem)</label><input id="pImg" value="'+esc(p.image||"")+'">'+
+    (p.image?'<img src="'+esc(p.image)+'" style="width:120px;height:120px;object-fit:cover;border-radius:10px;margin:6px 0">':"")+
+    '<div class="row"><div><label>Avaliação (0-5)</label><input id="pRating" type="number" step="0.1" value="'+(p.rating||5)+'"></div>'+
+    '<div><label>Vendidos</label><input id="pSold" type="number" value="'+(p.sold||0)+'"></div></div>'+
+    '<label style="display:flex;gap:8px;align-items:center"><input id="pActive" type="checkbox" style="width:auto" '+(p.active!==false?"checked":"")+'> Produto ativo na loja</label>'+
+    '<h3 style="margin:16px 0 2px">Dropshipping (só admin vê)</h3>'+
+    '<label>Fornecedor</label><input id="pSupplier" value="'+esc(p.supplier||"")+'">'+
+    '<label>Link do produto no fornecedor</label><input id="pSupplierUrl" type="url" value="'+esc(p.supplierUrl||"")+'">'+
+    '<label>Custo no fornecedor (R$)</label><input id="pCost" type="number" step="0.01" value="'+(p.cost!=null?p.cost:"")+'">'+
+    '<label>Descrição</label><textarea id="pDesc" rows="4">'+esc(p.description||"")+"</textarea>"+
+    '<button class="btn primary" onclick="saveProduct('+id+')">Salvar produto</button>'+
+    (id?'<button class="btn danger" onclick="deleteProduct('+id+')">Excluir produto</button>':"")+
     '<button class="btn light" onclick="adminPanel(\'produtos\')">Voltar</button>');
 }
 function saveProduct(id){
-  const data = {
-    name: $("pName").value.trim(), price: Number($("pPrice").value) || 0,
-    oldPrice: Number($("pOld").value) || 0, category: $("pCat").value.trim() || "Geral",
-    stock: Number($("pStock").value) || 0, image: $("pImg").value.trim(),
-    supplier: $("pSupplier").value.trim(), supplierUrl: $("pSupplierUrl").value.trim(),
-    cost: $("pCost").value === "" ? null : Number($("pCost").value),
-    description: $("pDesc").value.trim(), active: true
-  };
-  if (!data.name) return toast("Dê um nome ao produto.");
-  if (id) Object.assign(store.products.find(x => x.id === id), data);
-  else store.products.unshift({ id: Date.now(), rating: 5, reviewsCount: 0, sold: 0, ...data });
+  const data={name:$("pName").value.trim(),price:Number($("pPrice").value)||0,
+    oldPrice:Number($("pOld").value)||0,category:$("pCat").value.trim()||"Geral",
+    stock:Number($("pStock").value)||0,image:$("pImg").value.trim(),
+    badges:$("pBadges").value.split(",").map(x=>x.trim()).filter(Boolean),
+    rating:Number($("pRating").value)||5,sold:Number($("pSold").value)||0,
+    active:$("pActive").checked,
+    supplier:$("pSupplier").value.trim(),supplierUrl:$("pSupplierUrl").value.trim(),
+    cost:$("pCost").value===""?null:Number($("pCost").value),
+    description:$("pDesc").value.trim()};
+  if(!data.name) return toast("Dê um nome ao produto.");
+  if(id){ const prod=store.products.find(x=>x.id===id); Object.assign(prod,data); delete prod.badge; }
+  else store.products.unshift({id:Date.now(),reviewsCount:0,...data});
   saveStore(); adminPanel("produtos");
 }
 function deleteProduct(id){
-  if (!confirm("Excluir este produto?")) return;
-  store.products = store.products.filter(x => x.id !== id);
+  if(!confirm("Excluir este produto?")) return;
+  store.products=store.products.filter(x=>x.id!==id);
   saveStore(); adminPanel("produtos");
 }
-
-
 /* ===== Dropshipping manual: pedidos ===== */
 const FULFILL_LABEL = { aguardando_pagamento:"Aguardando pagamento",
   aguardando_aprovacao:"Aguardando sua aprovação", aprovado:"Aprovado para compra",
@@ -1810,7 +2003,7 @@ function openNotifications(){
   openModal("<h2>Notificações</h2>"+
    '<div class="prodrow"><span>🏷️ <b>Ofertas relâmpago</b><br>Descontos novos hoje na Mercado Top.</span></div>'+
    '<div class="prodrow"><span>🎟️ <b>Cupom TOP10</b><br>10% OFF esperando você em Cupons.</span></div>'+
-   '<div class="prodrow"><span>🚚 <b>Frete grátis</b><br>Em compras a partir de '+money(199)+".</span></div>");
+   '<div class="prodrow"><span>🚚 <b>Frete grátis</b><br>Em compras a partir de '+money(freeFrom())+".</span></div>");
 }
 function openCameraSearch(){
   openModal("<h2>Buscar por foto</h2><p style='line-height:1.6;color:var(--muted)'>Envie uma foto do produto e a gente procura itens parecidos na loja.</p>"+
@@ -1838,11 +2031,17 @@ function openPage(key){
   if(key==="lojas") return pageShell("Lojas oficiais",'<div class="mcard"><h3>'+esc(store.settings.storeName||"Mercado Top")+' Store ✓</h3><p style="line-height:1.6;color:var(--muted)">Loja oficial da Mercado Top: postagem rápida, compra garantida e atendimento todos os dias.</p></div><div style="height:14px"></div>'+prodGrid(active.slice(0,8)));
   if(key==="categorias") return pageShell("Categorias",'<div class="cats">'+categories().map(c=>'<button class="cat" onclick="setCategory(\''+esc(c).replace(/'/g,"\\'")+'\')"><span class="ic">'+(CAT_ICONS[c]||"🛍️")+"</span>"+esc(c)+"</button>").join("")+"</div>");
   if(key==="cupons"){
-    const applied=localStorage.getItem("mt_coupon")==="TOP10";
-    return pageShell("Cupons",
-     '<div class="coupon"><b style="font-size:20px">TOP10</b><p style="margin:6px 0;color:var(--muted)">10% OFF nos produtos do carrinho.</p>'+
-     '<button class="btn '+(applied?"light":"primary")+'" onclick="applyCoupon()">'+(applied?"Cupom aplicado ✓":"Aplicar cupom")+"</button></div>"+
-     '<div class="coupon"><b style="font-size:20px">FRETEGRATIS</b><p style="margin:6px 0;color:var(--muted)">Frete grátis a partir de '+money(store.settings.freeShippingFrom||79)+" (automático).</p></div>");
+    const appliedCode=(localStorage.getItem("mt_coupon")||"").toUpperCase();
+    const cards=couponsList().filter(c=>c.active!==false).map(c=>{
+      const applied=appliedCode===String(c.code).toUpperCase();
+      const desc=c.description||(c.type==="percent"?c.value+"% OFF nos produtos do carrinho.":
+        c.type==="fixed"?money(c.value)+" OFF no carrinho.":"Frete grátis no pedido.");
+      return '<div class="coupon"><b style="font-size:20px">'+esc(c.code)+'</b><p style="margin:6px 0;color:var(--muted)">'+
+       esc(desc)+(c.minSubtotal?" Mínimo de "+money(c.minSubtotal)+".":"")+'</p>'+
+       '<button class="btn '+(applied?"light":"primary")+'" onclick="applyCoupon(\''+esc(c.code).replace(/'/g,"\\'")+'\')">'+
+       (applied?"Cupom aplicado ✓":"Aplicar cupom")+"</button></div>"; }).join("");
+    return pageShell("Cupons", cards+
+     '<div class="coupon"><b style="font-size:20px">FRETEGRATIS</b><p style="margin:6px 0;color:var(--muted)">Frete grátis a partir de '+money(freeFrom())+" (automático).</p></div>");
   }
   if(key==="pontos"){
     const pts=currentUser?120:0;
@@ -1865,7 +2064,7 @@ function openPage(key){
   if(key==="central") return pageShell("Central de vendedores",'<div class="mcard"><p style="line-height:2;color:var(--muted)">📦 Postagem em até 24h úteis<br>💬 Atendimento aos compradores todos os dias<br>🛡️ Compra garantida em todos os pedidos</p></div>');
   return pageShell("Mercado Top",prodGrid(active.slice(0,8)));
 }
-function applyCoupon(){ localStorage.setItem("mt_coupon","TOP10"); toast("Cupom TOP10 aplicado 🎟️"); openPage("cupons"); }
+function applyCoupon(code){ code=String(code||"TOP10").toUpperCase(); localStorage.setItem("mt_coupon",code); toast("Cupom "+code+" aplicado 🎟️"); openPage("cupons"); }
 function assistSearch(){
   const q=$("assistQ").value.trim().toLowerCase();
   const words=q.split(/\s+/).filter(w=>w.length>2);
@@ -1915,7 +2114,8 @@ function openMore(){
     '<button class="duo wide" onclick="openPage(\'categorias\')"><span class="dic">▦</span><span>Categorias</span><span class="arr">›</span></button>'+
     duo("🏷️","Vender","","openPage('vender')")+
     duo("🏬","Central de vendedores","","openPage('central')")+
-   "</div></div></div>";
+   "</div></div>"+
+   '<span class="adminlink" onclick="openAdmin()">Entrar como administrador</span></div>';
   go("more");
 }
 function openProfile(){
